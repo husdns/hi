@@ -17,6 +17,7 @@ const LogPage = lazy(() => import('../pages/LogPage'));
 const SettingsPage = lazy(() => import('../pages/SettingsPage'));
 const EmisPage = lazy(() => import('../pages/EmisPage'));
 const SequentialFillPage = lazy(() => import('../pages/SequentialFillPage'));
+const ExportPage = lazy(() => import('../pages/ExportPage'));
 
 function Loading() {
   return <div className="mx-auto mt-24 size-10 animate-spin rounded-full border-2 border-line border-t-gold" role="status" aria-label="جارٍ التحميل" />;
@@ -42,6 +43,7 @@ function AnimatedRoutes() {
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/emis" element={<EmisPage />} />
             <Route path="/emis/fill/:id" element={<SequentialFillPage />} />
+            <Route path="/export" element={<ExportPage />} />
             <Route path="*" element={<Dashboard />} />
           </Routes>
         </Suspense>

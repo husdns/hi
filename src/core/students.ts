@@ -32,7 +32,7 @@ export function trustOf(v: FieldValue | undefined, minConfidence: number): Trust
   const c = v.confidence;
   if (c !== undefined && c > 0) {
     if (c < UNRELIABLE_BELOW) return 'unreliable';
-    if (c >= minConfidence) return 'good';
+    if (c >= minConfidence) return v.needsConfirm && !v.agreed ? 'review' : 'good';
     return v.agreed ? 'good' : 'review';
   }
   if (v.agreed) return 'good';

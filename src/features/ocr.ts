@@ -2,6 +2,7 @@
  * On-device OCR (Tesseract.js + Arabic model served from this app's own
  * /ocr folder). Images never leave the phone.
  */
+import { normalizeForMatch } from '../core/arabic';
 import type { Worker } from 'tesseract.js';
 import { autoContrast, binarize, contentBounds, otsuThreshold, removeRules, estimateSkew, findPaperQuad, grayToImageData, medianDenoise, normalizeIllumination, sharpen, toGray, warpPerspective } from '../core/image';
 import { EAST, glyphFromGray, readDigits, WEST, type Glyph } from '../core/digits';
@@ -173,6 +174,12 @@ const WHITELIST: Record<LineMode, string> = { text: '', digits: DIGITS + ' ', da
  * restricted to digits. Small crops are upscaled first: Tesseract works best
  * with ~30–40 px tall glyphs. Returns the engine's own confidence (0..1).
  */
+/** text readings at or above this are re-read once at another scale */
+const STABLE_CHECK_FROM = 0.75;
+/** confidence ceiling for a reading that changed between scales (below the "good" threshold) */
+const UNSTABLE_CAP = 0.7;
+const norm = (t: string) => normalizeForMatch(t).replace(/\s+/g, '');
+
 export async function recognizeField(src0: HTMLCanvasElement, mode: LineMode = 'text'): Promise<FieldReading> {
   const w = await getOcrWorker();
   let c = src0;
@@ -184,21 +191,30 @@ export async function recognizeField(src0: HTMLCanvasElement, mode: LineMode = '
   const m = Math.round(ink.h * 0.18) + 2;
   const x = Math.max(0, ink.x - m), y = Math.max(0, ink.y - m);
   const tight = cropCanvas(c, x, y, Math.min(c.width - x, ink.w + 2 * m), Math.min(c.height - y, ink.h + 2 * m));
-  const k = Math.max(0.5, Math.min(4, 56 / Math.max(1, ink.h)));
-  const src = canvas(tight.width * k, tight.height * k);
-  const sctx = src.getContext('2d')!;
-  sctx.imageSmoothingQuality = 'high';
-  sctx.drawImage(tight, 0, 0, src.width, src.height);
-  // white border: glyphs touching the edge are often dropped
-  const pad = canvas(src.width + 24, src.height + 24);
-  const pctx = pad.getContext('2d')!;
-  pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, pad.width, pad.height);
-  pctx.drawImage(src, 12, 12);
+  const read = async (height: number): Promise<FieldReading> => {
+    const k = Math.max(0.5, Math.min(4, height / Math.max(1, ink.h)));
+    const src = canvas(tight.width * k, tight.height * k);
+    const sctx = src.getContext('2d')!;
+    sctx.imageSmoothingQuality = 'high';
+    sctx.drawImage(tight, 0, 0, src.width, src.height);
+    // white border: glyphs touching the edge are often dropped
+    const pad = canvas(src.width + 24, src.height + 24);
+    const pctx = pad.getContext('2d')!;
+    pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, pad.width, pad.height);
+    pctx.drawImage(src, 12, 12);
+    const { data } = await w.recognize(pad, {}, { text: true, blocks: true });
+    return { text: joinWords(data), confidence: data.confidence / 100, engine: 'tesseract' };
+  };
   await w.setParameters({ tessedit_pageseg_mode: '7' as never, tessedit_char_whitelist: WHITELIST[mode] });
   let tess: FieldReading;
   try {
-    const { data } = await w.recognize(pad, {}, { text: true, blocks: true });
-    tess = { text: joinWords(data), confidence: data.confidence / 100, engine: 'tesseract' };
+    tess = await read(56);
+    // stability check: a confident text reading must survive a second reading at another scale.
+    // Printed text does; misread handwriting usually does not. Disagreement is never "good".
+    if (mode === 'text' && tess.text && tess.confidence >= STABLE_CHECK_FROM) {
+      const again = await read(40);
+      if (norm(again.text) !== norm(tess.text)) tess = { ...tess, confidence: Math.min(tess.confidence, UNSTABLE_CAP), alt: again.text || undefined };
+    }
   } finally {
     await w.setParameters({ tessedit_pageseg_mode: '6' as never, tessedit_char_whitelist: '' });
   }

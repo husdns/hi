@@ -61,6 +61,11 @@ export async function putKv(key: string, value: unknown) {
   await db.put('kv', value, key);
 }
 
+export async function delKv(key: string) {
+  const db = await getDB();
+  await db.delete('kv', key);
+}
+
 /* ---------------- lock ---------------- */
 
 export async function getLockMeta(): Promise<LockMeta | undefined> {

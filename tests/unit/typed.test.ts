@@ -89,3 +89,13 @@ describe('records', () => {
     expect(markReviewed(s, STUDENT_FIELDS, { dropCrops: true }).fields.firstName.crop).toBeUndefined();
   });
 });
+
+describe('common-names list (trust only, never fills anything)', async () => {
+  const { isCommonName } = await import('../../src/core/names');
+  it('knows common and compound names', () => {
+    for (const n of ['حميد', 'علي', 'عبد الله', 'عبد الزهراء', 'نور الدين', 'زهراء', 'فاطمه', 'ليلى']) expect(isCommonName(n), n).toBe(true);
+  });
+  it('misreads and rare names are not "common" (they need the user, they are not rejected)', () => {
+    for (const n of ['عاي', 'مر', 'عير الزشرا', 'عبد', 'زيف']) expect(isCommonName(n), n).toBe(false);
+  });
+});

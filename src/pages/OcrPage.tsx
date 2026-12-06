@@ -297,14 +297,14 @@ export default function OcrPage() {
           </>
         );
         if (results.length === 1) return (
-          <div key={r.student.id} className="mt-6">
+          <div key={r.student.id} className="mt-6" data-testid="ocr-result" data-kind={kind}>
             <h2 className="mb-2 px-1 font-semibold text-ink-2">{KIND_LABEL[kind].one}: البيانات المستخرجة — اضغط صورة أي حقل لمقارنتها</h2>
             {body}
             <EditorFooter student={r.student} onSaved={(s) => updateResult(i, s)} onDeleted={() => setResults([])} />
           </div>
         );
         return (
-          <details key={r.student.id} className="mt-3 rounded-[1.375rem] bg-surface p-3 elev-1" open={i === 0}>
+          <details key={r.student.id} className="mt-3 rounded-[1.375rem] bg-surface p-3 elev-1" open data-testid="ocr-result" data-kind={kind}>
             <summary className="cursor-pointer font-semibold">{KIND_LABEL[kind].one} {i + 1}: {r.student.fields.firstName?.value || 'بلا اسم'} {r.student.fields.fatherName?.value ?? ''}</summary>
             <div className="mt-3">{body}</div>
           </details>

@@ -71,6 +71,7 @@ export function checkValue(def: FieldDef | undefined, raw: string): Checked {
   switch (t) {
     case 'name': {
       const v = cleanName(r);
+      if (!/\p{L}/u.test(r)) return { value: '', ok: false, reason: 'القيمة ليست اسماً عربياً واضحاً' };
       if (v.replace(/\s/g, '').length < 2) return { value: '', ok: false, reason: 'حرف واحد فقط — ليس اسماً' };
       if (!isPlausibleArabicName(v)) return { value: '', ok: false, reason: v.split(' ').length > 4 ? 'كلام كثير بعد اسم الحقل، أعد نطق الاسم فقط' : 'القيمة ليست اسماً عربياً واضحاً' };
       return { value: v, ok: true };

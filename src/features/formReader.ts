@@ -12,6 +12,7 @@ import { checkValue, fieldType } from '../core/fieldTypes';
 import { detectKind, identifyTemplate, locateByLabels, locateByTemplate, pageKeywords, type FormTemplate, type Located } from '../core/layout';
 import { parseStudentText } from '../core/parser';
 import type { FieldDef, RecordKind } from '../core/schema';
+import { GIVEN_NAME_FIELDS, isCommonName } from '../core/names';
 import { needsConfirmFor } from '../core/students';
 import type { FieldValue } from '../core/types';
 import { cropTo, ocrSegments, recognize, recognizeField, thumbnail, type LineMode, type OcrOutput, type PrepResult } from './ocr';
@@ -85,7 +86,11 @@ export async function readPage(prep: PrepResult, o: ReadOptions): Promise<PageRe
     if (loc.words.length) {
       const pageText = loc.words.map((w) => w.text).join(' ');
       const pageConf = Math.min(...loc.words.map((w) => w.confidence));
-      if (!best.text || pageConf > best.confidence + 0.1 && !best.engine.includes('digits')) best = { text: pageText, confidence: pageConf, engine: 'tesseract', alt: best.text || undefined };
+      const same = normalizeForMatch(pageText).replace(/\s+/g, '') === normalizeForMatch(best.text).replace(/\s+/g, '');
+      if (!best.text) best = { text: pageText, confidence: pageConf, engine: 'tesseract' };
+      else if (!same && pageConf >= best.confidence && !best.engine.includes('digits')) best = { text: pageText, confidence: Math.min(pageConf, 0.84), engine: 'tesseract', alt: best.text };
+      // two independent readings of the same box disagree: keep the other one for the user, never "good"
+      else if (!same && !best.engine.includes('digits')) best = { ...best, alt: best.alt ?? pageText, confidence: Math.min(best.confidence, 0.84) };
     }
     const raw = best.text.replace(/^[\s:：.\-–_]+|[\s:：.\-–_]+$/g, '').trim();
     if (!raw) { fields[loc.key] = { key: loc.key, how: loc.how, box: loc.box, problem: 'المربع فارغ أو لم يُقرأ — أدخل القيمة يدوياً', fv: { value: '', source: 'ocr', engine: 'tesseract', crop, needsConfirm: true } }; continue; }
@@ -94,7 +99,13 @@ export async function readPage(prep: PrepResult, o: ReadOptions): Promise<PageRe
       ? { value: c.value, raw, source: 'ocr', engine: best.engine, alt: best.alt, confidence: best.confidence > 0 ? best.confidence : undefined, crop, agreed: best.engine === 'tesseract+digits' || undefined }
       : { value: '', invalid: raw, raw, source: 'ocr', engine: best.engine, alt: best.alt, confidence: best.confidence > 0 ? best.confidence : undefined, crop };
     fv.needsConfirm = !c.ok || !!c.warn || needsConfirmFor(fv, o.minConfidence);
-    fields[loc.key] = { key: loc.key, fv, how: loc.how, box: loc.box, problem: c.ok ? c.warn : c.reason };
+    // handwriting can be misread consistently: a given name outside the common-names list needs a look
+    let problem = c.ok ? c.warn : c.reason;
+    if (c.ok && !fv.needsConfirm && !fv.agreed && GIVEN_NAME_FIELDS.has(def.key) && !isCommonName(c.value)) {
+      fv.needsConfirm = true;
+      problem = 'اسم غير موجود في قائمة الأسماء الشائعة — قارنه بالصورة ثم اقبله';
+    }
+    fields[loc.key] = { key: loc.key, fv, how: loc.how, box: loc.box, problem };
   }
 
   // fall-back: "label value" text anywhere on the page for fields not located by layout
@@ -103,8 +114,10 @@ export async function readPage(prep: PrepResult, o: ReadOptions): Promise<PageRe
   for (const pf of Object.values(parsed.fields)) {
     if (pf.status === 'unclear' || fields[pf.key]?.fv?.value) continue;
     const fv: FieldValue = { value: pf.value, raw: pf.raw, source: 'ocr', engine: 'tesseract', confidence: pf.confidence };
-    fv.needsConfirm = pf.status !== 'ok' || needsConfirmFor(fv, o.minConfidence);
-    fields[pf.key] = { key: pf.key, fv, how: 'text-scan' };
+    // found in the page text, not in its own box: there is no crop to compare with, so the user must confirm it
+    fv.needsConfirm = true;
+    fv.confidence = pf.confidence !== undefined ? Math.min(pf.confidence, 0.84) : undefined;
+    fields[pf.key] = { key: pf.key, fv, how: 'text-scan', problem: 'قُرئت من نص الصفحة دون تحديد مربعها — قارنها بالاستمارة' };
   }
   o.onStage?.('اكتملت القراءة', 1);
   // never keep anything that was read as a value (names, numbers) in template keywords

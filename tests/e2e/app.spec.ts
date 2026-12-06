@@ -6,11 +6,11 @@ import { fillManual, installFakeSpeech, LABELS, SAMPLE, say } from './helpers';
 test.describe('EMIS Epic Voice Assistant — mobile', () => {
   test('dashboard shows every entry point and no horizontal overflow', async ({ page }) => {
     await page.goto('/');
-    for (const t of ['إضافة طالب صوتياً', 'من صورة الاستمارة', 'إدخال يدوي', 'استيراد Excel', 'قائمة الطلاب المجهزة', 'سجل العمليات', 'الإعدادات', 'الاتصال بنظام EMIS']) {
+    for (const t of ['إضافة طالب صوتياً', 'من صورة الاستمارة', 'إدخال طالب يدوياً', 'استيراد Excel', 'تصدير لـ EMIS', 'استمارة الكادر والموظفين', 'قائمة الطلاب المجهزة', 'سجل العمليات', 'الإعدادات', 'الاتصال بنظام EMIS']) {
       await expect(page.getByText(t, { exact: true }).first()).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.dir)).toBe('rtl');
-    for (const r of ['/', '/voice', '/ocr', '/manual', '/import', '/students', '/emis', '/settings', '/log']) {
+    for (const r of ['/', '/voice', '/ocr', '/manual', '/import', '/students', '/emis', '/settings', '/log', '/export', '/students?kind=staff', '/voice?kind=staff']) {
       await page.goto('/#' + r);
       await page.waitForTimeout(300);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -21,8 +21,10 @@ test.describe('EMIS Epic Voice Assistant — mobile', () => {
   test('manual entry: field order, required check, draft persists after reload, review', async ({ page }) => {
     await page.goto('/#/manual');
     await page.locator('#f-firstName').waitFor();
-    const labels = await page.locator('ol[aria-label="حقول الطالب بترتيب EMIS"] label').allInnerTexts();
-    expect(labels.map((l) => l.replace(' *', '').trim())).toEqual(Object.values(LABELS));
+    const labels = await page.locator('ol[aria-label="الحقول بترتيب الاستمارة"] label').allInnerTexts();
+    const clean = labels.map((l) => l.replace(' *', '').trim());
+    expect(clean.slice(0, 8)).toEqual(Object.values(LABELS));
+    expect(clean.slice(8)).toEqual(['تاريخ الميلاد', 'محل الولادة', 'الجنس', 'رقم البطاقة الوطنية']);
     await fillManual(page, { firstName: SAMPLE.firstName, fatherName: SAMPLE.fatherName });
     await expect(page.getByRole('button', { name: 'تأكيد المراجعة' })).toBeDisabled();
     await page.getByRole('button', { name: 'حفظ المسودة' }).click();
@@ -33,7 +35,7 @@ test.describe('EMIS Epic Voice Assistant — mobile', () => {
     await page.getByText('أحمد علي').click();
     await fillManual(page, { grandfatherName: SAMPLE.grandfatherName, motherName: SAMPLE.motherName, motherFatherName: SAMPLE.motherFatherName });
     await page.getByRole('button', { name: 'تأكيد المراجعة' }).click();
-    await expect(page.getByText('تمت المراجعة — الطالب جاهز للإدخال في EMIS')).toBeVisible();
+    await expect(page.getByText('تمت المراجعة — السجل جاهز للإدخال في EMIS')).toBeVisible();
     await page.goto('/#/students');
     await expect(page.getByText('جاهز', { exact: true })).toBeVisible();
   });
@@ -65,7 +67,7 @@ test.describe('EMIS Epic Voice Assistant — mobile', () => {
     await page.getByRole('dialog').getByRole('button', { name: 'متابعة التعديل' }).click();
 
     await say(page, { text: 'طالب جديد' });
-    await expect(page.getByText('حُفظ الطالب السابق كمسودة')).toBeVisible();
+    await expect(page.getByText(/حُفظ السجل السابق كمسودة/)).toBeVisible();
     await expect(page.locator('#f-firstName')).toHaveValue('');
     await say(page, { text: 'تعديل اسم الطالب' }, { text: 'مصطفى' });
     await expect(page.locator('#f-firstName')).toHaveValue('مصطفى');
@@ -111,7 +113,8 @@ test.describe('EMIS Epic Voice Assistant — mobile', () => {
     await expect(page.locator('#f-grandfatherName')).toHaveValue('منير');
     await expect(page.locator('#f-surname')).toHaveValue('الربيعي');
     await expect(page.locator('#f-motherFatherName')).toHaveValue('صباح');
-    await expect(page.locator('li[data-field=firstName]').getByText(/ثقة \d+%/)).toBeVisible();
+    await expect(page.locator('[data-field=firstName]')).toHaveAttribute('data-trust', 'good');
+    await expect(page.locator('[data-field=firstName]')).toContainText(/قراءة جيدة\s*\d+%/);
     // the mother's grandfather is not in the photo: left empty, never invented
     await expect(page.locator('#f-motherGrandfatherName')).toHaveValue('');
   });
@@ -129,8 +132,8 @@ test.describe('EMIS Epic Voice Assistant — mobile', () => {
     await page.goto('/#/import');
     await page.getByTestId('xlsx-file').setInputFiles({ name: 'students.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: buf });
     await expect(page.getByText('أعمدة تم تجاهلها: ت، ملاحظات')).toBeVisible();
-    await page.getByRole('button', { name: /استيراد 13 طالب/ }).click();
-    await expect(page.getByText('الطالب 1 من 13')).toBeVisible();
+    await page.getByRole('button', { name: /استيراد 13 سجل/ }).click();
+    await expect(page.getByText(/السجل 1 من 13/)).toBeVisible();
 
     await page.goto('/#/students');
     await expect(page.locator('ul > li')).toHaveCount(13);
@@ -138,13 +141,17 @@ test.describe('EMIS Epic Voice Assistant — mobile', () => {
     await expect(page.locator('ul > li')).toHaveCount(1);
     await page.getByRole('searchbox').fill('');
 
+    await page.goto('/#/export');
+    await expect(page.getByRole('heading', { name: 'تصدير لـ EMIS' })).toBeVisible();
+    await page.waitForTimeout(400);
+    await page.getByRole('radio', { name: /^الكل/ }).check();
     const dl = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'تصدير Excel' }).click();
+    await page.getByRole('button', { name: /تنزيل XLSX/ }).click();
     const file = await (await dl).path();
     const out = new ExcelJS.Workbook();
     await out.xlsx.load(readFileSync(file) as never);
-    const header = (out.worksheets[0].getRow(1).values as string[]).slice(1, 10).map((h) => String(h).replace(' *', ''));
-    expect(header).toEqual(['ت', ...Object.values(LABELS)]);
+    const header = (out.worksheets[0].getRow(1).values as string[]).slice(1, 9).map((h) => String(h));
+    expect(header).toEqual(Object.values(LABELS));
     expect(out.worksheets[0].rowCount).toBe(14);
   });
 
@@ -156,7 +163,7 @@ test.describe('EMIS Epic Voice Assistant — mobile', () => {
     await page.goto('/#/');
     await page.goto('/#/manual');
     await fillManual(page, { ...all, motherName: 'ربابه' });
-    await expect(page.getByText(/يوجد طالب مشابه جداً|هذا الطالب موجود مسبقاً/)).toBeVisible();
+    await expect(page.getByText(/يوجد سجل مشابه جداً|هذا السجل موجود مسبقاً/)).toBeVisible();
   });
 
   test('EMIS bridge fills the practice form, verifies, never presses Save', async ({ page, context }) => {
