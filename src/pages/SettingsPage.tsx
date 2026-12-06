@@ -5,11 +5,12 @@ import { decodeDiscovered } from '../bridge/payload';
 import { disableLock, enableLock, wipeAll } from '../core/db';
 import { normalizeForMatch } from '../core/arabic';
 import { exportStudentsXlsx } from '../core/excel';
-import { BASE_FIELDS, makeCustomFieldKey, type FieldDef } from '../core/schema';
+import { baseFieldsFor, makeCustomFieldKey, type FieldDef, type RecordKind } from '../core/schema';
 import type { Theme } from '../core/types';
 import { speechSupported } from '../features/speech';
 import { warmOcrCache } from '../features/ocr';
-import { Badge, Button, cx, downloadBlob, IconButton, PageHeader, Section, Sheet, Surface, Toggle } from '../ui/kit';
+import { Badge, Button, cx, downloadBlob, IconButton, KindSwitch, PageHeader, Section, Sheet, Surface, Toggle } from '../ui/kit';
+import { kindOf } from '../core/students';
 
 function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: [T, string][]; onChange: (v: T) => void; label: string }) {
   return (
@@ -32,7 +33,14 @@ function Range({ label, value, onChange, min = 0.3, max = 0.95 }: { label: strin
 }
 
 export default function SettingsPage() {
-  const { settings, updateSettings, schema, students, toast, log, lockEnabled, refreshLock, reload } = useStore();
+  const { settings, updateSettings, schemaFor, students, toast, log, lockEnabled, refreshLock, reload } = useStore();
+  const [fkind, setFkind] = useState<RecordKind>('student');
+  const schema = schemaFor(fkind);
+  const BASE_FIELDS = baseFieldsFor(fkind);
+  const EX = fkind === 'staff' ? 'staffExtraFields' : 'extraFields';
+  const OV = fkind === 'staff' ? 'staffFieldOverrides' : 'fieldOverrides';
+  const extraFields = settings[EX] ?? [];
+  const fieldOverrides = settings[OV] ?? {};
   const [pinSheet, setPinSheet] = useState(false);
   const [pin1, setPin1] = useState('');
   const [pin2, setPin2] = useState('');
@@ -42,7 +50,7 @@ export default function SettingsPage() {
   const [newField, setNewField] = useState('');
   const [discCode, setDiscCode] = useState('');
 
-  const setRequired = (f: FieldDef, required: boolean) => updateSettings({ fieldOverrides: { ...settings.fieldOverrides, [f.key]: { ...(settings.fieldOverrides[f.key] ?? {}), required } } });
+  const setRequired = (f: FieldDef, required: boolean) => updateSettings({ [OV]: { ...fieldOverrides, [f.key]: { ...(fieldOverrides[f.key] ?? {}), required } } });
 
   const addCustom = (label: string, required = false, origin: FieldDef['origin'] = 'user', order?: number) => {
     const l = label.trim();
@@ -55,8 +63,8 @@ export default function SettingsPage() {
   const importDiscovered = () => {
     const list = decodeDiscovered(discCode);
     if (!list) { toast('الرمز غير صالح — انسخه من زر «اكتشاف حقول الصفحة» في جسر EMIS', 'bad'); return; }
-    const extra: FieldDef[] = [...settings.extraFields];
-    const overrides = { ...settings.fieldOverrides };
+    const extra: FieldDef[] = [...extraFields];
+    const overrides = { ...fieldOverrides };
     let added = 0, matched = 0;
     list.forEach((d, i) => {
       const base = BASE_FIELDS.find((b) => [b.label, ...b.aliases].some((a) => normalizeForMatch(a) === normalizeForMatch(d.label)));
@@ -65,7 +73,7 @@ export default function SettingsPage() {
       extra.push({ key: makeCustomFieldKey(d.label), label: d.label, required: d.required, order: i + 1, aliases: [d.label], origin: 'emis-discovered', emisLabel: d.label });
       added++;
     });
-    updateSettings({ extraFields: extra, fieldOverrides: overrides });
+    updateSettings({ [EX]: extra, [OV]: overrides });
     setDiscCode('');
     toast(`طابقت ${matched} حقلاً وأضفت ${added} حقلاً جديداً بترتيب صفحة EMIS`, 'ok');
   };
@@ -122,29 +130,32 @@ export default function SettingsPage() {
         </Surface>
       </Section>
 
-      <Section title="حقول EMIS">
+      <Section title="حقول الاستمارات">
         <Surface className="p-4">
-          <p className="text-[0.9rem] text-ink-3">الحقول الثمانية الأساسية مأخوذة من لقطة شاشة EMIS. تحديد الإلزامي منها افتراض قابل للتعديل لأن اللقطة لا تُظهره. لاكتشاف بقية الحقول من EMIS نفسه استخدم «اكتشاف حقول الصفحة» في جسر EMIS ثم الصق الرمز هنا.</p>
+          <KindSwitch value={fkind} onChange={setFkind} />
+          <p className="text-[0.9rem] text-ink-3">{fkind === 'student'
+            ? 'الحقول الثمانية الأولى مأخوذة من لقطة شاشة EMIS، وتحديد الإلزامي منها افتراض قابل للتعديل. حقول الميلاد والجنس والبطاقة أُضيفت من قائمة متطلباتك وهي اختيارية.'
+            : 'حقول الموظفين مأخوذة من قائمة متطلباتك ولم تُطابَق بعد مع شاشة EMIS الحقيقية، وكلها اختيارية افتراضياً.'} لاكتشاف الحقول من EMIS نفسه استخدم «اكتشاف حقول الصفحة» في جسر EMIS ثم الصق الرمز هنا.</p>
           <ul className="mt-2 divide-y divide-line/60">
             {schema.map((f) => (
               <li key={f.key} className="flex items-center gap-2">
                 <span className="w-6 text-center text-[0.8rem] text-ink-3 tnum">{f.order}</span>
-                <div className="flex-1"><Toggle checked={f.required} onChange={(v) => setRequired(f, v)} label={f.label} hint={f.origin === 'emis-discovered' ? 'مكتشف من EMIS' : f.origin === 'user' ? 'مضاف يدوياً' : undefined} /></div>
+                <div className="flex-1"><Toggle checked={f.required} onChange={(v) => setRequired(f, v)} label={f.label} hint={f.origin === 'emis-discovered' ? 'مكتشف من EMIS' : f.origin === 'user' ? 'مضاف يدوياً' : f.origin === 'spec' ? 'من قائمة المتطلبات' : undefined} /></div>
                 {f.origin !== 'emis-screenshot' && !BASE_FIELDS.some((b) => b.key === f.key) && (
-                  <IconButton label={`حذف حقل ${f.label}`} onClick={() => updateSettings({ extraFields: settings.extraFields.filter((x) => x.key !== f.key) })}><Trash2 className="size-4.5 text-bad" /></IconButton>
+                  <IconButton label={`حذف حقل ${f.label}`} onClick={() => updateSettings({ [EX]: extraFields.filter((x) => x.key !== f.key) })}><Trash2 className="size-4.5 text-bad" /></IconButton>
                 )}
               </li>
             ))}
           </ul>
           <div className="mt-3 flex gap-2">
             <input value={newField} onChange={(e) => setNewField(e.target.value)} placeholder="اسم حقل إضافي كما في EMIS" className="min-h-12 min-w-0 flex-1 rounded-xl border border-line bg-canvas/60 px-3 outline-none focus:border-gold" />
-            <Button icon={<Plus className="size-4" />} onClick={() => { const f = addCustom(newField); if (f) { updateSettings({ extraFields: [...settings.extraFields, f] }); setNewField(''); } else toast('الحقل فارغ أو موجود', 'warn'); }}>إضافة</Button>
+            <Button icon={<Plus className="size-4" />} onClick={() => { const f = addCustom(newField); if (f) { updateSettings({ [EX]: [...extraFields, f] }); setNewField(''); } else toast('الحقل فارغ أو موجود', 'warn'); }}>إضافة</Button>
           </div>
           <div className="mt-3 flex gap-2">
             <input value={discCode} onChange={(e) => setDiscCode(e.target.value)} dir="ltr" placeholder="EMISFIELDS:…" aria-label="رمز الحقول المكتشفة" className="min-h-12 min-w-0 flex-1 rounded-xl border border-line bg-canvas/60 px-3 outline-none focus:border-gold" />
             <Button icon={<Upload className="size-4" />} disabled={!discCode} onClick={importDiscovered}>استيراد</Button>
           </div>
-          {Object.keys(settings.fieldOverrides).length > 0 && <Button size="sm" variant="ghost" className="mt-2" onClick={() => updateSettings({ fieldOverrides: {} })}>إعادة الإعدادات الافتراضية للحقول</Button>}
+          {Object.keys(fieldOverrides).length > 0 && <Button size="sm" variant="ghost" className="mt-2" onClick={() => updateSettings({ [OV]: {} })}>إعادة الإعدادات الافتراضية للحقول</Button>}
         </Surface>
       </Section>
 
@@ -172,7 +183,12 @@ export default function SettingsPage() {
 
       <Section title="البيانات">
         <Surface className="flex flex-col gap-2 p-4">
-          <Button icon={<Download className="size-4" />} disabled={!students.length} onClick={async () => downloadBlob(await exportStudentsXlsx(students, schema), 'نسخة-احتياطية-طلاب.xlsx')}>نسخة احتياطية Excel لكل الطلاب</Button>
+          <Button icon={<Download className="size-4" />} disabled={!students.length} onClick={async () => {
+            for (const k of ['student', 'staff'] as const) {
+              const list = students.filter((x) => kindOf(x) === k);
+              if (list.length) downloadBlob(await exportStudentsXlsx(list, schemaFor(k), { kind: k }), k === 'staff' ? 'نسخة-احتياطية-موظفين.xlsx' : 'نسخة-احتياطية-طلاب.xlsx');
+            }
+          }}>نسخة احتياطية Excel (ملف للطلاب وملف للموظفين)</Button>
           <Button variant="danger" icon={<Trash2 className="size-4" />} onClick={() => setWipeSheet(true)}>حذف جميع البيانات من هذا الجهاز</Button>
         </Surface>
       </Section>

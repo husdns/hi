@@ -1,10 +1,11 @@
 /** Excel import / export (ExcelJS, loaded on demand to keep first load light). */
-import { cleanName, isPlausibleArabicName, normalizeForMatch } from './arabic';
-import type { FieldDef } from './schema';
+import { normalizeForMatch } from './arabic';
+import { checkValue, fieldType } from './fieldTypes';
+import type { FieldDef, RecordKind } from './schema';
 import { emptyStudent, touch } from './students';
 import type { Student } from './types';
 
-async function loadExcel() {
+export async function loadExcel() {
   const mod = await import('exceljs');
   return (mod as unknown as { default?: typeof import('exceljs') }).default ?? mod;
 }
@@ -12,11 +13,11 @@ async function loadExcel() {
 const STATUS_LABEL = { not_ready: 'غير جاهز', ready: 'جاهز للإدخال', sent: 'قيد التعبئة', entered: 'أُدخل في EMIS' } as const;
 const REVIEW_LABEL = { draft: 'مسودة', reviewed: 'تمت المراجعة' } as const;
 
-export async function exportStudentsXlsx(students: Student[], schema: FieldDef[], opts: { template?: boolean } = {}): Promise<Blob> {
+export async function exportStudentsXlsx(students: Student[], schema: FieldDef[], opts: { template?: boolean; kind?: RecordKind } = {}): Promise<Blob> {
   const ExcelJS = await loadExcel();
   const wb = new ExcelJS.Workbook();
   wb.creator = 'EMIS Epic Voice Assistant';
-  const ws = wb.addWorksheet('الطلاب', { views: [{ rightToLeft: true, state: 'frozen', ySplit: 1 }] });
+  const ws = wb.addWorksheet(opts.kind === 'staff' ? 'الموظفون' : 'الطلاب', { views: [{ rightToLeft: true, state: 'frozen', ySplit: 1 }] });
   const cols = [
     { header: 'ت', key: '__n', width: 6 },
     ...schema.map((f) => ({ header: f.label + (f.required ? ' *' : ''), key: f.key, width: 18 })),
@@ -45,6 +46,8 @@ export async function exportStudentsXlsx(students: Student[], schema: FieldDef[]
     ws.addRow(row);
   });
   if (!opts.template) ws.getColumn('__created').numFmt = 'yyyy-mm-dd hh:mm';
+  // numbers that are identifiers keep their leading zeros: stored and formatted as text
+  for (const f of schema) if (['id', 'phone', 'code', 'date', 'year'].includes(fieldType(f))) ws.getColumn(f.key).numFmt = '@';
   const buf = await wb.xlsx.writeBuffer();
   return new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 }
@@ -92,7 +95,7 @@ function cellText(v: unknown): string {
   return String(v);
 }
 
-export async function importStudentsXlsx(data: ArrayBuffer, schema: FieldDef[]): Promise<ImportResult> {
+export async function importStudentsXlsx(data: ArrayBuffer, schema: FieldDef[], kind: RecordKind = 'student'): Promise<ImportResult> {
   const ExcelJS = await loadExcel();
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.load(data);
@@ -121,16 +124,18 @@ export async function importStudentsXlsx(data: ArrayBuffer, schema: FieldDef[]):
   const rows: ImportRow[] = [];
   for (let r = headerRow + 1; r <= ws.rowCount; r++) {
     const row = ws.getRow(r);
-    const s = emptyStudent('excel');
+    const s = emptyStudent('excel', kind);
     const problems: string[] = [];
     let any = false;
     for (const m of mapped) {
-      const raw = cellText(row.getCell(m.column).value).trim();
+      const cell = row.getCell(m.column).value;
+      const raw = (cell instanceof Date ? cell.toISOString().slice(0, 10) : cellText(cell)).trim();
       if (!raw) continue;
       any = true;
-      const v = cleanName(raw);
-      if (!isPlausibleArabicName(v)) problems.push(`«${m.field.label}» قيمة غير صالحة`);
-      s.fields[m.field.key] = { value: v || raw, source: 'excel', needsConfirm: !isPlausibleArabicName(v) };
+      const c = checkValue(m.field, raw);
+      if (!c.ok) problems.push(`«${m.field.label}» ${c.reason ?? 'قيمة غير صالحة'}`);
+      else if (c.warn) problems.push(`«${m.field.label}» ${c.warn}`);
+      s.fields[m.field.key] = c.ok ? { value: c.value, source: 'excel', raw, needsConfirm: !!c.warn } : { value: '', invalid: raw, raw, source: 'excel', needsConfirm: true };
     }
     if (!any) continue;
     for (const f of schema) if (f.required && !s.fields[f.key]?.value) problems.push(`«${f.label}» فارغ`);

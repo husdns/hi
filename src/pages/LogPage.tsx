@@ -15,6 +15,8 @@ const TEXT: Record<LogAction, (e: LogEntry) => string> = {
   'ocr.run': (e) => `قراءة ${e.count ?? 0} صورة`,
   'excel.import': (e) => `استيراد ${e.count ?? 0} طالب من Excel`,
   'excel.export': (e) => `تصدير ${e.count ?? 0} طالب إلى Excel`,
+  'vision.ocr': (e) => `قراءة بالرؤية عبر Worker (${e.count ?? 0} صورة)`,
+  'export.profile': (e) => `تصدير ${e.count ?? 0} سجل بملف تصدير ${e.detail ?? ''}`,
   'emis.copy': (e) => `نسخ بيانات ${e.count ?? 1} طالب لـ EMIS`,
   'emis.bridge': () => 'استخدام جسر EMIS',
   'data.wipe': () => 'حذف جميع البيانات',

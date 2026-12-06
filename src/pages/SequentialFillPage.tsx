@@ -10,8 +10,9 @@ import { Badge, Button, Confirm, copyText, cx, Empty, PageHeader, Surface } from
 export default function SequentialFillPage() {
   const { id } = useParams();
   const nav = useNavigate();
-  const { students, schema, settings, saveStudent, toast, log } = useStore();
+  const { students, schemaFor, settings, saveStudent, toast, log } = useStore();
   const s = students.find((x) => x.id === id);
+  const schema = schemaFor(s?.kind);
   const [i, setI] = useState(0);
   const [copied, setCopied] = useState<Set<string>>(new Set());
   const [askDone, setAskDone] = useState(false);

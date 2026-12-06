@@ -9,11 +9,13 @@
  *    as `unclear` so the UI asks the user to say it again;
  *  - low recogniser confidence marks the field `needsConfirm`.
  */
-import { cleanName, isPlausibleArabicName, normalizeForMatch } from './arabic';
+import { cleanName, normalizeForMatch } from './arabic';
+import { checkValue, fieldType } from './fieldTypes';
 import type { FieldDef, FieldKey } from './schema';
 
 export type VoiceCommand =
   | { type: 'newStudent' }
+  | { type: 'newStaff' }
   | { type: 'deleteDraft' }
   | { type: 'nextField' }
   | { type: 'review' }
@@ -30,6 +32,8 @@ export interface ParsedField {
   /** raw words as heard/read before cleaning */
   raw: string;
   corrected?: boolean;
+  /** validation warning that does not block the value */
+  warn?: string;
 }
 
 export interface ParseResult {
@@ -54,7 +58,9 @@ interface Tok {
   stop: boolean;
 }
 
-const FILLERS = new Set(['هو', 'هي', 'يكون', 'تكون', 'كان', 'كانت', 'اسمه', 'اسمها', 'اسم', 'يعني', 'هذا', 'هاي', 'بس', 'شي', 'ال']);
+const FILLERS = new Set(['هو', 'هي', 'يكون', 'تكون', 'كان', 'كانت', 'اسمه', 'اسمها', 'اسم', 'يعني', 'هذا', 'هاي', 'بس', 'شي', 'ال', 'الى', 'الي', 'لي', 'خليه', 'خليها', 'صار', 'يصير', 'تصير', 'بدال', 'بدل', 'رقم', 'رقمه', 'رقمها']);
+/** "صحح اسم الأب إلى علي" / "غير … الى …" */
+const CORRECT_VERBS = ['صحح', 'صحيح', 'تصحيح', 'عدل', 'تعديل', 'غير', 'بدل'];
 const CORRECTION = new Set(['لا', 'لالا', 'قصدي', 'اقصد', 'عفوا', 'مو', 'بالعكس', 'اسف', 'اسفه']);
 const FULL_NAME_ALIASES = ['الاسم الرباعي', 'الاسم الثلاثي', 'الاسم الكامل', 'اسمه الكامل', 'اسمها الكامل', 'اسم الطالب الرباعي', 'اسم الطالب الثلاثي', 'الاسم الرباعي للطالب'];
 const FULL_NAME_KEY = '__fullName';
@@ -65,6 +71,10 @@ type Phrase = { words: string[]; kind: 'field'; key: FieldKey } | { words: strin
 
 const COMMANDS: { phrase: string; make: (next?: FieldKey) => VoiceCommand | null }[] = [
   { phrase: 'طالب جديد', make: () => ({ type: 'newStudent' }) },
+  { phrase: 'موظف جديد', make: () => ({ type: 'newStaff' }) },
+  { phrase: 'موظفه جديده', make: () => ({ type: 'newStaff' }) },
+  { phrase: 'تدريسي جديد', make: () => ({ type: 'newStaff' }) },
+  { phrase: 'تدريسيه جديده', make: () => ({ type: 'newStaff' }) },
   { phrase: 'طالبه جديده', make: () => ({ type: 'newStudent' }) },
   { phrase: 'حذف المسوده', make: () => ({ type: 'deleteDraft' }) },
   { phrase: 'احذف المسوده', make: () => ({ type: 'deleteDraft' }) },
@@ -79,15 +89,18 @@ const COMMANDS: { phrase: string; make: (next?: FieldKey) => VoiceCommand | null
   { phrase: 'حفظ المسوده', make: () => ({ type: 'saveDraft' }) },
   { phrase: 'احفظ المسوده', make: () => ({ type: 'saveDraft' }) },
   { phrase: 'احفظ', make: () => ({ type: 'saveDraft' }) },
-  { phrase: 'تعديل', make: (next) => (next ? { type: 'edit', field: next } : null) },
-  { phrase: 'عدل', make: (next) => (next ? { type: 'edit', field: next } : null) },
-  { phrase: 'غير', make: (next) => (next ? { type: 'edit', field: next } : null) },
+  ...CORRECT_VERBS.map((phrase) => ({ phrase, make: (next?: FieldKey): VoiceCommand | null => (next ? { type: 'edit', field: next } : null) })),
 ];
+
+const DOT = '\u2024';
+const COLON = '\ua789';
 
 function tokenize(segments: Segment[]): Tok[] {
   const toks: Tok[] = [];
   segments.forEach((s, seg) => {
-    const parts = s.text.split(/([،,.؛;:\n|]+)/);
+    // keep dots inside e-mails, dates (12.3.2015) and decimals: they are not sentence separators
+    const text = s.text.replace(/(?<=[\p{L}\p{N}])[.:](?=[\p{L}\p{N}])/gu, (c) => (c === '.' ? DOT : COLON));
+    const parts = text.split(/([،,.؛;:\n|]+)/);
     for (const part of parts) {
       if (/^[،,.؛;:\n|]+$/.test(part)) {
         if (toks.length && !part.includes(':')) toks[toks.length - 1].stop = true;
@@ -95,9 +108,10 @@ function tokenize(segments: Segment[]): Tok[] {
       }
       for (const w of part.split(/\s+/)) {
         if (!w) continue;
-        const norm = normalizeForMatch(w);
+        const orig = w.replaceAll(DOT, '.').replaceAll(COLON, ':');
+        const norm = normalizeForMatch(orig) || (/[\p{N}]/u.test(orig) ? orig : '');
         if (!norm) continue;
-        toks.push({ orig: w, norm, seg, stop: false });
+        toks.push({ orig, norm, seg, stop: false });
       }
     }
     if (toks.length && !s.noStop) toks[toks.length - 1].stop = true;
@@ -174,12 +188,15 @@ export function parseStudentText(input: string | Segment[], fields: FieldDef[], 
   const used = new Array(toks.length).fill(false);
   hits.forEach((h) => { for (let k = h.start; k < h.end; k++) used[k] = true; });
 
+  let correctNext = false;
+  const defs = new Map(fields.map((f) => [f.key, f]));
   for (let hi = 0; hi < hits.length; hi++) {
     const h = hits[hi];
     const nextHit = hits[hi + 1];
     if (h.phrase.kind === 'cmd') {
       const nextField = nextHit && nextHit.start === h.end && nextHit.phrase.kind === 'field' ? nextHit.phrase.key : undefined;
       const cmd = h.phrase.make(nextField);
+      if (cmd?.type === 'edit') correctNext = true;
       if (cmd) result.commands.push(cmd);
       else for (let k = h.start; k < h.end; k++) used[k] = false; // e.g. "غير" used as a normal word
       continue;
@@ -190,6 +207,8 @@ export function parseStudentText(input: string | Segment[], fields: FieldDef[], 
     while (s < limit && FILLERS.has(toks[s].norm)) { used[s] = true; s++; }
     let e = s;
     const isFull = h.phrase.key === FULL_NAME_KEY;
+    const explicitFix = correctNext;
+    correctNext = false;
     while (e < limit) {
       e++;
       if (toks[e - 1].stop && !isFull) break;
@@ -219,30 +238,35 @@ export function parseStudentText(input: string | Segment[], fields: FieldDef[], 
         result.fields.firstName = { key: 'firstName', value: '', raw, status: 'unclear', reason: 'الاسم الكامل غير واضح، قل كل جزء مع اسم حقله', confidence: segConf };
         continue;
       }
-      parts.forEach((p, idx) => assign(result, keys[idx], p, raw, segConf, minConf, corrected));
+      parts.forEach((p, idx) => assign(result, defs.get(keys[idx]), keys[idx], p, segConf, minConf, corrected || explicitFix));
       continue;
     }
-    assign(result, h.phrase.key, cleanName(raw), raw, segConf, minConf, corrected);
+    assign(result, defs.get(h.phrase.key), h.phrase.key, raw, segConf, minConf, corrected || explicitFix);
   }
 
   result.leftover = toks.filter((_, i) => !used[i]).map((t) => t.orig).join(' ');
   return result;
 }
 
-function assign(res: ParseResult, key: FieldKey, value: string, raw: string, conf: number | undefined, minConf: number, corrected: boolean) {
+function assign(res: ParseResult, def: FieldDef | undefined, key: FieldKey, raw: string, conf: number | undefined, minConf: number, corrected: boolean) {
   const prev = res.fields[key];
   let status: ParsedField['status'] = 'ok';
   let reason: string | undefined;
-  if (!raw.trim()) { status = 'unclear'; reason = 'لم يُسمع اسم بعد كلمة الحقل'; value = ''; }
-  else if (!isPlausibleArabicName(value) || cleanName(raw) !== value || /[0-9a-zA-Z]/.test(raw)) {
-    if (!isPlausibleArabicName(value)) { status = 'unclear'; reason = value.split(' ').length > 4 ? 'كلام كثير بعد اسم الحقل، أعد نطق الاسم فقط' : 'القيمة ليست اسماً عربياً واضحاً'; }
+  let warn: string | undefined;
+  let value = '';
+  if (!raw.trim()) { status = 'unclear'; reason = fieldType(def) === 'name' ? 'لم يُسمع اسم بعد كلمة الحقل' : 'لم تُسمع قيمة بعد كلمة الحقل'; }
+  else {
+    const c = checkValue(def, raw);
+    if (!c.ok) { status = 'unclear'; reason = c.reason; }
+    else { value = c.value; warn = c.warn; }
   }
-  if (status === 'ok' && conf !== undefined && conf < minConf) { status = 'needsConfirm'; reason = 'ثقة التعرّف منخفضة، تأكد من الاسم'; }
-  res.fields[key] = { key, value: status === 'unclear' ? '' : value, raw, confidence: conf, status, reason, corrected: corrected || !!prev };
+  if (status === 'ok' && conf !== undefined && conf < minConf) { status = 'needsConfirm'; reason = 'ثقة التعرّف منخفضة، تأكد من القيمة'; }
+  if (status === 'ok' && warn) { status = 'needsConfirm'; reason = warn; }
+  res.fields[key] = { key, value, raw, confidence: conf, status, reason, warn, corrected: corrected || !!prev };
 }
 
 /** Guided mode: the whole utterance is the value of the active field. */
-export function parseSingleValue(input: string | Segment[], key: FieldKey, minConfidence = 0.6): ParsedField {
+export function parseSingleValue(input: string | Segment[], key: FieldKey, minConfidence = 0.6, def?: FieldDef): ParsedField {
   const segments: Segment[] = typeof input === 'string' ? [{ text: input }] : input;
   const raw = segments.map((s) => s.text).join(' ').trim();
   const confs = segments.map((s) => s.confidence).filter((c): c is number => c !== undefined && c > 0);
@@ -255,6 +279,6 @@ export function parseSingleValue(input: string | Segment[], key: FieldKey, minCo
   const lastCorr = w.map((x) => normalizeForMatch(x)).map((n) => CORRECTION.has(n)).lastIndexOf(true);
   if (lastCorr >= 0 && lastCorr < w.length - 1) w = w.slice(lastCorr + 1);
   const r = w.join(' ');
-  assign(res, key, cleanName(r), r, conf, minConfidence, lastCorr >= 0);
+  assign(res, def ?? { key, label: key, required: false, order: 0, aliases: [], origin: 'user' }, key, r, conf, minConfidence, lastCorr >= 0);
   return res.fields[key];
 }

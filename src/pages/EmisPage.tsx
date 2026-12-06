@@ -18,7 +18,7 @@ const CHECKS: { title: string; verdict: Verdict; text: string }[] = [
 ];
 
 export default function EmisPage() {
-  const { students, schema, settings, updateSettings, toast, log, saveMany } = useStore();
+  const { students, schemaFor, settings, updateSettings, toast, log, saveMany } = useStore();
   const nav = useNavigate();
   const ready = useMemo(() => students.filter((s) => s.reviewStatus === 'reviewed' && s.entryStatus !== 'entered'), [students]);
   const [picked, setPicked] = useState<string[]>([]);
@@ -28,7 +28,7 @@ export default function EmisPage() {
   const copyCode = async () => {
     const list = chosen.length ? chosen : ready;
     if (!list.length) return;
-    if (await copyText(encodePayload(list, schema))) {
+    if (await copyText(encodePayload(list, (s) => schemaFor(s.kind)))) {
       await saveMany(list.map((s) => (s.entryStatus === 'ready' ? { ...s, entryStatus: 'sent' as const } : s)));
       log({ action: 'emis.copy', count: list.length });
       toast(`نُسخ رمز ${fmtNum(list.length)} طالب — افتح EMIS وشغّل الجسر`, 'ok');

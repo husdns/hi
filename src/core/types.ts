@@ -1,4 +1,5 @@
-import type { FieldDef, FieldKey } from './schema';
+import type { FieldDef, FieldKey, RecordKind } from './schema';
+import type { DateFormat } from './fieldTypes';
 
 export type FieldSource = 'voice' | 'ocr' | 'manual' | 'excel';
 
@@ -9,6 +10,18 @@ export interface FieldValue {
   confidence?: number;
   /** recogniser was unsure: user must confirm before the student can be marked reviewed */
   needsConfirm?: boolean;
+  /** which engine produced the value (tesseract, vision, webspeech …) */
+  engine?: string;
+  /** small JPEG data URL of the image region the value was read from (evidence for review) */
+  crop?: string;
+  /** text exactly as the engine returned it, before normalisation */
+  raw?: string;
+  /** two independent engines returned the same value */
+  agreed?: boolean;
+  /** the value failed type validation and was kept only as raw text */
+  invalid?: string;
+  /** the user explicitly accepted this machine-read value */
+  acceptedByUser?: boolean;
 }
 
 export type ReviewStatus = 'draft' | 'reviewed';
@@ -22,6 +35,8 @@ export type EntryStatus = 'not_ready' | 'ready' | 'sent' | 'entered';
 
 export interface Student {
   id: string;
+  /** missing on records created before the upgrade = 'student' */
+  kind?: RecordKind;
   fields: Record<FieldKey, FieldValue>;
   reviewStatus: ReviewStatus;
   entryStatus: EntryStatus;
@@ -44,6 +59,14 @@ export interface Settings {
   guidedVoice: boolean;
   extraFields: FieldDef[];
   fieldOverrides: Record<string, Partial<FieldDef>>;
+  staffExtraFields: FieldDef[];
+  staffFieldOverrides: Record<string, Partial<FieldDef>>;
+  /** delete evidence crops from a record once it is marked reviewed */
+  dropCropsOnReview: boolean;
+  /** optional vision OCR through the user's own Cloudflare Worker (off by default) */
+  visionWorkerUrl: string;
+  /** dateFormat used by the default export */
+  exportDateFormat: DateFormat;
   emisUrl: string;
   autoLockMinutes: number;
   onboarded: boolean;
@@ -59,6 +82,11 @@ export const DEFAULT_SETTINGS: Settings = {
   guidedVoice: false,
   extraFields: [],
   fieldOverrides: {},
+  staffExtraFields: [],
+  staffFieldOverrides: {},
+  dropCropsOnReview: true,
+  visionWorkerUrl: '',
+  exportDateFormat: 'yyyy-mm-dd',
   emisUrl: '',
   autoLockMinutes: 5,
   onboarded: false,
@@ -67,7 +95,7 @@ export const DEFAULT_SETTINGS: Settings = {
 export type LogAction =
   | 'student.create' | 'student.update' | 'student.delete' | 'student.review' | 'student.entered'
   | 'voice.parse' | 'ocr.run' | 'excel.import' | 'excel.export' | 'emis.copy' | 'emis.bridge'
-  | 'data.wipe' | 'lock.enable' | 'lock.disable' | 'settings.update' | 'error';
+  | 'vision.ocr' | 'export.profile' | 'data.wipe' | 'lock.enable' | 'lock.disable' | 'settings.update' | 'error';
 
 /** Log entries never contain student names – only ids, counts and codes. */
 export interface LogEntry {

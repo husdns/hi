@@ -1,12 +1,13 @@
 import { BadgeCheck, CheckSquare, Copy, Download, ListChecks, Search, Square, Trash2, Users, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useStore } from '../app/store';
 import { encodePayload } from '../bridge/payload';
 import { exportStudentsXlsx } from '../core/excel';
-import { displayName, findDuplicates, missingRequired, searchStudents } from '../core/students';
+import type { RecordKind } from '../core/schema';
+import { displayName, findDuplicates, kindOf, missingRequired, searchStudents } from '../core/students';
 import type { Student } from '../core/types';
-import { Badge, Button, Confirm, copyText, cx, downloadBlob, Empty, fmtDate, fmtNum, IconButton, PageHeader, Surface } from '../ui/kit';
+import { Badge, Button, Confirm, copyText, cx, downloadBlob, Empty, fmtDate, fmtNum, IconButton, KindSwitch, PageHeader, Surface } from '../ui/kit';
 
 type Filter = 'all' | 'draft' | 'ready' | 'entered' | 'dup';
 const FILTERS: [Filter, string][] = [['all', 'الكل'], ['draft', 'مسودات'], ['ready', 'جاهزة'], ['entered', 'أُدخلت'], ['dup', 'تكرار محتمل']];
@@ -20,8 +21,14 @@ function StatusBadge({ s, missing }: { s: Student; missing: number }) {
 }
 
 export default function StudentsPage() {
-  const { students, schema, removeMany, toast, log, saveMany } = useStore();
+  const { students: all, schemaFor, removeMany, toast, log, saveMany } = useStore();
   const nav = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const kind: RecordKind = params.get('kind') === 'staff' ? 'staff' : 'student';
+  const schema = schemaFor(kind);
+  // students and staff are never mixed: every view below works on one kind only
+  const students = useMemo(() => all.filter((s) => kindOf(s) === kind), [all, kind]);
+  const one = kind === 'staff' ? 'موظف' : 'طالب';
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [sel, setSel] = useState<Set<string> | null>(null);
@@ -41,38 +48,39 @@ export default function StudentsPage() {
   const toggle = (id: string) => setSel((p) => { const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); return n; });
 
   const exportXlsx = async (items: Student[]) => {
-    downloadBlob(await exportStudentsXlsx(items, schema), `طلاب-EMIS-${new Date().toISOString().slice(0, 10)}.xlsx`);
+    downloadBlob(await exportStudentsXlsx(items, schema), `${kind === 'staff' ? 'موظفين' : 'طلاب'}-${new Date().toISOString().slice(0, 10)}.xlsx`);
     log({ action: 'excel.export', count: items.length });
-    toast(`صُدّر ${fmtNum(items.length)} طالب`, 'ok');
+    toast(`صُدّر ${fmtNum(items.length)} ${one}`, 'ok');
   };
 
   const sendToEmis = async () => {
     const ready = chosen.filter((s) => s.reviewStatus === 'reviewed');
-    if (!ready.length) { toast('اختر طلاباً تمت مراجعتهم فقط', 'warn'); return; }
+    if (!ready.length) { toast('اختر سجلات تمت مراجعتها فقط', 'warn'); return; }
     if (ready.length < chosen.length) toast(`تم تجاهل ${chosen.length - ready.length} غير مُراجَع`, 'warn');
     if (await copyText(encodePayload(ready, schema))) {
       await saveMany(ready.map((s) => (s.entryStatus === 'ready' ? { ...s, entryStatus: 'sent' as const } : s)));
       log({ action: 'emis.copy', count: ready.length });
-      toast(`نُسخ رمز ${ready.length} طالب. الصقه في جسر EMIS.`, 'ok', { label: 'الاتصال بـ EMIS', run: () => nav('/emis') });
+      toast(`نُسخ رمز ${ready.length} ${one}. الصقه في جسر EMIS.`, 'ok', { label: 'الاتصال بـ EMIS', run: () => nav('/emis') });
       setSel(null);
     } else toast('تعذّر النسخ للحافظة', 'bad');
   };
 
   return (
     <div>
-      <PageHeader title="قائمة الطلاب" back="/" subtitle={<span className="tnum">{fmtNum(students.length)} طالب على هذا الجهاز</span>}
+      <PageHeader title={kind === 'staff' ? 'قائمة الكادر والموظفين' : 'قائمة الطلاب'} back="/" subtitle={<span className="tnum">{fmtNum(students.length)} {one} على هذا الجهاز</span>}
         actions={students.length > 0 && (sel
           ? <IconButton label="إلغاء التحديد" onClick={() => setSel(null)}><X className="size-5" /></IconButton>
           : <Button size="sm" variant="ghost" onClick={() => setSel(new Set())}>تحديد</Button>)} />
 
+      <KindSwitch value={kind} onChange={(k) => { setSel(null); setParams(k === 'staff' ? { kind: 'staff' } : {}, { replace: true }); }} />
       {students.length === 0 ? (
-        <Empty icon={<Users className="size-7" />} title="لا يوجد طلاب بعد" body="أضف طالباً بالصوت أو الصورة أو استورد ملف Excel."
-          action={<div className="flex gap-2"><Link to="/voice"><Button variant="gold">إضافة صوتياً</Button></Link><Link to="/import"><Button>استيراد</Button></Link></div>} />
+        <Empty icon={<Users className="size-7" />} title={kind === 'staff' ? 'لا يوجد موظفون بعد' : 'لا يوجد طلاب بعد'} body="أضف بالصوت أو الصورة أو الكتابة أو استورد ملف Excel."
+          action={<div className="flex gap-2"><Link to={`/voice?kind=${kind}`}><Button variant="gold">إضافة صوتياً</Button></Link><Link to={`/manual?kind=${kind}`}><Button>كتابة</Button></Link></div>} />
       ) : (
         <>
           <div className="relative">
             <Search className="pointer-events-none absolute start-3.5 top-1/2 size-5 -translate-y-1/2 text-ink-3" strokeWidth={1.75} />
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث بالاسم أو اسم الأب أو الأم…" aria-label="بحث"
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث بالاسم أو اسم الأب أو أي رقم…" aria-label="بحث"
               className="min-h-12 w-full rounded-2xl border border-line bg-surface ps-11 pe-3 outline-none elev-1 focus:border-gold focus:ring-2 focus:ring-gold/30" />
           </div>
           <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1" role="tablist">
@@ -85,7 +93,7 @@ export default function StudentsPage() {
           </div>
           <div className="mt-3 flex gap-2">
             <Link to="/review" className="flex-1"><Button block size="sm" icon={<ListChecks className="size-4.5" />}>مراجعة المسودات</Button></Link>
-            <Button size="sm" className="flex-1" icon={<Download className="size-4.5" />} onClick={() => exportXlsx(list)}>تصدير Excel</Button>
+            <Link to={`/export?kind=${kind}`} className="flex-1"><Button block size="sm" icon={<Download className="size-4.5" />}>تصدير EMIS</Button></Link>
           </div>
 
           <Surface as="div" className="mt-3 overflow-hidden">
@@ -99,7 +107,7 @@ export default function StudentsPage() {
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-semibold">{displayName(s)}</span>
                         <span className="block truncate text-[0.85rem] text-ink-3">
-                          {s.fields.motherName?.value ? `الأم: ${s.fields.motherName.value} · ` : ''}{fmtDate(s.updatedAt)}
+                          {kind === 'staff' && s.fields.jobTitle?.value ? `${s.fields.jobTitle.value} · ` : s.fields.motherName?.value ? `الأم: ${s.fields.motherName.value} · ` : ''}{fmtDate(s.updatedAt)}
                         </span>
                       </span>
                       {dupIds.has(s.id) && <Badge tone="warn">تكرار؟</Badge>}
@@ -131,7 +139,7 @@ export default function StudentsPage() {
           <IconButton label="حذف المحدد" disabled={!sel.size} onClick={() => setAskDelete(true)}><Trash2 className="size-5 text-bad" /></IconButton>
         </div>
       )}
-      <Confirm open={askDelete} onClose={() => setAskDelete(false)} danger title={`حذف ${fmtNum(chosen.length)} طالب؟`} confirmLabel="حذف نهائي"
+      <Confirm open={askDelete} onClose={() => setAskDelete(false)} danger title={`حذف ${fmtNum(chosen.length)} ${one}؟`} confirmLabel="حذف نهائي"
         body="ستُحذف المسودات المحددة من هذا الجهاز ولا يمكن استرجاعها." onConfirm={async () => { await removeMany(chosen.map((s) => s.id)); setSel(null); toast('تم الحذف', 'ok'); }} />
     </div>
   );

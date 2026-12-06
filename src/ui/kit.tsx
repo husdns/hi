@@ -215,3 +215,15 @@ export async function copyText(text: string): Promise<boolean> {
 
 export const fmtDate = (t: number) => new Intl.DateTimeFormat('ar-IQ', { numberingSystem: 'latn', dateStyle: 'medium', timeStyle: 'short' }).format(t);
 export const fmtNum = (n: number) => new Intl.NumberFormat('ar-IQ', { numberingSystem: 'latn' }).format(n);
+
+/** Students / staff switch. The two kinds are stored, listed and exported separately. */
+export function KindSwitch({ value, onChange, className }: { value: 'student' | 'staff'; onChange: (k: 'student' | 'staff') => void; className?: string }) {
+  return (
+    <div role="radiogroup" aria-label="نوع السجل" className={cx('mb-3 grid grid-cols-2 gap-1 rounded-2xl bg-surface-2 p-1', className)}>
+      {([['student', 'طلاب'], ['staff', 'كادر وموظفون']] as const).map(([k, l]) => (
+        <button key={k} role="radio" aria-checked={value === k} onClick={() => onChange(k)}
+          className={cx('press min-h-11 rounded-xl text-[0.95rem] font-semibold', value === k ? 'bg-surface text-ink elev-1' : 'text-ink-3')}>{l}</button>
+      ))}
+    </div>
+  );
+}

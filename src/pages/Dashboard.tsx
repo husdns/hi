@@ -1,8 +1,8 @@
 import { motion } from 'motion/react';
-import { BadgeCheck, Camera, ChevronLeft, FileSpreadsheet, History, Keyboard, Link2, ListChecks, Mic, Settings, Users } from 'lucide-react';
+import { BadgeCheck, BriefcaseBusiness, Camera, ChevronLeft, FileDown, FileSpreadsheet, History, Keyboard, Link2, ListChecks, Mic, Settings, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../app/store';
-import { displayName } from '../core/students';
+import { displayName, kindOf } from '../core/students';
 import { Badge, cx, fmtNum, Section, Surface } from '../ui/kit';
 
 function Row({ to, icon: Icon, title, sub, tone = 'neutral', count }: { to: string; icon: typeof Mic; title: string; sub: string; tone?: 'neutral' | 'gold'; count?: number }) {
@@ -24,11 +24,13 @@ function Row({ to, icon: Icon, title, sub, tone = 'neutral', count }: { to: stri
 }
 
 export function Dashboard() {
-  const { students } = useStore();
-  const drafts = students.filter((s) => s.reviewStatus === 'draft').length;
+  const { students: all } = useStore();
+  const students = all.filter((s) => kindOf(s) === 'student');
+  const staff = all.filter((s) => kindOf(s) === 'staff');
+  const drafts = all.filter((s) => s.reviewStatus === 'draft').length;
   const ready = students.filter((s) => s.entryStatus === 'ready').length;
   const entered = students.filter((s) => s.entryStatus === 'entered').length;
-  const recent = [...students].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 3);
+  const recent = [...all].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 3);
 
   return (
     <div>
@@ -60,8 +62,9 @@ export function Dashboard() {
       <Section title="طرق الإدخال الأخرى">
         <Surface as="div" className="overflow-hidden">
           <ul className="divide-y divide-line/70">
-            <Row to="/ocr" icon={Camera} title="من صورة الاستمارة" sub="كاميرا أو معرض، قراءة عربية على الجهاز" tone="gold" />
-            <Row to="/manual" icon={Keyboard} title="إدخال يدوي" sub="الحقول بترتيب EMIS نفسه" />
+            <Row to="/ocr" icon={Camera} title="من صورة الاستمارة" sub="طلاب أو موظفين — قراءة حقل بحقل مع صورة كل حقل" tone="gold" />
+            <Row to="/manual" icon={Keyboard} title="إدخال طالب يدوياً" sub="الحقول بترتيب EMIS نفسه" />
+            <Row to="/voice?kind=staff" icon={BriefcaseBusiness} title="استمارة الكادر والموظفين" sub="صوتاً أو كتابة — منفصلة تماماً عن الطلاب" />
             <Row to="/import" icon={FileSpreadsheet} title="استيراد Excel" sub="عشرات الطلاب دفعة واحدة" />
           </ul>
         </Surface>
@@ -71,6 +74,8 @@ export function Dashboard() {
         <Surface as="div" className="overflow-hidden">
           <ul className="divide-y divide-line/70">
             <Row to="/students" icon={Users} title="قائمة الطلاب المجهزة" sub="بحث، تكرار، تصدير" count={students.length} />
+            <Row to="/students?kind=staff" icon={BriefcaseBusiness} title="قائمة الكادر والموظفين" sub="سجلات منفصلة عن الطلاب" count={staff.length} />
+            <Row to="/export" icon={FileDown} title="تصدير لـ EMIS" sub="XLSX / CSV / ZIP حسب قالبك الرسمي" tone="gold" />
             <Row to="/review" icon={ListChecks} title="مراجعة المسودات" sub="طالب بطالب قبل الإدخال" count={drafts} />
             <Row to="/emis" icon={Link2} title="الاتصال بنظام EMIS" sub="جسر التعبئة والنسخ المتتابع" tone="gold" count={ready} />
             <Row to="/log" icon={History} title="سجل العمليات" sub="بدون أسماء الطلاب" />
