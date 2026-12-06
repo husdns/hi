@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>صفحة تدريب — ليست نظام EMIS</title>
+<style>
+  body{font-family:system-ui,Tahoma,sans-serif;background:#f3f4f8;margin:0;padding:16px;color:#1b2236}
+  .banner{background:#fff4d6;border:1px solid #e0b64a;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+  form{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+  .form-group label{display:block;font-size:14px;margin-bottom:4px;color:#3b4565}
+  .form-group input{width:100%;box-sizing:border-box;height:42px;border:1px solid #c9cfe0;border-radius:8px;padding:0 10px;font-size:16px}
+  button{margin-top:14px;height:44px;padding:0 22px;border-radius:10px;border:0;background:#1b6ef3;color:#fff;font-size:15px}
+  pre{direction:ltr;background:#0e1430;color:#cfe;padding:10px;border-radius:10px;font-size:12px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+  <div class="banner">هذه <b>صفحة تدريب محلية</b> لتجربة جسر التعبئة فقط، وليست نظام EMIS Epic ولا ترسل أي بيانات. الحقول هنا هي الحقول الثمانية الظاهرة في لقطة الشاشة فقط.</div>
+  <form id="f" onsubmit="event.preventDefault(); document.getElementById('saved').textContent='تم الضغط على حفظ (بواسطة المستخدم)';">
+    <div class="grid">
+      <div class="form-group"><label for="p1">الاسم *</label><input id="p1" name="FirstName" /></div>
+      <div class="form-group"><label for="p2">اسم الأب *</label><input id="p2" name="FatherName" /></div>
+      <div class="form-group"><label for="p3">اسم الجد *</label><input id="p3" name="GrandFatherName" /></div>
+      <div class="form-group"><label>اسم جد الأب</label><input name="FatherGrandFatherName" /></div>
+      <div class="form-group"><div><span>اللقب</span></div><div><input name="Surname" /></div></div>
+      <div class="form-group"><label for="p6">اسم الأم *</label><input id="p6" name="MotherName" /></div>
+      <div class="form-group"><label for="p7">اسم والد الأم *</label><input id="p7" name="MotherFatherName" /></div>
+      <div class="form-group"><input aria-label="اسم جد الأم" name="MotherGrandFatherName" /></div>
+    </div>
+    <button type="submit" id="save">حفظ</button>
+    <p id="saved"></p>
+  </form>
+  <h3>الحالة الداخلية للنموذج (تُحدَّث عبر أحداث input كما في تطبيقات React/Angular)</h3>
+  <pre id="model">{}</pre>
+  <script>
+    var model = {};
+    document.querySelectorAll('#f input').forEach(function (i) {
+      i.addEventListener('input', function () { model[i.name] = i.value; document.getElementById('model').textContent = JSON.stringify(model, null, 1); });
+    });
+  </script>
+</body>
+</html>

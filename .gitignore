@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-zip
+*.zip
+public/ocr
+test-results
+playwright-report
+.DS_Store
+*.local
+*.tsbuildinfo
