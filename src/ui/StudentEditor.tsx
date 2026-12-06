@@ -11,7 +11,7 @@ const SOURCE_ICON: Record<FieldSource, typeof Mic> = { voice: Mic, ocr: ScanText
 const SOURCE_LABEL: Record<FieldSource, string> = { voice: 'صوت', ocr: 'صورة', manual: 'كتابة', excel: 'Excel' };
 const TRUST_TONE: Record<Trust, 'ok' | 'warn' | 'bad' | 'neutral'> = { good: 'ok', review: 'warn', unreliable: 'bad', user: 'neutral' };
 const TRUST_ICON: Record<Trust, typeof Mic> = { good: ShieldCheck, review: ShieldQuestion, unreliable: ShieldAlert, user: UserCheck };
-const ENGINE_LABEL: Record<string, string> = { tesseract: 'Tesseract (على الجهاز)', vision: 'نموذج رؤية عبر Worker', webspeech: 'التعرّف الصوتي للمتصفح', 'tesseract+vision': 'محركان متطابقان' };
+const ENGINE_LABEL: Record<string, string> = { tesseract: 'Tesseract (على الجهاز)', digits: 'قارئ الأرقام (على الجهاز)', 'tesseract+digits': 'Tesseract وقارئ الأرقام متطابقان', vision: 'نموذج رؤية عبر Worker', webspeech: 'التعرّف الصوتي للمتصفح', 'tesseract+vision': 'محركان متطابقان' };
 
 export interface FieldIssue { tone: 'warn' | 'bad'; text: string }
 
@@ -48,6 +48,11 @@ export function StudentEditor({
     const f = student.fields[key];
     if (!f || !f.value) return;
     onChange({ ...student, fields: { ...student.fields, [key]: { ...f, needsConfirm: false, acceptedByUser: true } } });
+  };
+  const takeAlt = (key: string) => {
+    const f = student.fields[key];
+    if (!f?.alt) return;
+    onChange({ ...student, fields: { ...student.fields, [key]: { ...f, value: f.alt, alt: f.value || f.invalid, invalid: undefined, needsConfirm: false, acceptedByUser: true } } });
   };
   const correct = (key: string) => { setInspect(null); setTimeout(() => { refs.current[key]?.focus(); refs.current[key]?.select(); }, 50); };
 
@@ -153,12 +158,14 @@ export function StudentEditor({
       <Sheet open={!!insp} onClose={() => setInspect(null)} title={insp ? `مقارنة «${insp.label}» مع الصورة` : ''}
         footer={insp && <>
           {inspV?.value && inspV.needsConfirm && <Button variant="gold" className="flex-1" icon={<Check className="size-4" />} onClick={() => { accept(insp.key); setInspect(null); }}>القيمة مطابقة — قبول</Button>}
+          {inspV?.alt && !/\s(غير مقروء|فارغ)/.test(' ' + inspV.alt) && <Button className="flex-1" onClick={() => { takeAlt(insp.key); setInspect(null); }}>اعتماد القراءة الأخرى</Button>}
           <Button className="flex-1" icon={<Pencil className="size-4" />} onClick={() => correct(insp.key)}>تصحيح</Button>
         </>}>
         {inspV?.crop && <img src={inspV.crop} alt={`مقطع ${insp?.label} من الصورة`} className="w-full rounded-xl bg-white object-contain outline outline-1 -outline-offset-1 outline-black/10" style={{ imageRendering: 'auto' }} />}
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[0.95rem]">
           <dt className="text-ink-3">القيمة الحالية</dt><dd className="font-semibold">{inspV?.value || '—'}</dd>
           {inspV?.raw !== undefined && inspV.raw !== inspV.value && <><dt className="text-ink-3">كما قرأها المحرك</dt><dd dir="auto">{inspV.raw || '—'}</dd></>}
+          {inspV?.alt && <><dt className="text-ink-3">قراءة المحرك الآخر</dt><dd className="font-semibold text-warn">{inspV.alt}</dd></>}
           <dt className="text-ink-3">المحرك</dt><dd>{inspV?.engine ? ENGINE_LABEL[inspV.engine] ?? inspV.engine : SOURCE_LABEL[inspV?.source ?? 'manual']}</dd>
           <dt className="text-ink-3">الثقة</dt><dd className="tnum">{inspV?.confidence ? `${Math.round(inspV.confidence * 100)}% (من المحرك)` : 'المحرك لم يعطِ نسبة ثقة'}{inspV?.agreed ? ' · تطابق محركين' : ''}</dd>
         </dl>

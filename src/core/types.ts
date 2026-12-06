@@ -16,6 +16,8 @@ export interface FieldValue {
   crop?: string;
   /** text exactly as the engine returned it, before normalisation */
   raw?: string;
+  /** the other engine's different reading, shown during review */
+  alt?: string;
   /** two independent engines returned the same value */
   agreed?: boolean;
   /** the value failed type validation and was kept only as raw text */
@@ -65,6 +67,8 @@ export interface Settings {
   dropCropsOnReview: boolean;
   /** optional vision OCR through the user's own Cloudflare Worker (off by default) */
   visionWorkerUrl: string;
+  /** shared access code checked by that Worker (not an API key: the Anthropic key stays in the Worker) */
+  visionAccessCode: string;
   /** dateFormat used by the default export */
   exportDateFormat: DateFormat;
   emisUrl: string;
@@ -78,7 +82,8 @@ export const DEFAULT_SETTINGS: Settings = {
   webSpeechConsent: false,
   speechLang: 'ar-IQ',
   minConfidence: 0.6,
-  ocrMinConfidence: 0.65,
+  // Tesseract's confidence is over-optimistic on handwriting: only ≥ 85 % counts as a good reading
+  ocrMinConfidence: 0.85,
   guidedVoice: false,
   extraFields: [],
   fieldOverrides: {},
@@ -86,6 +91,7 @@ export const DEFAULT_SETTINGS: Settings = {
   staffFieldOverrides: {},
   dropCropsOnReview: true,
   visionWorkerUrl: '',
+  visionAccessCode: '',
   exportDateFormat: 'yyyy-mm-dd',
   emisUrl: '',
   autoLockMinutes: 5,

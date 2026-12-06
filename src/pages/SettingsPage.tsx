@@ -127,7 +127,12 @@ export default function SettingsPage() {
             <span className="flex-1 text-[0.95rem]">تنزيل محرك القراءة العربي للعمل دون إنترنت</span>
             <Button size="sm" icon={<Download className="size-4" />} onClick={async () => toast((await warmOcrCache()) ? 'محرك القراءة جاهز دون اتصال' : 'تعذّر التنزيل، تحقق من الاتصال', 'info')}>تجهيز</Button>
           </div>
+          <div className="border-t border-line/60">
+            <Toggle checked={settings.dropCropsOnReview} onChange={(v) => updateSettings({ dropCropsOnReview: v })} label="حذف مقتطفات الصور عند تأكيد المراجعة"
+              hint="كل حقل مقروء من صورة يحتفظ بمقتطف صغير للمقارنة. عند التفعيل تُحذف المقتطفات بعد مراجعة السجل." />
+          </div>
         </Surface>
+        <VisionSettings />
       </Section>
 
       <Section title="حقول الاستمارات">
@@ -218,5 +223,45 @@ export default function SettingsPage() {
         <input value={wipeWord} onChange={(e) => setWipeWord(e.target.value)} aria-label="اكتب حذف للتأكيد" className="mt-3 min-h-12 w-full rounded-xl border border-line bg-canvas/60 px-3 outline-none focus:border-bad" />
       </Sheet>
     </div>
+  );
+}
+
+function VisionSettings() {
+  const { settings, updateSettings, toast } = useStore();
+  const [url, setUrl] = useState(settings.visionWorkerUrl);
+  const [code, setCode] = useState(settings.visionAccessCode);
+  const [testing, setTesting] = useState(false);
+  const save = () => {
+    if (!url.trim()) { updateSettings({ visionWorkerUrl: '', visionAccessCode: '' }); toast('أُوقفت قراءة الرؤية', 'ok'); return; }
+    try {
+      const u = new URL(url.trim());
+      if (u.protocol !== 'https:') { toast('استخدم رابطاً يبدأ بـ https', 'warn'); return; }
+      if (code.trim().length < 12) { toast('رمز الوصول قصير — 12 حرفاً على الأقل', 'warn'); return; }
+      updateSettings({ visionWorkerUrl: u.origin + u.pathname.replace(/\/+$/, ''), visionAccessCode: code.trim() });
+      toast('حُفظ — قراءة الرؤية متاحة في شاشة الصور (بموافقتك لكل دفعة)', 'ok');
+    } catch { toast('رابط غير صالح', 'warn'); }
+  };
+  const test = async () => {
+    setTesting(true);
+    try {
+      const r = await fetch(url.trim().replace(/\/+$/, '') + '/health', { credentials: 'omit' });
+      const j = await r.json() as { ok?: boolean; configured?: boolean };
+      toast(j.ok ? (j.configured ? 'الـ Worker يعمل ومُعدّ' : 'الـ Worker يعمل لكن المفاتيح السرية ناقصة') : 'استجابة غير متوقعة', j.ok && j.configured ? 'ok' : 'warn');
+    } catch { toast('تعذّر الوصول إلى الـ Worker (أو CORS لا يسمح بهذا الموقع)', 'bad'); }
+    finally { setTesting(false); }
+  };
+  return (
+    <Surface className="mt-3 p-4">
+      <p className="font-semibold">قراءة الخط اليدوي بنموذج رؤية (اختياري)</p>
+      <p className="mt-1 text-[0.88rem] text-ink-3">متوقفة افتراضياً. تحتاج Cloudflare Worker تنشره أنت من مجلد <bdi dir="ltr">worker/</bdi> مع مفتاح Anthropic كسرّ داخله. التطبيق لا يحمل أي مفتاح API؛ رمز الوصول أدناه يمنع الآخرين من استخدام الـ Worker.</p>
+      <input value={url} onChange={(e) => setUrl(e.target.value)} dir="ltr" inputMode="url" placeholder="https://emis-vision-ocr.example.workers.dev" aria-label="رابط الـ Worker"
+        className="mt-3 min-h-12 w-full rounded-xl border border-line bg-canvas/60 px-3 outline-none focus:border-gold" />
+      <input value={code} onChange={(e) => setCode(e.target.value)} dir="ltr" type="password" autoComplete="off" placeholder="رمز الوصول (ACCESS_CODE)" aria-label="رمز الوصول"
+        className="mt-2 min-h-12 w-full rounded-xl border border-line bg-canvas/60 px-3 outline-none placeholder:tracking-normal focus:border-gold" />
+      <div className="mt-2 flex gap-2">
+        <Button className="flex-1" onClick={save}>{url.trim() ? 'حفظ' : 'إيقاف'}</Button>
+        <Button variant="ghost" disabled={!url.trim() || testing} onClick={test}>{testing ? 'جارٍ الفحص…' : 'فحص الاتصال'}</Button>
+      </div>
+    </Surface>
   );
 }

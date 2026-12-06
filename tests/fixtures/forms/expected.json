@@ -1,0 +1,108 @@
+{
+  "name-hameed": {
+    "firstName": "حميد"
+  },
+  "father-name": {
+    "firstName": "سجاد",
+    "fatherName": "كاظم"
+  },
+  "compound": {
+    "firstName": "عبد الله",
+    "fatherName": "عبد الزهراء",
+    "grandfatherName": "نور الدين"
+  },
+  "numbers": {
+    "firstName": "زينب",
+    "nationalId": "001234567890"
+  },
+  "dates": {
+    "firstName": "مريم",
+    "birthDate": "2015-03-12"
+  },
+  "student-full": {
+    "firstName": "حميد",
+    "fatherName": "كاظم",
+    "grandfatherName": "جاسم",
+    "fatherGrandfatherName": "عباس",
+    "surname": "الساعدي",
+    "motherName": "زهراء",
+    "motherFatherName": "علي",
+    "motherGrandfatherName": "حسن",
+    "birthDate": "2015-03-12",
+    "birthPlace": "بغداد",
+    "gender": "ذكر",
+    "nationalId": "001234567890"
+  },
+  "staff-full": {
+    "firstName": "سلمى",
+    "fatherName": "رعد",
+    "grandfatherName": "كريم",
+    "surname": "الربيعي",
+    "birthDate": "1988-11-05",
+    "employeeNumber": "004512",
+    "gender": "أنثى",
+    "maritalStatus": "متزوج",
+    "jobTitle": "مدرس",
+    "specialty": "رياضيات",
+    "graduationYear": "2010",
+    "governorate": "بابل",
+    "phone": "07701234567"
+  },
+  "student-photo": {
+    "firstName": "حميد",
+    "fatherName": "كاظم",
+    "grandfatherName": "جاسم",
+    "fatherGrandfatherName": "عباس",
+    "surname": "الساعدي",
+    "motherName": "زهراء",
+    "motherFatherName": "علي",
+    "motherGrandfatherName": "حسن",
+    "birthDate": "2015-03-12",
+    "birthPlace": "بغداد",
+    "gender": "ذكر",
+    "nationalId": "001234567890"
+  },
+  "student-full-printed": {
+    "firstName": "حميد",
+    "fatherName": "كاظم",
+    "grandfatherName": "جاسم",
+    "fatherGrandfatherName": "عباس",
+    "surname": "الساعدي",
+    "motherName": "زهراء",
+    "motherFatherName": "علي",
+    "motherGrandfatherName": "حسن",
+    "birthDate": "2015-03-12",
+    "birthPlace": "بغداد",
+    "gender": "ذكر",
+    "nationalId": "001234567890"
+  },
+  "staff-full-printed": {
+    "firstName": "سلمى",
+    "fatherName": "رعد",
+    "grandfatherName": "كريم",
+    "surname": "الربيعي",
+    "birthDate": "1988-11-05",
+    "employeeNumber": "004512",
+    "gender": "أنثى",
+    "maritalStatus": "متزوج",
+    "jobTitle": "مدرس",
+    "specialty": "رياضيات",
+    "graduationYear": "2010",
+    "governorate": "بابل",
+    "phone": "07701234567"
+  },
+  "student-photo-printed": {
+    "firstName": "حميد",
+    "fatherName": "كاظم",
+    "grandfatherName": "جاسم",
+    "fatherGrandfatherName": "عباس",
+    "surname": "الساعدي",
+    "motherName": "زهراء",
+    "motherFatherName": "علي",
+    "motherGrandfatherName": "حسن",
+    "birthDate": "2015-03-12",
+    "birthPlace": "بغداد",
+    "gender": "ذكر",
+    "nationalId": "001234567890"
+  }
+}

@@ -38,12 +38,27 @@ export function getDB() {
 export async function loadSettings(): Promise<Settings> {
   const db = await getDB();
   const s = (await db.get('kv', 'settings')) as Partial<Settings> | undefined;
-  return { ...DEFAULT_SETTINGS, ...(s ?? {}) };
+  const merged = { ...DEFAULT_SETTINGS, ...(s ?? {}) };
+  // settings saved before the OCR upgrade: raise the old 65 % image threshold (handwriting made it too optimistic)
+  if (s && !('staffExtraFields' in s)) merged.ocrMinConfidence = Math.max(merged.ocrMinConfidence, DEFAULT_SETTINGS.ocrMinConfidence);
+  return merged;
 }
 
 export async function saveSettings(s: Settings) {
   const db = await getDB();
   await db.put('kv', s, 'settings');
+}
+
+/* ---------------- generic local values (templates, export profiles) ---------------- */
+
+export async function getKv<T>(key: string): Promise<T | undefined> {
+  const db = await getDB();
+  return (await db.get('kv', key)) as T | undefined;
+}
+
+export async function putKv(key: string, value: unknown) {
+  const db = await getDB();
+  await db.put('kv', value, key);
 }
 
 /* ---------------- lock ---------------- */

@@ -1,0 +1,16 @@
+# Optional vision OCR Worker for the EMIS assistant. NOT deployed by this project.
+# Secrets (set with `npx wrangler secret put NAME`, never in this file):
+#   ANTHROPIC_API_KEY  – your Anthropic API key
+#   ACCESS_CODE        – a long random code you also type into the app's settings
+name = "emis-vision-ocr"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# exact origin(s) of the app, comma-separated, e.g. "https://husdns.github.io"
+ALLOWED_ORIGIN = ""
+
+[observability]
+# request logs are off: no student data may end up in logs
+enabled = false
