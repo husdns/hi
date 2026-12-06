@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as db from '../core/db';
-import { BASE_FIELDS, mergeSchema, type FieldDef } from '../core/schema';
-import { findDuplicates, touch } from '../core/students';
+import { mergeSchema, STAFF_FIELDS, STUDENT_FIELDS, type FieldDef, type RecordKind } from '../core/schema';
+import { findDuplicates, kindOf, touch } from '../core/students';
 import { DEFAULT_SETTINGS, type LogEntry, type Settings, type Student } from '../core/types';
 
 export interface Toast { id: number; text: string; tone: 'ok' | 'warn' | 'bad' | 'info'; action?: { label: string; run: () => void } }
@@ -11,7 +11,10 @@ interface Store {
   locked: boolean;
   lockEnabled: boolean;
   settings: Settings;
+  /** student schema (kept for existing callers) */
   schema: FieldDef[];
+  schemaFor: (kind: RecordKind | undefined) => FieldDef[];
+  /** every record on the device (students and staff) */
   students: Student[];
   updateSettings: (patch: Partial<Settings>) => Promise<void>;
   saveStudent: (s: Student, opts?: { keepReview?: boolean; quiet?: boolean }) => Promise<Student>;
@@ -53,7 +56,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const toastId = useRef(0);
 
-  const schema = useMemo(() => mergeSchema(BASE_FIELDS, settings.extraFields, settings.fieldOverrides), [settings.extraFields, settings.fieldOverrides]);
+  const schema = useMemo(() => mergeSchema(STUDENT_FIELDS, settings.extraFields, settings.fieldOverrides), [settings.extraFields, settings.fieldOverrides]);
+  const staffSchema = useMemo(() => mergeSchema(STAFF_FIELDS, settings.staffExtraFields ?? [], settings.staffFieldOverrides ?? {}), [settings.staffExtraFields, settings.staffFieldOverrides]);
+  const schemaFor = useCallback((k: RecordKind | undefined) => (k === 'staff' ? staffSchema : schema), [schema, staffSchema]);
 
   const toast = useCallback((text: string, tone: Toast['tone'] = 'info', action?: Toast['action']) => {
     const id = ++toastId.current;
@@ -128,12 +133,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const saveStudent = useCallback(async (s: Student, opts: { keepReview?: boolean; quiet?: boolean } = {}) => {
     const exists = students.some((x) => x.id === s.id);
-    const next = touch(s, schema, { keepReview: opts.keepReview });
+    const next = touch(s, schemaFor(kindOf(s)), { keepReview: opts.keepReview });
     await db.putStudent(next);
     setStudents((list) => (exists ? list.map((x) => (x.id === next.id ? next : x)) : [...list, next]));
     if (!opts.quiet) log({ action: exists ? 'student.update' : 'student.create', studentId: next.id });
     return next;
-  }, [students, schema, log]);
+  }, [students, schemaFor, log]);
 
   const saveMany = useCallback(async (list: Student[]) => {
     await db.putStudents(list);
@@ -159,7 +164,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const duplicatesOf = useCallback((s: Student) => findDuplicates(s, students), [students]);
 
   const value: Store = {
-    ready, locked, lockEnabled, settings, schema, students, updateSettings, saveStudent, saveMany, removeStudent, removeMany,
+    ready, locked, lockEnabled, settings, schema, schemaFor, students, updateSettings, saveStudent, saveMany, removeStudent, removeMany,
     log, toast, toasts, dismissToast, duplicatesOf, unlock, lockNow, refreshLock, reload,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

@@ -26,8 +26,9 @@ export function orderedFields(s: Student, schema: FieldDef[]): PayloadField[] {
     .filter((f) => f.value);
 }
 
-export function encodePayload(students: Student[], schema: FieldDef[]): string {
-  const p: BridgePayload = { v: 1, students: students.map((s) => ({ ref: s.id.slice(0, 8), fields: orderedFields(s, schema) })) };
+export function encodePayload(students: Student[], schema: FieldDef[] | ((s: Student) => FieldDef[])): string {
+  const sch = typeof schema === 'function' ? schema : () => schema;
+  const p: BridgePayload = { v: 1, students: students.map((s) => ({ ref: s.id.slice(0, 8), fields: orderedFields(s, sch(s)) })) };
   return 'EMIS1:' + b64url(JSON.stringify(p));
 }
 

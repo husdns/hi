@@ -1,18 +1,21 @@
 import { ChevronDown, Info, Mic, Pause, Play, RotateCcw, ShieldAlert, Sparkles, Wand2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useStore } from '../app/store';
 import { parseSingleValue, parseStudentText, type ParsedField, type Segment, type VoiceCommand } from '../core/parser';
-import { emptyStudent, markReviewed, missingRequired } from '../core/students';
+import { KIND_LABEL, type RecordKind } from '../core/schema';
+import { emptyStudent, kindOf, markReviewed, missingRequired } from '../core/students';
 import type { Student } from '../core/types';
 import { listenOnce, SPEECH_ERRORS, SpeechListener, speechSupported, type ListenState } from '../features/speech';
 import { EditorFooter } from '../ui/EditorFooter';
-import { Badge, Button, Confirm, cx, PageHeader, Sheet, Surface, Toggle } from '../ui/kit';
+import { Badge, Button, Confirm, cx, KindSwitch, PageHeader, Sheet, Surface, Toggle } from '../ui/kit';
 import { StudentEditor, type FieldIssue } from '../ui/StudentEditor';
 
 const COMMAND_HELP = [
   ['طالب جديد', 'يحفظ الحالي كمسودة ويبدأ طالباً جديداً'],
-  ['تعديل اسم الطالب / تعديل اسم الأب …', 'ينقلك للحقل لتنطقه من جديد'],
+  ['موظف جديد', 'يحفظ الحالي ويبدأ استمارة موظف/تدريسي (منفصلة عن الطلاب)'],
+  ['صحح اسم الأب إلى علي', 'يستبدل قيمة الحقل مباشرة (أو: غيّر / عدّل … إلى …)'],
+  ['تعديل اسم الأب', 'بدون قيمة: ينقلك للحقل لتنطقه من جديد'],
   ['الحقل التالي', 'ينتقل للحقل التالي'],
   ['مراجعة البيانات', 'يعرض ملخص الطالب'],
   ['احفظ المسودة', 'يحفظ على الجهاز'],
@@ -22,8 +25,12 @@ const COMMAND_HELP = [
 export default function VoicePage() {
   const { id } = useParams();
   const nav = useNavigate();
-  const { schema, settings, updateSettings, students, saveStudent, removeStudent, toast, log } = useStore();
-  const [student, setStudent] = useState<Student>(() => students.find((s) => s.id === id) ?? emptyStudent('voice'));
+  const { schemaFor, settings, updateSettings, students, saveStudent, removeStudent, toast, log } = useStore();
+  const [params] = useSearchParams();
+  const [student, setStudent] = useState<Student>(() => students.find((s) => s.id === id) ?? emptyStudent('voice', params.get('kind') === 'staff' ? 'staff' : 'student'));
+  const kind = kindOf(student);
+  const schema = schemaFor(kind);
+  const one_ = KIND_LABEL[kind].one;
   const [segments, setSegments] = useState<Segment[]>([]);
   const [transcript, setTranscript] = useState('');
   const [interim, setInterim] = useState('');
@@ -66,11 +73,13 @@ export default function VoicePage() {
       lastApplied.current[pf.key] = pf.raw;
       const label = schema.find((f) => f.key === pf.key)?.label ?? '';
       if (pf.status === 'unclear') {
-        iss[pf.key] = { tone: 'bad', text: `${pf.reason ?? 'غير واضح'}. انطق «${label}» ثم الاسم مرة أخرى، أو اكتبه.` };
+        iss[pf.key] = { tone: 'bad', text: `${pf.reason ?? 'غير واضح'}. انطق «${label}» ثم القيمة مرة أخرى، أو اكتبها.` };
         continue;
       }
-      s.fields[pf.key] = { value: pf.value, source: 'voice', confidence: pf.confidence, needsConfirm: pf.status === 'needsConfirm' };
-      iss[pf.key] = pf.status === 'needsConfirm' ? { tone: 'warn', text: pf.reason ?? 'تأكد من القيمة' } : undefined;
+      s.fields[pf.key] = { value: pf.value, source: 'voice', engine: 'webspeech', raw: pf.raw, confidence: pf.confidence, needsConfirm: pf.status === 'needsConfirm' };
+      if (pf.corrected) iss[pf.key] = { tone: 'warn', text: `صُحّح إلى «${pf.value}»` };
+      if (pf.status === 'needsConfirm') iss[pf.key] = { tone: 'warn', text: pf.reason ?? 'تأكد من القيمة' };
+      else if (!pf.corrected) iss[pf.key] = undefined;
       changed = true;
     }
     if (changed) { setStudent(s); stRef.current = s; setDirty(true); }
@@ -85,23 +94,26 @@ export default function VoicePage() {
     return saved;
   }, [saveStudent, toast]);
 
-  const resetForNew = useCallback(() => {
-    const fresh = emptyStudent('voice');
+  const resetForNew = useCallback((k: RecordKind = kindOf(stRef.current)) => {
+    const fresh = emptyStudent('voice', k);
+    const sch = schemaFor(k);
     setStudent(fresh); stRef.current = fresh;
     setSegments([]); segRef.current = [];
     setTranscript(''); setIssues({}); lastApplied.current = {};
-    setActiveKey(settings.guidedVoice ? schema[0]?.key : undefined);
+    setActiveKey(settings.guidedVoice ? sch[0]?.key : undefined);
     setPendingKey(null); setDirty(false);
     if (id) nav('/voice', { replace: true });
-  }, [id, nav, schema, settings.guidedVoice]);
+  }, [id, nav, schemaFor, settings.guidedVoice]);
 
   const runCommand = useCallback(async (c: VoiceCommand) => {
     switch (c.type) {
-      case 'newStudent': {
+      case 'newStudent':
+      case 'newStaff': {
+        const k: RecordKind = c.type === 'newStaff' ? 'staff' : 'student';
         const had = Object.values(stRef.current.fields).some((f) => f.value);
         if (had) await saveDraft();
-        resetForNew();
-        toast(had ? 'حُفظ الطالب السابق كمسودة — تكلّم عن الطالب الجديد' : 'طالب جديد', 'ok');
+        resetForNew(k);
+        toast(had ? `حُفظ السجل السابق كمسودة — ${KIND_LABEL[k].one} جديد` : `${KIND_LABEL[k].one} جديد`, 'ok');
         break;
       }
       case 'deleteDraft': setAskDelete(true); break;
@@ -131,7 +143,7 @@ export default function VoicePage() {
     const target = pendRef.current ?? (settings.guidedVoice ? activeRef.current : undefined);
     if (Object.keys(one.fields).length === 0 && one.commands.length === 0 && target) {
       // the whole utterance answers the active field
-      const pf = parseSingleValue(seg.text ? [seg] : [], target, settings.minConfidence);
+      const pf = parseSingleValue(seg.text ? [seg] : [], target, settings.minConfidence, schema.find((f) => f.key === target));
       lastApplied.current[target] = '';
       applyFields({ [target]: pf }, true);
       if (pf.status !== 'unclear') {
@@ -143,7 +155,8 @@ export default function VoicePage() {
     const full = parseStudentText(segs, schema, { commands: true, minConfidence: settings.minConfidence });
     applyFields(full.fields);
     if (Object.keys(one.fields).length) setPendingKey(null);
-    one.commands.forEach((c) => { void runCommand(c); });
+    // "صحح اسم الأب إلى علي": the value came with the command, no need to ask again
+    one.commands.filter((c) => !(c.type === 'edit' && one.fields[c.field]?.value)).forEach((c) => { void runCommand(c); });
   }, [applyFields, log, nextEmpty, runCommand, schema, settings.guidedVoice, settings.minConfidence]);
 
   const withConsent = (fn: () => void) => {
@@ -183,7 +196,7 @@ export default function VoicePage() {
     try {
       const seg = await listenOnce(settings.speechLang);
       if (!seg) { toast('لم يُسمع شيء، حاول مرة أخرى', 'warn'); return; }
-      const pf = parseSingleValue([seg], key, settings.minConfidence);
+      const pf = parseSingleValue([seg], key, settings.minConfidence, schema.find((f) => f.key === key));
       lastApplied.current[key] = '';
       applyFields({ [key]: pf }, true);
     } catch (e) {
@@ -206,8 +219,11 @@ export default function VoicePage() {
 
   return (
     <div>
-      <PageHeader title="إضافة طالب صوتياً" subtitle="اذكر اسم الحقل ثم الاسم. لن يُكتب أي شيء غير مسموع بوضوح."
+      <PageHeader title={`إضافة ${one_} صوتياً`} subtitle="اذكر اسم الحقل ثم القيمة. لن يُكتب أي شيء غير مسموع بوضوح."
         actions={<Button size="sm" variant="ghost" onClick={() => setShowHelp(true)} icon={<Info className="size-4.5" strokeWidth={1.75} />}>الأوامر</Button>} />
+      {!id && !Object.values(student.fields).some((f) => f.value) && (
+        <KindSwitch value={kind} onChange={(k) => resetForNew(k)} />
+      )}
 
       {useMic ? (
         <Surface className="flex flex-col items-center px-4 pt-7 pb-5 text-center">
@@ -248,7 +264,7 @@ export default function VoicePage() {
       </Surface>
 
       <div className="mt-5 mb-2 flex items-center justify-between px-1">
-        <h2 className="font-semibold text-ink-2">بيانات الطالب بترتيب EMIS</h2>
+        <h2 className="font-semibold text-ink-2">بيانات {kind === 'staff' ? 'الموظف' : 'الطالب'} بترتيب الاستمارة</h2>
         {missing.length > 0 ? <Badge tone="warn" className="tnum">ناقص {missing.length}</Badge> : <Badge tone="ok"><Sparkles className="size-3.5" />مكتمل</Badge>}
       </div>
       <StudentEditor student={student} schema={schema} issues={issues}
@@ -256,8 +272,8 @@ export default function VoicePage() {
         activeKey={activeKey} onActivate={setActiveKey}
         onRespeak={useMic ? respeak : undefined} listeningKey={listeningKey} />
 
-      <EditorFooter student={student} dirty={dirty} onSaved={(s) => { setStudent(s); stRef.current = s; setDirty(false); }} onDeleted={resetForNew} />
-      <Button variant="ghost" block className="mt-2" onClick={() => runCommand({ type: 'newStudent' })}>طالب جديد (يحفظ الحالي كمسودة)</Button>
+      <EditorFooter student={student} dirty={dirty} onSaved={(s) => { setStudent(s); stRef.current = s; setDirty(false); }} onDeleted={() => resetForNew()} />
+      <Button variant="ghost" block className="mt-2" onClick={() => runCommand({ type: kind === 'staff' ? 'newStaff' : 'newStudent' })}>{one_} جديد (يحفظ الحالي كمسودة)</Button>
 
       <Sheet open={!!askConsent} onClose={() => setAskConsent(null)} title="قبل تشغيل الميكروفون"
         footer={<>
@@ -274,7 +290,7 @@ export default function VoicePage() {
       <Sheet open={showReview} onClose={() => setShowReview(false)} title="مراجعة البيانات"
         footer={<>
           <Button variant="gold" className="flex-1" disabled={missing.length > 0} onClick={async () => {
-            try { const s = await saveStudent(markReviewed(student, schema), { keepReview: true }); setStudent(s); stRef.current = s; setShowReview(false); toast('تمت المراجعة — جاهز لـ EMIS', 'ok'); }
+            try { const s = await saveStudent(markReviewed(student, schema, { dropCrops: settings.dropCropsOnReview }), { keepReview: true }); setStudent(s); stRef.current = s; setShowReview(false); toast('تمت المراجعة — جاهز لـ EMIS', 'ok'); }
             catch { toast('هناك حقول تحتاج تأكيداً', 'warn'); }
           }}>تأكيد المراجعة</Button>
           <Button variant="ghost" className="flex-1" onClick={() => setShowReview(false)}>متابعة التعديل</Button>
@@ -298,12 +314,13 @@ export default function VoicePage() {
         <details className="mt-3 text-[0.95rem] text-ink-2">
           <summary className="flex cursor-pointer items-center gap-1 font-semibold">كلمات الحقول المفهومة <ChevronDown className="size-4" /></summary>
           <ul className="mt-2 space-y-1">{schema.map((f) => <li key={f.key}><b>{f.label}:</b> {f.aliases.slice(0, 5).join('، ')}</li>)}</ul>
-          <p className="mt-2 text-ink-3">للتصحيح أثناء الكلام قل «لا» أو «قصدي» ثم الاسم الصحيح: «اسم الأب علي، لا قصدي حسين».</p>
+          <p className="mt-2 text-ink-3">للتصحيح أثناء الكلام قل «لا» أو «قصدي» ثم الاسم الصحيح: «اسم الأب علي، لا قصدي حسين»، أو لاحقاً: «صحح اسم الأب إلى حسين».</p>
+          <p className="mt-1 text-ink-3">التواريخ تُنطق أرقاماً: «تاريخ الميلاد 12 3 2015» أو «12 آذار 2015». الجنس: «ذكر/أنثى/ولد/بنت».</p>
         </details>
       </Sheet>
 
       <Confirm open={askDelete} onClose={() => setAskDelete(false)} danger title="حذف المسودة؟" confirmLabel="حذف"
-        body="سيُحذف الطالب الحالي من الجهاز."
+        body="سيُحذف السجل الحالي من الجهاز."
         onConfirm={async () => { if (students.some((s) => s.id === stRef.current.id)) await removeStudent(stRef.current.id); resetForNew(); toast('حُذفت المسودة', 'ok'); }} />
     </div>
   );

@@ -12,13 +12,13 @@ const TONE = { no: 'text-bad', partial: 'text-warn', yes: 'text-ok', na: 'text-i
 
 const CHECKS: { title: string; verdict: Verdict; text: string }[] = [
   { title: '1. واجهة برمجة (API) رسمية موثّقة', verdict: 'no', text: 'لم يُعثر على API عامة موثّقة لنظام EMIS العراقي. النظام تطبيق ويب يتطلب تسجيل دخول، ولا يوجد لدى هذا التطبيق أي صلاحية أو مفتاح رسمي. لم نحاول أي طريق غير رسمي.' },
-  { title: '2. استيراد رسمي للطلاب', verdict: 'na', text: 'غير مؤكد من خارج النظام. إن كانت صفحة EMIS لديك تقبل ملف Excel فاستخدم «تصدير Excel» من قائمة الطلاب، واضبط ترتيب الأعمدة بحقول EMIS (الإعدادات ← حقول EMIS).' },
+  { title: '2. استيراد رسمي للطلاب', verdict: 'na', text: 'غير مؤكد من خارج النظام. إن كانت صفحة EMIS لديك تقبل ملف Excel فارفع قالب الاستيراد الذي يعطيك إياه في «تصدير لـ EMIS»: يقرأ التطبيق أعمدته، تربطها بالحقول مرة واحدة، ثم يكتب السجلات داخل نفس القالب (XLSX أو CSV أو ZIP). بدون قالب رسمي يتوفر «قالب أولي غير معتمد» فقط.' },
   { title: '3. التعبئة عبر واجهة المتصفح', verdict: 'partial', text: 'منفّذة: «جسر EMIS» يعمل داخل صفحة EMIS المفتوحة في متصفحك بعد تسجيل دخولك بنفسك، يجد الحقول بأسمائها، يكتب القيم، يتحقق منها، ويتوقف عند أي خطأ، ولا يضغط الحفظ. مُختبر آلياً على صفحة تدريب محلية فقط — لم يُختبر على EMIS الحقيقي لعدم توفر حساب.' },
   { title: '4. أتمتة Android (Accessibility Service)', verdict: 'no', text: 'دُرست ولم تُنفَّذ: تحتاج تطبيق APK أصلي منفصل وصلاحية «إمكانية الوصول» الحساسة، وبناؤه واختباره يتطلب جهازاً وحساب EMIS حقيقيين. على متصفح Chrome تكون شجرة إمكانية الوصول لحقول الويب أقل موثوقية من الجسر أعلاه، لذا الجسر هو الطريق الأوثق حالياً.' },
 ];
 
 export default function EmisPage() {
-  const { students, schema, settings, updateSettings, toast, log, saveMany } = useStore();
+  const { students, schemaFor, settings, updateSettings, toast, log, saveMany } = useStore();
   const nav = useNavigate();
   const ready = useMemo(() => students.filter((s) => s.reviewStatus === 'reviewed' && s.entryStatus !== 'entered'), [students]);
   const [picked, setPicked] = useState<string[]>([]);
@@ -28,7 +28,7 @@ export default function EmisPage() {
   const copyCode = async () => {
     const list = chosen.length ? chosen : ready;
     if (!list.length) return;
-    if (await copyText(encodePayload(list, schema))) {
+    if (await copyText(encodePayload(list, (s) => schemaFor(s.kind)))) {
       await saveMany(list.map((s) => (s.entryStatus === 'ready' ? { ...s, entryStatus: 'sent' as const } : s)));
       log({ action: 'emis.copy', count: list.length });
       toast(`نُسخ رمز ${fmtNum(list.length)} طالب — افتح EMIS وشغّل الجسر`, 'ok');

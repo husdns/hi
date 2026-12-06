@@ -1,0 +1,15 @@
+{
+  "name": "emis-vision-worker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Optional Cloudflare Worker: reads a form photo with Claude vision for the EMIS assistant. Not deployed automatically.",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

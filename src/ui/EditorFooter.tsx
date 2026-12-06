@@ -8,7 +8,8 @@ import { Badge, Button, Confirm, Surface } from './kit';
 
 /** Save / review / delete actions + duplicate warning, shared by every entry method. */
 export function EditorFooter({ student, onSaved, onDeleted, dirty }: { student: Student; onSaved?: (s: Student) => void; onDeleted?: () => void; dirty?: boolean }) {
-  const { schema, saveStudent, removeStudent, students, duplicatesOf, toast, log } = useStore();
+  const { schemaFor, settings, saveStudent, removeStudent, students, duplicatesOf, toast, log } = useStore();
+  const schema = schemaFor(student.kind);
   const nav = useNavigate();
   const [askDelete, setAskDelete] = useState(false);
   const missing = missingRequired(student, schema);
@@ -28,9 +29,9 @@ export function EditorFooter({ student, onSaved, onDeleted, dirty }: { student: 
   };
   const review = async () => {
     try {
-      const s = await saveStudent(markReviewed(student, schema), { keepReview: true, quiet: true });
+      const s = await saveStudent(markReviewed(student, schema, { dropCrops: settings.dropCropsOnReview }), { keepReview: true, quiet: true });
       log({ action: 'student.review', studentId: s.id });
-      toast('تمت المراجعة — الطالب جاهز للإدخال في EMIS', 'ok', { label: 'تعبئة EMIS', run: () => nav(`/emis/fill/${s.id}`) });
+      toast('تمت المراجعة — السجل جاهز للإدخال في EMIS', 'ok', { label: 'تعبئة EMIS', run: () => nav(`/emis/fill/${s.id}`) });
       onSaved?.(s);
     } catch {
       toast('أكمل الحقول الإلزامية أولاً', 'warn');
@@ -41,7 +42,7 @@ export function EditorFooter({ student, onSaved, onDeleted, dirty }: { student: 
     <div className="mt-5 flex flex-col gap-3">
       {dups.length > 0 && (
         <Surface className="p-4">
-          <p className="font-semibold text-warn">{dups[0].kind === 'exact' ? 'هذا الطالب موجود مسبقاً' : 'يوجد طالب مشابه جداً — احتمال تكرار'}</p>
+          <p className="font-semibold text-warn">{dups[0].kind === 'exact' ? 'هذا السجل موجود مسبقاً' : 'يوجد سجل مشابه جداً — احتمال تكرار'}</p>
           <ul className="mt-1 text-[0.95rem] text-ink-2">
             {dups.slice(0, 3).map((d) => {
               const o = students.find((x) => x.id === d.otherId);
