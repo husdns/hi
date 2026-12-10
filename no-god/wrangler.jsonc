@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "no-god",
+  "main": "worker/index.ts",
+  "workers_dev": true,
+  "compatibility_date": "2025-12-01",
+
+  // Static assets (the built React app) + API on the same Worker.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // D1 — run `npx wrangler d1 create no-god` and paste the database_id here.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "no-god",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Cron Trigger: every 10 minutes (UTC). Handled by `scheduled()` in worker/index.ts.
+  "triggers": {
+    "crons": ["*/10 * * * *"]
+  },
+
+  // Non-secret configuration. Secrets (VAPID_PRIVATE_KEY, ADMIN_PASSWORD, …) go in `wrangler secret put`.
+  "vars": {
+    "SITE_URL": "https://no-god.example.workers.dev",
+    // Pushes per cron run. Workers Free allows 50 outbound requests per invocation -> keep ≤ 45.
+    // On Workers Paid raise it (e.g. "900"). Subscribers rotate fairly (least-recently-sent first).
+    "MAX_PUSH_PER_RUN": "45"
+  },
+
+  "observability": { "enabled": true }
+}
