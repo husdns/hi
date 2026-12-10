@@ -1,0 +1,39 @@
+{
+  "name": "tuition-manager",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev:web": "vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts && node scripts/embed-assets.mjs",
+    "typecheck": "tsc -p web/tsconfig.json --noEmit && tsc -p worker/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "dev": "npm run build && wrangler dev --local",
+    "db:migrate:local": "wrangler d1 migrations apply tuition-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply tuition-db --remote",
+    "deploy": "npm run build && wrangler d1 migrations apply tuition-db --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "http_ece": "^1.2.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  },
+  "dependencies": {
+    "@fontsource/el-messiri": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  }
+}

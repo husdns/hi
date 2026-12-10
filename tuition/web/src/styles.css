@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans-arabic/300.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import '@fontsource/el-messiri/500.css';
+@import '@fontsource/el-messiri/700.css';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-display: 'El Messiri', 'IBM Plex Sans Arabic', serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-2: var(--gold-2);
+  --color-gold-ink: var(--gold-ink);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+}
+
+:root, [data-theme=light] {
+  --bg: #f6f2e9;
+  --surface: #ffffff;
+  --surface-2: #fbf8f1;
+  --surface-3: #f1ebdd;
+  --line: #ebe3d1;
+  --line-strong: #dcd0b4;
+  --ink: #18202f;
+  --ink-2: #3a4356;
+  --muted: #6e7485;
+  --gold: #a87b22;
+  --gold-2: #c99b3c;
+  --gold-ink: #2a1d05;
+  --ok: #157a52; --ok-bg: #e3f4ec;
+  --warn: #a45f06; --warn-bg: #fbeed6;
+  --bad: #b4233a; --bad-bg: #fbe6e9;
+  --info: #1f5fa8; --info-bg: #e5effb;
+  --shadow: 0 1px 2px rgb(60 45 10 / .05), 0 8px 28px -12px rgb(60 45 10 / .18);
+  --shadow-lg: 0 30px 80px -24px rgb(40 30 5 / .35);
+  --glow: radial-gradient(1200px 600px at 100% -10%, rgb(201 155 60 / .16), transparent 60%),
+          radial-gradient(900px 500px at -10% 110%, rgb(31 95 168 / .07), transparent 60%);
+  color-scheme: light;
+}
+[data-theme=dark] {
+  --bg: #090d19;
+  --surface: #111729;
+  --surface-2: #151c31;
+  --surface-3: #1c2540;
+  --line: rgb(255 255 255 / .07);
+  --line-strong: rgb(255 255 255 / .13);
+  --ink: #eef0f7;
+  --ink-2: #c5cada;
+  --muted: #8a93ab;
+  --gold: #e2bd62;
+  --gold-2: #f3d98b;
+  --gold-ink: #1d1404;
+  --ok: #4fd1a0; --ok-bg: rgb(79 209 160 / .12);
+  --warn: #f4b54d; --warn-bg: rgb(244 181 77 / .12);
+  --bad: #ff7d8f; --bad-bg: rgb(255 125 143 / .12);
+  --info: #7cb4ff; --info-bg: rgb(124 180 255 / .12);
+  --shadow: 0 1px 0 rgb(255 255 255 / .03) inset, 0 12px 32px -16px rgb(0 0 0 / .7);
+  --shadow-lg: 0 40px 100px -30px rgb(0 0 0 / .85);
+  --glow: radial-gradient(1100px 600px at 100% -10%, rgb(226 189 98 / .13), transparent 60%),
+          radial-gradient(900px 600px at -10% 110%, rgb(80 110 220 / .10), transparent 60%);
+  color-scheme: dark;
+}
+
+html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+body {
+  margin: 0; background: var(--bg); background-image: var(--glow); background-attachment: fixed;
+  color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none;
+  font-feature-settings: 'tnum' 1;
+}
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+@layer base {
+  input, select, textarea, button { font: inherit; color: inherit; }
+  /* iOS zooms into inputs under 16px; keep 16px to avoid unintended zoom. */
+  input, select, textarea { font-size: 16px; }
+}
+::selection { background: color-mix(in oklab, var(--gold) 35%, transparent); }
+
+@layer components {
+.gold-text {
+  background: linear-gradient(120deg, var(--gold-2), var(--gold) 45%, color-mix(in oklab, var(--gold) 70%, #6b4a10));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.gold-bg { background: linear-gradient(135deg, #f6e3a1 0%, #d9ae52 45%, #a87b22 100%); color: #241803; }
+.gold-ring { box-shadow: 0 0 0 1px color-mix(in oklab, var(--gold) 45%, transparent), 0 10px 30px -12px color-mix(in oklab, var(--gold) 60%, transparent); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
+}
+.card-hover { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; }
+@media (hover: hover) {
+  .card-hover:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--gold) 40%, var(--line)); box-shadow: var(--shadow-lg); }
+}
+.glass {
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+.hairline { border-color: var(--line); }
+
+.field {
+  width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px;
+  padding: .7rem .95rem; outline: none; transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.field:focus { border-color: var(--gold); box-shadow: 0 0 0 4px color-mix(in oklab, var(--gold) 18%, transparent); background: var(--surface); }
+.field[aria-invalid=true] { border-color: var(--bad); box-shadow: 0 0 0 4px color-mix(in oklab, var(--bad) 14%, transparent); }
+.field::placeholder { color: var(--muted); opacity: .75; }
+select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: left 18px center, left 13px center; background-size: 5px 5px; background-repeat: no-repeat; padding-left: 2rem; }
+
+.skeleton { background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2)); background-size: 200% 100%; animation: sk 1.4s infinite; border-radius: 12px; }
+@keyframes sk { to { background-position: -200% 0; } }
+
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- print (account statement) ---------- */
+.print-only { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; color: #000 !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  #root { display: none !important; }
+}
