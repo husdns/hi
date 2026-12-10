@@ -73,8 +73,8 @@ export async function deliver(env: Env, subs: SubRow[], payload: string, kind: "
   for (const ids of chunked(failed.filter((f) => !f.drop).map((f) => f.id), 90)) {
     stmts.push(env.DB.prepare(`UPDATE subscriptions SET last_attempt_at=?, failure_count=failure_count+1 WHERE id IN (${ids.map(() => "?").join(",")})`).bind(t, ...ids));
   }
-  stmts.push(env.DB.prepare("UPDATE settings SET value = CAST(value AS INTEGER) + ? WHERE key = 'total_sent'").bind(okIds.length));
-  stmts.push(env.DB.prepare("UPDATE settings SET value = CAST(value AS INTEGER) + ? WHERE key = 'total_failed'").bind(subs.length - okIds.length));
+  stmts.push(env.DB.prepare("UPDATE settings SET value = CAST(CAST(value AS INTEGER) + CAST(? AS INTEGER) AS TEXT) WHERE key = 'total_sent'").bind(okIds.length));
+  stmts.push(env.DB.prepare("UPDATE settings SET value = CAST(CAST(value AS INTEGER) + CAST(? AS INTEGER) AS TEXT) WHERE key = 'total_failed'").bind(subs.length - okIds.length));
   await env.DB.batch(stmts);
 
   const summary: RunSummary = { attempted: subs.length, sent: okIds.length, failed: subs.length - okIds.length, removed: dropIds.length, durationMs: Date.now() - started, errors };
