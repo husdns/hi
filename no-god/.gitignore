@@ -6,3 +6,5 @@ dist
 .env*
 *.local
 test-results
+
+worker/static/

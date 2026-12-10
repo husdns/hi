@@ -1,6 +1,5 @@
 export interface Env {
   DB: D1Database;
-  ASSETS: Fetcher;
   // vars (wrangler.jsonc)
   SITE_URL: string;
   MAX_PUSH_PER_RUN?: string;

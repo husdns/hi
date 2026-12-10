@@ -3,14 +3,15 @@
 A dark, philosophical web experience with real **Web Push** notifications. By default, every subscriber gets «خرب الله» every 10 minutes. The text, title, icon and image can be changed from the admin panel.
 
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, Framer Motion, Lucide. It is an installable PWA, right-to-left Arabic first.
-- **Backend:** a single Cloudflare Worker serves the static assets and the `/api/*` endpoints.
+- **Backend:** a single Cloudflare Worker serves the site and the `/api/*` endpoints. The Vite build (`dist/`) is embedded into the Worker script by `scripts/embed-static.mjs` and served by `worker/static-server.ts` with ETags, cache rules and the CSP. The site therefore deploys as one script, and no separate asset upload is needed.
 - **Scheduling:** a Cron Trigger `*/10 * * * *` calls `scheduled()`. Nothing is scheduled with `setInterval`.
 - **Push:** Web Push API, VAPID (RFC 8292), and aes128gcm payload encryption (RFC 8291). Both are implemented with WebCrypto, with no Node dependencies.
 - **Storage:** Cloudflare D1 holds subscriptions, settings, logs, admin sessions and rate limits.
 
 ```
 public/sw.js          Service Worker: push → showNotification, click → open site, pushsubscriptionchange
-public/manifest.json  PWA manifest      public/_headers  CSP + security headers
+public/manifest.json  PWA manifest
+worker/static-server.ts  serves the embedded build + CSP/security headers
 worker/index.ts       API routes + scheduled() handler
 worker/push-job.ts    Cron job: send to all active subs, drop expired (404/410), counters, logs
 worker/webpush.ts     VAPID JWT + aes128gcm encryption
@@ -21,6 +22,12 @@ scripts/              VAPID keygen, icon renderer, e2e + browser tests
 ```
 
 ---
+
+## Live deployment
+
+- Site: https://no-god.hussensami112.workers.dev — admin at `/admin`
+- D1 database `no-god` (`d84119a6-a601-4fbf-9c36-246c9ed34166`), cron `*/10 * * * *`
+- Updating the site: `npm run deploy`
 
 ## Deploy to Cloudflare (step by step)
 
@@ -54,7 +61,7 @@ npm run vapid          # generates a VAPID key pair and prints it to YOUR termin
 npx wrangler secret put VAPID_PUBLIC_KEY      # paste the public key
 npx wrangler secret put VAPID_PRIVATE_KEY     # paste the private key
 npx wrangler secret put VAPID_SUBJECT         # e.g. mailto:you@yourdomain.com  (or https://your-site)
-npx wrangler secret put ADMIN_PASSWORD        # a long random password, minimum 12 characters
+npx wrangler secret put ADMIN_PASSWORD        # a long random password, minimum 12 characters (run again any time to change it)
 ```
 
 To generate a strong admin password, run `openssl rand -base64 24`.
@@ -120,7 +127,7 @@ Each notification is one outbound request plus some encryption CPU. On Free, eac
 - To pause or delete a subscription, the browser must prove it owns it by sending the endpoint plus its private `auth` secret.
 - Duplicates are impossible: `endpoint` is `UNIQUE`, and subscribing again only refreshes the keys.
 - Expired subscriptions are deleted. A 404/410 from the push service deletes the subscription immediately. Repeated 400/403/413 errors delete it after 5 failures.
-- `public/_headers` sets a strict CSP, `X-Frame-Options: DENY`, HSTS and nosniff.
+- `worker/static-server.ts` sets a strict CSP, `X-Frame-Options: DENY`, HSTS and nosniff.
 
 ---
 
@@ -129,7 +136,7 @@ Each notification is one outbound request plus some encryption CPU. On Free, eac
 ```bash
 cp .dev.vars.example .dev.vars        # then fill: npm run vapid  + an ADMIN_PASSWORD (≥12 chars)
 npm run db:migrate:local
-npm run build
+npm run build                         # vite build → embed into worker/static/ → typecheck
 npx wrangler dev                      # http://127.0.0.1:8787  (site + API + local D1)
 ```
 

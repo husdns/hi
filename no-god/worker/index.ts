@@ -3,6 +3,7 @@ import { HttpError, cleanText, cleanUrl, enforceRateLimit, json, now, readJson, 
 import { addLog, counts, getSettings, setSettings } from "./db";
 import { login, logout, requireAdmin } from "./auth";
 import { buildPayload, deliver, runScheduled } from "./push-job";
+import { serveStatic } from "./static-server";
 
 type Handler = (req: Request, env: Env, params: Record<string, string>) => Promise<Response>;
 const routes: { method: string; pattern: RegExp; keys: string[]; handler: Handler; admin?: boolean }[] = [];
@@ -234,7 +235,7 @@ async function handleApi(req: Request, env: Env): Promise<Response> {
 export default {
   async fetch(req, env): Promise<Response> {
     const url = new URL(req.url);
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
+    if (!url.pathname.startsWith("/api/")) return serveStatic(req);
     // No CORS headers are ever sent: browsers on other origins cannot read or (with JSON bodies) write this API.
     if (req.method === "OPTIONS") return new Response(null, { status: 405 });
     try {

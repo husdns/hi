@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "vite",
     "dev:worker": "wrangler dev",
-    "build": "tsc -b && vite build",
+    "build": "vite build && node scripts/embed-static.mjs && tsc -b",
     "typecheck": "tsc -b",
     "db:migrate:local": "wrangler d1 migrations apply no-god --local",
     "db:migrate:remote": "wrangler d1 migrations apply no-god --remote",
