@@ -180,9 +180,10 @@ for (const table of ['subjects', 'grades'] as const) {
     const dup = await env.DB.prepare(`SELECT 1 FROM ${table} WHERE name = ?`).bind(name).first();
     if (dup) throw bad(`${label} موجود مسبقاً`, 'name');
     const max = await env.DB.prepare(`SELECT COALESCE(MAX(sort),0) AS m FROM ${table}`).first<{ m: number }>();
-    if (table === 'subjects') await env.DB.prepare('INSERT INTO subjects (name, default_price, sort) VALUES (?, ?, ?)').bind(name, int(b.default_price ?? 0, 'default_price', 'السعر', 0, 1e11), max!.m + 1).run();
-    else await env.DB.prepare('INSERT INTO grades (name, sort) VALUES (?, ?)').bind(name, max!.m + 1).run();
-    return json({ ok: true }, 201);
+    const res = table === 'subjects'
+      ? await env.DB.prepare('INSERT INTO subjects (name, default_price, sort) VALUES (?, ?, ?)').bind(name, int(b.default_price ?? 0, 'default_price', 'السعر', 0, 1e11), max!.m + 1).run()
+      : await env.DB.prepare('INSERT INTO grades (name, sort) VALUES (?, ?)').bind(name, max!.m + 1).run();
+    return json({ ok: true, id: res.meta.last_row_id }, 201);
   });
   route('PUT', `/api/${table}/:id`, async ({ req, env, params }) => {
     const b = await readJson(req);

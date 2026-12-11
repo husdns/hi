@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight, BookOpen, Calculator, CalendarClock, Check, FileText, Info, ListChecks, Save, User, Wallet } from 'lucide-react';
+import { ArrowRight, BookOpen, Plus, Calculator, CalendarClock, Check, FileText, Info, ListChecks, Save, User, Wallet } from 'lucide-react';
 import { api, type Frequency, type Student, type StudentStatus } from '../lib/api';
 import { useMeta } from '../lib/store';
 import { FREQ_LABEL, WEEKDAYS, dateLong, nf, time12, weekdayOf } from '../lib/format';
@@ -19,7 +19,7 @@ interface FormState {
 export default function StudentForm() {
   const { id } = useParams();
   const editing = !!id;
-  const { settings, subjects, grades, refreshUnread } = useMeta();
+  const { settings, subjects, grades, refreshUnread, reload } = useMeta();
   const nav = useNavigate();
   const toast = useToast();
   const today = localNow(settings.timezone).date;
@@ -38,6 +38,9 @@ export default function StudentForm() {
   const [rows, setRows] = useState<Row[]>([]);
   const [initPay, setInitPay] = useState(0);
   const [initDate, setInitDate] = useState(today);
+  const [newSubj, setNewSubj] = useState('');
+  const [subjBusy, setSubjBusy] = useState(false);
+  const [subjErr, setSubjErr] = useState('');
 
   useEffect(() => {
     if (!id) return;
@@ -62,6 +65,20 @@ export default function StudentForm() {
   const priced = subjects.filter((s) => f.subject_ids.includes(s.id));
   const priceSum = priced.reduce((a, s) => a + s.default_price, 0);
 
+  const addSubject = async () => {
+    const n = newSubj.trim();
+    if (!n) return;
+    const existing = subjects.find((x) => x.name.trim() === n);
+    if (existing) { if (!f.subject_ids.includes(existing.id)) toggleSubject(existing.id); setNewSubj(''); return; }
+    setSubjBusy(true); setSubjErr('');
+    try {
+      const r = await api<{ id: number }>('/api/subjects', { body: { name: n } });
+      await reload();
+      setF((p) => ({ ...p, subject_ids: [...p.subject_ids, r.id] }));
+      setNewSubj('');
+      toast(`تمت إضافة مادة «${n}» وتحديدها`);
+    } catch (e: any) { setSubjErr(e.message); } finally { setSubjBusy(false); }
+  };
   const toggleSubject = (sid: number) => set('subject_ids', f.subject_ids.includes(sid) ? f.subject_ids.filter((x) => x !== sid) : [...f.subject_ids, sid]);
   const onFirstDate = (d: string) => setF((p) => ({ ...p, first_due_date: d, pay_weekday: p.first_due_date && weekdayOf(p.first_due_date) === p.pay_weekday && d ? weekdayOf(d) : p.pay_weekday }));
 
@@ -136,7 +153,14 @@ export default function StudentForm() {
               })}
             </div>
             {fe('subject_ids') && <p className="text-bad text-sm mt-2">{fe('subject_ids')}</p>}
-            <p className="text-muted text-[13px] mt-3">{f.subject_ids.length ? `تم اختيار ${f.subject_ids.length} ${f.subject_ids.length === 1 ? 'مادة' : 'مواد'}` : 'لم يتم اختيار أي مادة'} · يمكنك إدارة المواد وأسعارها من الإعدادات</p>
+            <div className="flex gap-2 mt-4">
+              <input className="field" value={newSubj} maxLength={60} placeholder="مادة غير موجودة؟ اكتب اسمها هنا…"
+                onChange={(e) => { setNewSubj(e.target.value); setSubjErr(''); }}
+                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addSubject(); } }} />
+              <Button type="button" variant="outline" loading={subjBusy} disabled={!newSubj.trim()} icon={<Plus className="size-4.5" />} onClick={addSubject} className="shrink-0">إضافة</Button>
+            </div>
+            {subjErr && <p className="text-bad text-sm mt-1.5">{subjErr}</p>}
+            <p className="text-muted text-[13px] mt-3">{subjects.length === 0 ? 'لا توجد مواد بعد — اكتب اسم المادة بالأسفل واضغط إضافة' : f.subject_ids.length ? `تم اختيار ${f.subject_ids.length} ${f.subject_ids.length === 1 ? 'مادة' : 'مواد'}` : 'لم يتم اختيار أي مادة'} · يمكنك إدارة المواد من صفحة «المواد الدراسية»</p>
           </Section>
 
           {/* finance */}

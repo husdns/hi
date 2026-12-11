@@ -13,6 +13,7 @@ import StudentDetail from './pages/StudentDetail';
 import Installments from './pages/Installments';
 import Notifications from './pages/Notifications';
 import Settings from './pages/Settings';
+import Subjects from './pages/Subjects';
 
 interface AuthState { authenticated: boolean; admin: Admin | null; setupRequired: boolean }
 
@@ -59,6 +60,7 @@ export default function App() {
                   <Route path="installments" element={<Installments />} />
                   <Route path="notifications" element={<Notifications />} />
                   <Route path="settings" element={<Settings />} />
+                  <Route path="subjects" element={<Subjects />} />
                   <Route path="*" element={<Dashboard />} />
                 </Route>
               </Routes>

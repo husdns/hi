@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Bell, CalendarClock, GraduationCap, LayoutDashboard, LogOut, Moon, Plus, Settings as Cog, Sun, Users } from 'lucide-react';
+import { Bell, BookOpen, CalendarClock, GraduationCap, LayoutDashboard, LogOut, Moon, Plus, Settings as Cog, Sun, Users } from 'lucide-react';
 import { useMeta, useTheme } from '../lib/store';
 import { api } from '../lib/api';
 import { cx, IconButton } from './ui';
@@ -9,6 +9,7 @@ const NAV = [
   { to: '/', label: 'الرئيسية', icon: LayoutDashboard, end: true },
   { to: '/students', label: 'الطلاب', icon: Users },
   { to: '/installments', label: 'الأقساط', icon: CalendarClock },
+  { to: '/subjects', label: 'المواد الدراسية', icon: BookOpen },
   { to: '/notifications', label: 'الإشعارات', icon: Bell },
   { to: '/settings', label: 'الإعدادات', icon: Cog },
 ];
@@ -75,6 +76,7 @@ export default function Layout() {
           <Logo size={36} />
           <p className="font-display font-bold text-[17px] gold-text truncate grow">{settings.system_name}</p>
           <IconButton label={theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'} onClick={toggle}>{theme === 'dark' ? <Sun className="size-5" /> : <Moon className="size-5" />}</IconButton>
+          <IconButton label="المواد الدراسية" onClick={() => nav('/subjects')}><BookOpen className="size-5" /></IconButton>
           <IconButton label="الإشعارات" onClick={() => nav('/notifications')} className="relative">
             <Bell className="size-5" />
             {unread > 0 && <span className="absolute top-1.5 left-1.5 min-w-4 h-4 px-1 rounded-full bg-bad text-white text-[10px] font-bold grid place-items-center">{unread > 9 ? '9+' : unread}</span>}
@@ -100,7 +102,7 @@ export default function Layout() {
               <Plus className="size-6" />
             </button>
           </div>
-          {[NAV[2], NAV[4]].map((n) => <BottomItem key={n.to} {...n} />)}
+          {[NAV[2], NAV[5]].map((n) => <BottomItem key={n.to} {...n} />)}
         </div>
       </nav>
     </div>

@@ -153,7 +153,7 @@ function Notify() {
   );
 }
 
-function Catalog({ kind }: { kind: 'subjects' | 'grades' }) {
+export function Catalog({ kind }: { kind: 'subjects' | 'grades' }) {
   const { subjects, grades, reload, settings } = useMeta();
   const toast = useToast();
   const confirm = useConfirm();
