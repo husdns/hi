@@ -8,7 +8,7 @@ const CFG = {
   handle: '@insapoee',
   followers: 18.6, likes: 1.2, following: 1,
   price: '$10',
-  contact: params.get('contact') || '@username',
+  contact: params.get('contact') || '@insapoee',
 };
 
 const W = 1080, H = 1920, DUR = 15;
@@ -320,8 +320,8 @@ function fmtK(v, unit, dec) { return v.toFixed(dec) + unit; }
 
 /* ---------- scenes ---------- */
 function scene1(c, t) { // 0-3 "تبحث عن حساب مميز؟"
-  if (t > 3.05) return;
-  const exit = eInCubic(prog(t, 2.55, 3.0));
+  if (t > 2.55) return;
+  const exit = eInCubic(prog(t, 2.05, 2.5));
   const cy = 900;
   streak(c, W / 2, cy, lerp(80, 1300, eOutCubic(prog(t, .15, 1.0))), 26, Math.sin(Math.PI * prog(t, .15, 1.9)) * .9);
   c.save();
@@ -361,7 +361,7 @@ function scene1(c, t) { // 0-3 "تبحث عن حساب مميز؟"
     c.restore();
     // shimmer pass after landing
     c.save(); c.filter = 'none';
-    const sk = prog(t, 1.4, 2.3);
+    const sk = prog(t, 1.15, 1.95);
     if (sk > 0 && sk < 1) {
       bctx.clearRect(0, 0, W, H);
       font(bctx, 700, 136, 'Messiri'); bctx.direction = 'rtl'; bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
@@ -382,43 +382,42 @@ function scene1(c, t) { // 0-3 "تبحث عن حساب مميز؟"
   if (f > 0) halo(c, W / 2, cy, 900, f * 1.4, '255,225,160');
 }
 
-function avatarState(t) { // shared 3-10 s
-  const inK = prog(t, 3.0, 4.3);
-  const move = eInOutCubic(prog(t, 5.75, 6.55));
-  const out = eInCubic(prog(t, 9.62, 10.0));
+function avatarState(t) { // hero shot 2.5-7.5 s (5 s of profile photo)
+  const inK = prog(t, 2.5, 3.8);
+  const out = eInCubic(prog(t, 7.1, 7.5));
   return {
-    a: eOutCubic(prog(t, 3.0, 3.7)) * (1 - out),
-    rotY: lerp(-1.25, 0, eOutCubic(inK)) + Math.sin((t - 3) * 1.6) * .1 * (1 - move * .6),
+    a: eOutCubic(prog(t, 2.5, 3.2)) * (1 - out),
+    rotY: lerp(-1.25, 0, eOutCubic(inK)) + Math.sin((t - 2.5) * 1.4) * .1,
     cx: W / 2,
-    cy: lerp(800, 455, move) - Math.sin(t * 1.1) * 6,
-    r: lerp(270, 165, move) * lerp(.72, 1, eOutCubic(inK)) * (1 + out * .25),
-    ring: eOutCubic(prog(t, 3.25, 4.5)),
+    cy: 800 - Math.sin(t * 1.1) * 6 - out * 80,
+    r: 270 * lerp(.72, 1, eOutCubic(inK)) * (1 + .03 * prog(t, 3.8, 7.1)) * (1 + out * .3),
+    ring: eOutCubic(prog(t, 2.75, 4.0)),
   };
 }
 
 function scene2(c, t) { // 3-6 avatar + SPECIAL OFFERS
-  if (t < 2.9 || t > 10.05) return;
+  if (t < 2.45 || t > 7.55) return;
   const s = avatarState(t);
-  rays(c, s.cx, s.cy, s.r * 3.4, t * .12, s.a * (1 - prog(t, 5.8, 6.5) * .55));
+  rays(c, s.cx, s.cy, s.r * 3.4, t * .12, s.a);
   drawAvatar(c, t, s.cx, s.cy, s.r, s.a, s.rotY, s.ring);
 
-  const textOut = eInCubic(prog(t, 5.55, 6.0));
-  if (t < 6.05) {
+  const textOut = eInCubic(prog(t, 7.05, 7.5));
+  {
     // "SPECIAL" silver, tracking in
-    const k1 = eOutExpo(prog(t, 3.9, 4.9));
+    const k1 = eOutExpo(prog(t, 3.4, 4.4));
     c.save(); c.globalAlpha = 1 - textOut; c.translate(0, -textOut * 60);
     if (k1 < .98) c.filter = `blur(${(1 - k1) * 12}px)`;
     font(c, 600, 76, 'Cinzel');
     glowText(c, 'SPECIAL', W / 2, 1235, { fill: silver(c, 1200, 1270), glow: 'rgba(255,255,255,.25)', blur: 20, alpha: k1, spacing: lerp(60, 26, k1) });
     c.filter = 'none';
-    const k2 = eOutExpo(prog(t, 4.15, 5.1));
+    const k2 = eOutExpo(prog(t, 3.65, 4.6));
     if (k2 < .98) c.filter = `blur(${(1 - k2) * 14}px)`;
     c.save(); const sc = lerp(1.25, 1, k2); c.translate(W / 2, 1360); c.scale(sc, sc); c.translate(-W / 2, -1360);
     font(c, 900, 150, 'Cinzel');
     glowText(c, 'OFFERS', W / 2, 1360, { fill: gold(c, 1290, 1430), alpha: k2, spacing: lerp(40, 12, k2), blur: 45 });
     c.restore(); c.filter = 'none';
     // shine across OFFERS
-    const sk = prog(t, 4.9, 5.6);
+    const sk = Math.max(prog(t, 4.4, 5.1), prog(t, 6.1, 6.8) % 1);
     if (sk > 0 && sk < 1) {
       bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.clearRect(0, 0, W, H);
       font(bctx, 900, 150, 'Cinzel'); bctx.letterSpacing = '12px'; bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
@@ -430,32 +429,32 @@ function scene2(c, t) { // 3-6 avatar + SPECIAL OFFERS
       bctx.fillStyle = g; bctx.fillRect(0, 0, W, H); bctx.globalCompositeOperation = 'source-over';
       c.save(); c.globalCompositeOperation = 'lighter'; c.drawImage(buf, 0, 0); c.restore();
     }
-    const k3 = eOutCubic(prog(t, 4.6, 5.3));
+    const k3 = eOutCubic(prog(t, 4.1, 4.8));
     goldRule(c, W / 2, 1462, 300 * k3, k3);
     font(c, 600, 44, 'Playfair');
     glowText(c, CFG.handle, W / 2, 1530 + (1 - k3) * 18, { fill: silver(c, 1505, 1555), glow: null, alpha: k3, spacing: 2 });
     c.restore();
   }
-  // handle under the avatar once it moved up
-  const hk = eOutCubic(prog(t, 6.25, 6.9)) * (1 - eInCubic(prog(t, 9.6, 9.95)));
-  if (hk > 0) {
-    font(c, 600, 40, 'Playfair');
-    glowText(c, CFG.handle, W / 2, 680 + (1 - hk) * 16, { fill: silver(c, 660, 700), glow: null, alpha: hk, spacing: 2 });
-  }
 }
 
 const STATS = [
-  { kind: 'followers', t0: 6.35, to: CFG.followers, unit: 'K', dec: 1, en: 'FOLLOWERS', ar: 'متابعين' },
-  { kind: 'likes', t0: 7.35, to: CFG.likes, unit: 'M', dec: 1, en: 'LIKES', ar: 'إعجاب' },
-  { kind: 'following', t0: 8.35, to: CFG.following, unit: '', dec: 0, en: 'FOLLOWING', ar: 'يتابع' },
+  { kind: 'followers', t0: 7.65, to: CFG.followers, unit: 'K', dec: 1, en: 'FOLLOWERS', ar: 'متابعين' },
+  { kind: 'likes', t0: 8.35, to: CFG.likes, unit: 'M', dec: 1, en: 'LIKES', ar: 'إعجاب' },
+  { kind: 'following', t0: 9.05, to: CFG.following, unit: '', dec: 0, en: 'FOLLOWING', ar: 'يتابع' },
 ];
 
 function scene3(c, t) { // 6-10 animated stats
-  if (t < 6.2 || t > 10.05) return;
-  const out = eInCubic(prog(t, 9.6, 10.0));
+  if (t < 7.4 || t > 10.55) return;
+  const out = eInCubic(prog(t, 10.1, 10.5));
+  const hk = eOutCubic(prog(t, 7.5, 8.1)) * (1 - out);
+  font(c, 600, 50, 'Playfair');
+  glowText(c, CFG.handle, W / 2, 520 + (1 - hk) * 20, { fill: silver(c, 495, 545), glow: null, alpha: hk, spacing: 2 });
+  font(c, 600, 30, 'Cinzel');
+  glowText(c, 'ACCOUNT  STATS', W / 2, 590, { fill: 'rgba(217,190,130,.9)', glow: null, alpha: hk, spacing: 12 });
+  goldRule(c, W / 2, 632, 220 * hk, hk);
   const cw = 840, ch = 196, x0 = (W - cw) / 2;
   STATS.forEach((st, i) => {
-    const y = 820 + i * 236;
+    const y = 690 + i * 236;
     const k = eOutCubic(prog(t, st.t0, st.t0 + .7));
     if (k <= 0) return;
     c.save();
@@ -505,15 +504,15 @@ function priceText(c, cx, cy, size) {
 }
 
 function scene4(c, t) { // 10-13 price
-  if (t < 9.95 || t > 13.05) return;
+  if (t < 10.45 || t > 13.05) return;
   const out = eInCubic(prog(t, 12.62, 13.0));
-  const k = prog(t, 10.0, 10.55), e = eOutExpo(k);
+  const k = prog(t, 10.5, 11.05), e = eOutExpo(k);
   const cy = 1000;
-  rays(c, W / 2, 820, 1300, t * .18, eOutCubic(prog(t, 10, 10.8)) * (1 - out), 18);
-  halo(c, W / 2, 820, 950, eOutCubic(prog(t, 10, 10.6)) * (1 - out) * .9);
-  burstFx(c, t, 10.0, W / 2, 820);
+  rays(c, W / 2, 820, 1300, t * .18, eOutCubic(prog(t, 10.5, 11.3)) * (1 - out), 18);
+  halo(c, W / 2, 820, 950, eOutCubic(prog(t, 10.5, 11.1)) * (1 - out) * .9);
+  burstFx(c, t, 10.5, W / 2, 820);
   c.save();
-  const s = lerp(1.9, 1, e) * (1 + (t - 10.55) * .012 * (t > 10.55)) * lerp(1, 1.35, out);
+  const s = lerp(1.9, 1, e) * (1 + (t - 11.05) * .012 * (t > 11.05)) * lerp(1, 1.35, out);
   c.translate(W / 2, 820); c.scale(s, s); c.translate(-W / 2, -820);
   c.globalAlpha = clamp(k * 3) * (1 - out);
   const bl = (1 - e) * 26 + out * 22;
@@ -521,7 +520,7 @@ function scene4(c, t) { // 10-13 price
   priceText(c, W / 2, cy, 420);
   c.filter = 'none';
   // specular sweeps clipped to the glyphs
-  for (const [a, b] of [[10.55, 11.35], [12.0, 12.6]]) {
+  for (const [a, b] of [[11.05, 11.8], [12.0, 12.55]]) {
     const sk = prog(t, a, b);
     if (sk <= 0 || sk >= 1) continue;
     bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.clearRect(0, 0, W, H);
@@ -537,11 +536,11 @@ function scene4(c, t) { // 10-13 price
   c.restore();
 
   c.save(); c.globalAlpha = 1 - out; c.translate(0, out * 50);
-  const k2 = eOutExpo(prog(t, 10.35, 11.1));
+  const k2 = eOutExpo(prog(t, 10.85, 11.6));
   font(c, 600, 84, 'Cinzel');
   glowText(c, 'ONLY', W / 2, 1150, { fill: silver(c, 1115, 1185), glow: 'rgba(255,255,255,.3)', blur: 22, alpha: k2, spacing: lerp(90, 40, k2) });
-  const k3 = eOutBack(clamp(prog(t, 10.8, 11.45)));
-  const a3 = clamp(prog(t, 10.8, 11.1));
+  const k3 = eOutBack(clamp(prog(t, 11.2, 11.85)));
+  const a3 = clamp(prog(t, 11.2, 11.5));
   if (a3 > 0) {
     const pw = 520, ph = 112, px = (W - pw) / 2, py = 1290;
     c.save(); c.translate(W / 2, py + ph / 2); c.scale(lerp(.8, 1, k3), lerp(.8, 1, k3)); c.translate(-W / 2, -(py + ph / 2));
@@ -551,7 +550,7 @@ function scene4(c, t) { // 10-13 price
     font(c, 600, 40, 'Cinzel');
     c.save(); c.textAlign = 'left'; c.textBaseline = 'middle'; c.letterSpacing = '8px'; c.fillStyle = gold(c, py + 30, py + 82);
     c.fillText('ASIA REGION', px + 120, py + ph / 2 + 2); c.restore();
-    c.save(); roundRect(c, px, py, pw, ph, ph / 2); c.clip(); sweep(c, px, py, pw, ph, prog(t, 11.4, 12.1), 140, .35); c.restore();
+    c.save(); roundRect(c, px, py, pw, ph, ph / 2); c.clip(); sweep(c, px, py, pw, ph, prog(t, 11.9, 12.5), 140, .35); c.restore();
     c.restore();
   }
   c.restore();
@@ -563,6 +562,14 @@ function scene5(c, t) { // 13-15 CTA
   const k2 = eOutExpo(prog(t, 13.2, 14.0));
   const k3 = eOutCubic(prog(t, 13.45, 14.1));
   halo(c, W / 2, 900, 800, k1 * .7);
+  // profile photo returns for the closing shot
+  const ka = prog(t, 12.95, 13.9);
+  if (ka > 0) {
+    const ea = eOutCubic(ka);
+    rays(c, W / 2, 500, 620, t * .12, ea * .6, 12);
+    drawAvatar(c, t, W / 2, 500 - Math.sin(t * 1.1) * 5, 150 * lerp(.7, 1, ea), eOutCubic(prog(t, 12.95, 13.5)),
+      lerp(-1.1, 0, ea) + Math.sin((t - 13) * 1.6) * .06, eOutCubic(prog(t, 13.1, 14.1)));
+  }
   c.save();
   if (k1 < .98) c.filter = `blur(${(1 - k1) * 12}px)`;
   font(c, 500, 74, 'Messiri');
@@ -591,7 +598,7 @@ function scene5(c, t) { // 13-15 CTA
 /* ---------- master ---------- */
 function shake(t) {
   let a = 0;
-  for (const [t0, amp, len] of [[.5, 9, .35], [10.0, 22, .55]]) {
+  for (const [t0, amp, len] of [[.5, 9, .35], [10.5, 22, .55]]) {
     const k = prog(t, t0, t0 + len);
     if (k > 0 && k < 1) a += amp * Math.pow(1 - k, 2);
   }
@@ -613,7 +620,7 @@ function render(t, frame = Math.round(t * 60)) {
   scene5(ctx, t);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
   // transition flashes (whoosh points)
-  for (const [tf, amp, w] of [[3.0, .35, .22], [6.0, .18, .2], [10.0, 1.0, .28], [13.0, .3, .25]]) {
+  for (const [tf, amp, w] of [[2.5, .35, .22], [7.5, .25, .22], [10.5, 1.0, .28], [13.0, .3, .25]]) {
     const f = Math.max(0, 1 - Math.abs(t - tf) / w);
     if (f > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,226,170,${f * f * amp * .6})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   }

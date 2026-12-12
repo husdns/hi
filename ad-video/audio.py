@@ -1,6 +1,6 @@
 """Original cinematic-luxury soundtrack, synthesised from scratch (no samples,
 so it is free for commercial use). 15 s, 48 kHz stereo, 120 BPM so that every
-scene cut (3, 6, 10, 13 s) lands on a beat.
+scene cut (2.5, 7.5, 10.5, 13 s) lands on a beat.
 
 usage: python3 audio.py out.wav
 """
@@ -145,14 +145,14 @@ def pluck(m, at, gain=0.12, pan=0.0):
 # ---------------------------------------------------------------- arrangement
 BEAT = 0.5
 
-# 0-3: dark drone + rising shimmer
-n = int(SR * 3.4)
+# 0-2.5: dark drone + rising shimmer
+n = int(SR * 2.9)
 x = np.arange(n) / SR
 drone = (np.sin(2 * np.pi * note(33) * x) + 0.5 * np.sin(2 * np.pi * note(40) * x)
          + 0.25 * lowpass(saw(note(45), n), 600))
-drone *= np.minimum(1, x / 1.2) * np.minimum(1, (3.4 - x) / 0.6)
+drone *= np.minimum(1, x / 1.2) * np.minimum(1, (2.9 - x) / 0.6)
 add(drone, 0.0, 0.22)
-shim = sum(np.sin(2 * np.pi * note(m) * x + m) for m in (81, 88, 93)) * (x / 3.4) ** 2 * np.minimum(1, (3.4 - x) / 0.3)
+shim = sum(np.sin(2 * np.pi * note(m) * x + m) for m in (81, 88, 93)) * (x / 2.9) ** 2 * np.minimum(1, (2.9 - x) / 0.3)
 add(shim, 0.0, 0.02, -0.3); add(shim[::-1][::-1], 0.03, 0.02, 0.3)
 
 # cinematic impact when the headline lands
@@ -160,30 +160,31 @@ add(impact(3.2, 110, 30, 0.7), 0.5, 0.85)
 add(bell(note(81), 2.5), 0.5, 0.05, 0.2)
 
 # whooshes into each scene cut (peak on the cut)
-for cut, ln, g in [(3.0, 0.9, 0.35), (6.0, 0.7, 0.22), (10.0, 1.2, 0.45), (13.0, 0.8, 0.3)]:
+for cut, ln, g in [(2.5, 0.9, 0.35), (7.5, 0.8, 0.28), (10.5, 1.2, 0.45), (13.0, 0.8, 0.3)]:
     w = whoosh(ln)
     add(w, cut - ln, g, -0.4); add(whoosh(ln), cut - ln + 0.01, g, 0.4)
     add(whoosh(0.5, rise=False), cut, g * 0.5)
 
 # soft hits on scene 2 and scene 5
-add(impact(2.0, 80, 35, 0.35, 0.6), 3.0, 0.45)
+add(impact(2.0, 80, 35, 0.35, 0.6), 2.5, 0.45)
+add(impact(1.8, 80, 35, 0.3, 0.5), 7.5, 0.3)
 add(impact(2.5, 80, 35, 0.35, 0.6), 13.0, 0.4)
 
-# 3-10: pulse (A minor - F - C - G)
-prog_ = [(3.0, [57, 60, 64, 69]), (5.0, [53, 57, 60, 65]), (7.0, [48, 55, 60, 64]), (9.0, [55, 59, 62, 67])]
+# 2.5-10.5: pulse (A minor - F - C - G)
+prog_ = [(2.5, [57, 60, 64, 69]), (4.5, [53, 57, 60, 65]), (6.5, [48, 55, 60, 64]), (8.5, [55, 59, 62, 67])]
 for st, ch in prog_:
-    pad(ch, st, 2.0 if st < 9 else 1.0, 0.11)
+    pad(ch, st, 2.0, 0.11)
     bass = ch[0] - 24
-    for b in range(4 if st < 9 else 2):
+    for b in range(4):
         at = st + b * BEAT
         nb = int(SR * 0.45); xb = np.arange(nb) / SR
         add(np.tanh(1.5 * np.sin(2 * np.pi * note(bass) * xb)) * np.exp(-xb * 5), at, 0.16)
 arp = [0, 7, 12, 7, 15, 12, 7, 12]
 for st, ch in prog_:
-    steps = 8 if st < 9 else 4
+    steps = 8
     for k in range(steps):
         pluck(ch[0] + 12 + arp[k % 8], st + k * BEAT / 2, 0.05, -0.35 if k % 2 else 0.35)
-for b in range(int(3.0 / BEAT), int(10.0 / BEAT)):
+for b in range(int(2.5 / BEAT), int(10.5 / BEAT)):
     at = b * BEAT
     add(kick(), at, 0.42 if b % 2 == 0 else 0.3)
     add(hat(), at + BEAT / 2, 0.06, 0.25)
@@ -191,35 +192,34 @@ for b in range(int(3.0 / BEAT), int(10.0 / BEAT)):
         add(hat(True), at + BEAT / 2, 0.035, -0.25)
 
 # counter ticks + chime for each stat (matches the video counters)
-for t0 in (6.35, 7.35, 8.35):
+for t0 in (7.65, 8.35, 9.05):
     c0, c1 = t0 + 0.15, t0 + 1.05
     times = c0 + (c1 - c0) * (np.linspace(0, 1, 16) ** 0.6)
     for i, tt in enumerate(times):
         add(tick(), tt, 0.05, -0.2 + 0.4 * (i % 2))
     add(bell(note(88), 1.6), c1, 0.05, 0.1)
 
-# 9.0-10: riser into the price
+# 9.5-10.5: riser into the price
 n = int(SR * 1.0); x = np.arange(n) / SR
 riser = np.sin(2 * np.pi * np.cumsum(200 + 1600 * (x / 1.0) ** 2) / SR) * (x / 1.0) ** 2
-add(riser, 9.0, 0.06)
-add(np.zeros(1), 9.95)  # (breath)
+add(riser, 9.5, 0.06)
 
-# 10: BASS IMPACT for the price
-add(impact(4.0, 140, 28, 0.9, 1.3), 10.0, 1.0)
+# 10.5: BASS IMPACT for the price
+add(impact(4.0, 140, 28, 0.9, 1.3), 10.5, 1.0)
 n = int(SR * 3.0); x = np.arange(n) / SR
 crash = highpass(rng.standard_normal(n), 4000) * np.exp(-x * 1.8)
-add(crash, 10.0, 0.09, -0.3); add(highpass(rng.standard_normal(n), 4000) * np.exp(-x * 1.8), 10.0, 0.09, 0.3)
-add(bell(note(76), 3.0), 10.0, 0.06)
+add(crash, 10.5, 0.09, -0.3); add(highpass(rng.standard_normal(n), 4000) * np.exp(-x * 1.8), 10.5, 0.09, 0.3)
+add(bell(note(76), 3.0), 10.5, 0.06)
 
-# 10-13: half-time heavy groove
-pad([45, 57, 60, 64, 69], 10.0, 3.0, 0.14)
-for b in range(int(10.0 / BEAT), int(13.0 / BEAT)):
+# 10.5-13: half-time heavy groove
+pad([45, 57, 60, 64, 69], 10.5, 2.5, 0.14)
+for b in range(int(10.5 / BEAT), int(13.0 / BEAT)):
     at = b * BEAT
     if b % 2 == 0:
         add(kick(), at, 0.45)
     add(hat(), at + BEAT / 2, 0.05)
-for k, m in enumerate([69, 72, 76, 81, 76, 72]):
-    pluck(m, 10.5 + k * BEAT, 0.05, 0.3 if k % 2 else -0.3)
+for k, m in enumerate([69, 72, 76, 81]):
+    pluck(m, 11.0 + k * BEAT, 0.05, 0.3 if k % 2 else -0.3)
 
 # 13-15: resolve and fade
 pad([45, 52, 57, 60, 64], 13.0, 2.0, 0.13)
