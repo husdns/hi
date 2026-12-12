@@ -9,6 +9,7 @@ const CFG = {
   followers: 18.6, likes: 1.2, following: 1,
   price: '$10',
   contact: params.get('contact') || '@insapoee',
+  title: params.get('title') || 'عروض خاصة بـ10$ اسيا',
 };
 
 const W = 1080, H = 1920, DUR = 15;
@@ -48,17 +49,18 @@ function silver(c, y0, y1) {
 const GOLD = '#d9b45a';
 
 /* ---------- assets ---------- */
-let avatar, grain = [], buf, bctx;
+let avatar, profile, grain = [], buf, bctx;
 const dust = [], burst = [];
 
 async function init() {
   await Promise.all([
-    "500 40px Messiri", "700 40px Messiri", "600 40px Cinzel", "900 40px Cinzel", "600 40px Playfair", "700 40px Playfair",
+    "500 40px Messiri", "700 40px Messiri", "600 40px Cinzel", "900 40px Cinzel", "600 40px Playfair", "700 40px Playfair", "600 40px Plex", "700 40px Plex",
   ].map(f => document.fonts.load(f, 'تبحث $10 abc')));
   await document.fonts.ready;
   avatar = new Image();
   avatar.src = 'assets/avatar.png';
   await avatar.decode();
+  profile = await buildProfile();
 
   const r = rng(7);
   for (let i = 0; i < 4; i++) {
@@ -71,6 +73,63 @@ async function init() {
   for (let i = 0; i < 70; i++) { const a = r() * 6.28; burst.push({ a, v: 300 + r() * 900, z: .4 + r() * .6, s: 1.5 + r() * 4 }); }
   buf = document.createElement('canvas'); buf.width = W; buf.height = H; bctx = buf.getContext('2d');
   return true;
+}
+
+/* ---------- full profile screenshot with the new title ---------- */
+async function buildProfile() {
+  const src = new Image(); src.src = 'assets/source.jpg'; await src.decode();
+  const p = document.createElement('canvas'); p.width = src.naturalWidth; p.height = src.naturalHeight;
+  const c = p.getContext('2d');
+  c.drawImage(src, 0, 0);
+  // the background of the screenshot is pure black: erase the old title + badge row only
+  c.fillStyle = '#000'; c.fillRect(436, 80, 750, 100);
+  c.font = '600 66px Plex'; c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'alphabetic';
+  c.fillStyle = '#fff'; c.fillText(CFG.title, 1166, 150);
+  const w = c.measureText(CFG.title).width;
+  // original "9+" badge pixels, re-placed after the new title
+  c.drawImage(src, 444, 95, 96, 65, 1166 - w - 20 - 96, 95, 96, 65);
+  return p;
+}
+
+function drawProfileCard(c, t, cx, cy, w, a, rotY, frameK) {
+  if (a <= 0) return;
+  const h = w * profile.height / profile.width;          // uniform scale: never distorted
+  const pad = w * .028, R = w * .045;
+  const sx = Math.max(.02, Math.cos(rotY));
+  c.save(); c.globalAlpha *= a;
+  halo(c, cx, cy, w * 1.05, 1);
+  c.translate(cx, cy); c.scale(sx, 1);
+  const x = -w / 2 - pad, y = -h / 2 - pad, fw = w + pad * 2, fh = h + pad * 2;
+  // frame body
+  c.shadowColor = 'rgba(0,0,0,.85)'; c.shadowBlur = 70; c.shadowOffsetY = 30;
+  roundRect(c, x, y, fw, fh, R); c.fillStyle = '#0b0a08'; c.fill();
+  c.shadowColor = 'transparent';
+  // metallic gold frame (rotating conic highlight)
+  const cg = c.createConicGradient(t * .7, 0, 0);
+  cg.addColorStop(0, '#fff2c2'); cg.addColorStop(.12, '#b98a2e'); cg.addColorStop(.3, '#f0d389');
+  cg.addColorStop(.5, '#7a5218'); cg.addColorStop(.68, '#f7e3a2'); cg.addColorStop(.85, '#a77826'); cg.addColorStop(1, '#fff2c2');
+  c.save(); c.globalAlpha *= frameK;
+  c.shadowColor = 'rgba(240,195,100,.7)'; c.shadowBlur = 40;
+  roundRect(c, x, y, fw, fh, R); c.lineWidth = pad * .55; c.strokeStyle = cg; c.stroke();
+  c.shadowBlur = 0;
+  roundRect(c, x + pad * .62, y + pad * .62, fw - pad * 1.24, fh - pad * 1.24, R * .8);
+  c.lineWidth = 1.6; c.strokeStyle = 'rgba(250,228,160,.85)'; c.stroke();
+  // corner diamonds
+  for (const [dx, dy] of [[x, y], [x + fw, y], [x, y + fh], [x + fw, y + fh]]) {
+    c.save(); c.translate(dx, dy); c.rotate(Math.PI / 4);
+    c.fillStyle = gold(c, -10, 10); c.shadowColor = 'rgba(255,215,130,.9)'; c.shadowBlur = 16;
+    c.fillRect(-9, -9, 18, 18); c.restore();
+  }
+  c.restore();
+  // the screenshot itself, whole and uncropped
+  c.save(); roundRect(c, -w / 2, -h / 2, w, h, R * .6); c.clip();
+  c.drawImage(profile, -w / 2, -h / 2, w, h);
+  const shx = -rotY * w * 1.2 + Math.sin(t * .8) * w * .15;
+  const sh = c.createLinearGradient(shx - w * .4, -h / 2, shx + w * .4, h / 2);
+  sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.5, 'rgba(255,245,220,.10)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = sh; c.fillRect(-w / 2, -h / 2, w, h);
+  c.restore();
+  c.restore();
 }
 
 /* ---------- primitives ---------- */
@@ -389,7 +448,7 @@ function avatarState(t) { // hero shot 2.5-7.5 s (5 s of profile photo)
     a: eOutCubic(prog(t, 2.5, 3.2)) * (1 - out),
     rotY: lerp(-1.25, 0, eOutCubic(inK)) + Math.sin((t - 2.5) * 1.4) * .1,
     cx: W / 2,
-    cy: 800 - Math.sin(t * 1.1) * 6 - out * 80,
+    cy: 760 - Math.sin(t * 1.1) * 6 - out * 80,
     r: 270 * lerp(.72, 1, eOutCubic(inK)) * (1 + .03 * prog(t, 3.8, 7.1)) * (1 + out * .3),
     ring: eOutCubic(prog(t, 2.75, 4.0)),
   };
@@ -398,8 +457,8 @@ function avatarState(t) { // hero shot 2.5-7.5 s (5 s of profile photo)
 function scene2(c, t) { // 3-6 avatar + SPECIAL OFFERS
   if (t < 2.45 || t > 7.55) return;
   const s = avatarState(t);
-  rays(c, s.cx, s.cy, s.r * 3.4, t * .12, s.a);
-  drawAvatar(c, t, s.cx, s.cy, s.r, s.a, s.rotY, s.ring);
+  rays(c, s.cx, s.cy, s.r * 4, t * .12, s.a);
+  drawProfileCard(c, t, s.cx, s.cy, s.r * 3.3, s.a, s.rotY, s.ring);
 
   const textOut = eInCubic(prog(t, 7.05, 7.5));
   {
@@ -566,8 +625,8 @@ function scene5(c, t) { // 13-15 CTA
   const ka = prog(t, 12.95, 13.9);
   if (ka > 0) {
     const ea = eOutCubic(ka);
-    rays(c, W / 2, 500, 620, t * .12, ea * .6, 12);
-    drawAvatar(c, t, W / 2, 500 - Math.sin(t * 1.1) * 5, 150 * lerp(.7, 1, ea), eOutCubic(prog(t, 12.95, 13.5)),
+    rays(c, W / 2, 420, 760, t * .12, ea * .6, 12);
+    drawProfileCard(c, t, W / 2, 420 - Math.sin(t * 1.1) * 5, 720 * lerp(.75, 1, ea), eOutCubic(prog(t, 12.95, 13.5)),
       lerp(-1.1, 0, ea) + Math.sin((t - 13) * 1.6) * .06, eOutCubic(prog(t, 13.1, 14.1)));
   }
   c.save();
@@ -630,4 +689,4 @@ function render(t, frame = Math.round(t * 60)) {
   if (fadeOut > 0) { ctx.fillStyle = `rgba(0,0,0,${fadeOut})`; ctx.fillRect(0, 0, W, H); }
 }
 
-window.AD = { init, render, DUR, W, H };
+window.AD = { init, render, DUR, W, H, profilePNG: () => profile.toDataURL('image/png') };
