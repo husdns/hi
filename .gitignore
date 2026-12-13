@@ -8,3 +8,6 @@ playwright-report
 .DS_Store
 *.local
 *.tsbuildinfo
+
+# ad render intermediates
+tiktok_ad/build/
