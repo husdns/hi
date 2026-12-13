@@ -152,18 +152,13 @@ def pick_level(s):
 # (t, scale, focus_x, focus_y (layer px), out_y, rotY deg, rotX deg, opacity, floor)
 C_PH = (PIVOT[0], PIVOT[1])
 FULL = ss(610, 388)
-KEYS = [
+KEYS = [  # no zoom-ins: the whole phone stays in frame, turning slowly in 3D
     (2.25, 0.44, *C_PH, 1000, -24, 9, 0.0, 0.0),
     (4.3, 0.56, *C_PH, 965, -8, 4, 1.0, 0.0),
-    (6.6, 0.60, *C_PH, 960, 7, 2, 1.0, 0.0),
-    (7.7, 0.88, *ss(610, 390), 640, 0, 0, 1.0, 0.0),      # header: avatar + name + handle
-    (8.4, 0.89, *ss(610, 390), 640, 0, 0, 1.0, 0.0),
-    (9.1, 1.35, *ss(815, 476), 760, 0, 0, 1.0, 0.0),      # stats
-    (9.8, 1.37, *ss(815, 476), 760, 0, 0, 1.0, 0.0),
-    (10.5, 1.2, *ss(742, 742), 820, 0, 0, 1.0, 0.0),      # bio
-    (11.1, 1.22, *ss(742, 742), 820, 0, 0, 1.0, 0.0),
-    (12.2, 0.58, *C_PH, 960, -5, 2, 1.0, 0.0),            # whole account again
-    (13.0, 0.56, *C_PH, 960, 4, 2, 1.0, 0.0),
+    (6.6, 0.58, *C_PH, 960, 7, 2, 1.0, 0.0),
+    (8.9, 0.585, *C_PH, 960, -6, 3, 1.0, 0.0),
+    (11.2, 0.585, *C_PH, 960, 6, 2, 1.0, 0.0),
+    (13.0, 0.575, *C_PH, 960, 0, 1, 1.0, 0.0),
     (14.4, 0.40, *C_PH, 900, -14, 7, 0.0, 0.0),           # sinks into darkness
 ]
 
@@ -431,7 +426,7 @@ def render_frame(i):
     # ---- phone
     if op > 0.002:
         gloss = None
-        for g0, g1 in [(3.7, 5.3), (13.9, 15.6)]:
+        for g0, g1 in [(3.7, 5.3), (6.6, 8.1), (9.4, 10.9), (11.8, 13.2)]:
             if g0 <= t <= g1:
                 gloss = (t - g0) / (g1 - g0)
         ph, quad = render_phone(cam, gloss)
@@ -470,7 +465,7 @@ def render_frame(i):
     ornament(frame, 1110, 520 * ramp(t, 18.7, 19.8) + 1, e)
 
     # ---- grade: vignette, filmic shoulder, grain
-    vk = 1 - 0.7 * ramp(t, 7.0, 7.7) * (1 - ramp(t, 12.6, 13.6))
+    vk = 1 - 0.4 * ramp(t, 4.0, 5.5) * (1 - ramp(t, 12.6, 13.6))
     frame *= 1 - (1 - VIGNETTE) * vk
     frame = 1 - np.exp(-frame * 1.08)  # soft highlight roll-off
     frame /= (1 - math.exp(-1.08))
