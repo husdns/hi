@@ -56,7 +56,8 @@ PAD = 44
 BEZEL = 44
 STATUS = 150
 SCR_W = SSW
-SCR_H = 2640
+HOME = 120  # bottom margin below the screenshot (home-indicator area)
+SCR_H = STATUS + SSH + HOME
 BODY_W = SCR_W + 2 * BEZEL
 BODY_H = SCR_H + 2 * BEZEL
 LW, LH = BODY_W + 2 * PAD, BODY_H + 2 * PAD
@@ -93,17 +94,17 @@ def build_phone():
     rgb *= fall[..., None]
 
     body_box = (PAD, PAD, PAD + BODY_W - 1, PAD + BODY_H - 1)
-    outer = np.array(rounded_mask(size, body_box, 190), np.float32) / 255
+    outer = np.array(rounded_mask(size, body_box, 156), np.float32) / 255
     inner_box = (PAD + 9, PAD + 9, PAD + BODY_W - 10, PAD + BODY_H - 10)
-    inner = np.array(rounded_mask(size, inner_box, 181), np.float32) / 255
+    inner = np.array(rounded_mask(size, inner_box, 147), np.float32) / 255
     scr_box = (PAD + BEZEL, PAD + BEZEL, PAD + BEZEL + SCR_W - 1, PAD + BEZEL + SCR_H - 1)
-    screen = np.array(rounded_mask(size, scr_box, 140), np.float32) / 255
+    screen = np.array(rounded_mask(size, scr_box, 112), np.float32) / 255
 
     out = rgb.copy()
     glass = np.array([6, 6, 7], np.float32) / 255
     out = out * (1 - inner[..., None]) + glass * inner[..., None]
     # thin inner highlight on the rim edge
-    rim_edge = np.clip(outer - np.array(rounded_mask(size, (PAD + 3, PAD + 3, PAD + BODY_W - 4, PAD + BODY_H - 4), 187), np.float32) / 255, 0, 1)
+    rim_edge = np.clip(outer - np.array(rounded_mask(size, (PAD + 3, PAD + 3, PAD + BODY_W - 4, PAD + BODY_H - 4), 153), np.float32) / 255, 0, 1)
     out += rim_edge[..., None] * hi * 0.35 * fall[..., None]
     out = out * (1 - screen[..., None])  # screen is pure black
 
@@ -120,6 +121,9 @@ def build_phone():
     dr.rounded_rectangle((cx - 150, PAD + BEZEL + 38, cx + 150, PAD + BEZEL + 118), 40, fill=(0, 0, 0, 255))
     dr.ellipse((cx + 88, PAD + BEZEL + 60, cx + 124, PAD + BEZEL + 96), fill=(14, 16, 22, 255))
     dr.ellipse((cx + 99, PAD + BEZEL + 71, cx + 109, PAD + BEZEL + 81), fill=(40, 50, 70, 255))
+    # home indicator, below the screenshot (never over it)
+    hy = SS_Y + SSH + HOME // 2
+    dr.rounded_rectangle((cx - 140, hy - 5, cx + 140, hy + 5), 5, fill=(200, 200, 200, 255))
     # side buttons
     btn = (120, 92, 42, 255)
     for y0, y1 in [(560, 700), (760, 960), (1000, 1200)]:
@@ -149,21 +153,18 @@ def pick_level(s):
 C_PH = (PIVOT[0], PIVOT[1])
 FULL = ss(610, 388)
 KEYS = [
-    (2.25, 0.46, *C_PH, 1010, -24, 9, 0.0, 0.0),
-    (4.3, 0.585, *C_PH, 975, -8, 4, 1.0, 0.0),
-    (6.6, 0.62, C_PH[0], C_PH[1] - 80, 955, 7, 2, 1.0, 0.15),
-    (7.7, 0.80, *FULL, 760, 0, 0, 1.0, 1.0),
-    (8.4, 0.82, *FULL, 760, 0, 0, 1.0, 1.0),
-    (9.15, 0.89, *ss(610, 360), 800, 0, 0, 1.0, 1.0),
-    (9.85, 0.905, *ss(610, 360), 800, 0, 0, 1.0, 1.0),
-    (10.55, 1.3, *ss(815, 490), 820, 0, 0, 1.0, 1.0),
-    (11.15, 1.32, *ss(815, 490), 820, 0, 0, 1.0, 1.0),
-    (11.85, 1.3, *ss(930, 700), 780, 0, 0, 1.0, 1.0),
-    (12.75, 1.33, *ss(930, 700), 780, 0, 0, 1.0, 1.0),
-    (13.6, 0.8, *ss(610, 470), 840, -7, 3, 1.0, 1.0),
-    (15.5, 0.83, *ss(610, 470), 830, 7, 2, 1.0, 1.0),
-    (17.3, 0.8, *ss(610, 470), 840, 0, 1, 1.0, 1.0),
-    (19.0, 0.52, C_PH[0], C_PH[1] - 300, 880, -16, 7, 0.0, 1.0),
+    (2.25, 0.44, *C_PH, 1000, -24, 9, 0.0, 0.0),
+    (4.3, 0.56, *C_PH, 965, -8, 4, 1.0, 0.0),
+    (6.6, 0.60, *C_PH, 960, 7, 2, 1.0, 0.0),
+    (7.7, 0.88, *ss(610, 390), 640, 0, 0, 1.0, 0.0),      # header: avatar + name + handle
+    (8.4, 0.89, *ss(610, 390), 640, 0, 0, 1.0, 0.0),
+    (9.1, 1.35, *ss(815, 476), 760, 0, 0, 1.0, 0.0),      # stats
+    (9.8, 1.37, *ss(815, 476), 760, 0, 0, 1.0, 0.0),
+    (10.5, 1.2, *ss(742, 742), 820, 0, 0, 1.0, 0.0),      # bio
+    (11.1, 1.22, *ss(742, 742), 820, 0, 0, 1.0, 0.0),
+    (12.2, 0.58, *C_PH, 960, -5, 2, 1.0, 0.0),            # whole account again
+    (13.0, 0.56, *C_PH, 960, 4, 2, 1.0, 0.0),
+    (14.4, 0.40, *C_PH, 900, -14, 7, 0.0, 0.0),           # sinks into darkness
 ]
 
 
@@ -369,16 +370,12 @@ F_LATIN = lambda s: font("cormorant-garamond-latin-600-normal.woff2", s)
 
 RTL = "rtl"
 TXT = {
-    "handle": text_sprite("@oll7b", F_LATIN(92)),
-    "handle_s": text_sprite("@oll7b", F_LATIN(58)),
-    "profile": text_sprite("الملف الشخصي", F_KUFI(40), gold=False, direction=RTL),
-    "followers": text_sprite("23.9 ألف متابع", F_AMIRI_B(84), direction=RTL),
-    "likes": text_sprite("1.7 مليون تسجيل إعجاب", F_AMIRI_B(70), direction=RTL),
-    "bio": text_sprite("نبذةٌ بلمسةٍ أدبيةٍ راقية", F_AMIRI_B(76), direction=RTL),
-    "tag1": text_sprite("محتوى راقٍ", F_AMIRI_B(96), direction=RTL),
-    "tag2": text_sprite("هويةٌ بصريةٌ فاخرة", F_KUFI(44), gold=False, direction=RTL),
-    "end1": text_sprite("للاستفسارات والتعاون التجاري،", F_AMIRI_B(74), direction=RTL),
-    "end2": text_sprite("تواصل معنا", F_AMIRI_B(132), direction=RTL),
+    # numbers and labels exactly as they appear on the profile
+    "followers": text_sprite("23.9 ألف", F_AMIRI_B(190), direction=RTL),
+    "followers_l": text_sprite("متابعين", F_KUFI(52), gold=False, direction=RTL),
+    "likes": text_sprite("1.7 مليون", F_AMIRI_B(190), direction=RTL),
+    "likes_l": text_sprite("تسجيلات الإعجاب", F_KUFI(52), gold=False, direction=RTL),
+    "handle": text_sprite("@oll7b", F_LATIN(170)),
 }
 
 
@@ -415,7 +412,7 @@ def render_frame(i):
     frame = np.zeros((H, W, 3), np.float32)
 
     # ---- light build-up (scene 1) and atmosphere
-    bg_amt = ramp(t, 1.8, 4.2) * (1 - ramp(t, 17.6, 19.2) * 0.75)
+    bg_amt = ramp(t, 1.8, 4.2) * (1 - ramp(t, 13.2, 14.6) * 0.75)
     cam = camera(t)
     s, fx, fy, oy, ryd, rxd, op, floor = cam
     if bg_amt > 0:
@@ -460,30 +457,21 @@ def render_frame(i):
     if f2 > 0:
         frame += flare(f2 * 0.8, 200 + 900 * ramp(t, 17.7, 18.8), cy=H / 2 - 20)
 
-    # ---- captions (always in the dark zone below the screenshot)
-    cy = 1545
-    caption(frame, "handle", W / 2, cy - 20, t, 8.05, 9.75)
-    caption(frame, "profile", W / 2, cy + 70, t, 8.25, 9.75)
-    caption(frame, "followers", W / 2, cy - 40, t, 10.1, 11.4)
-    caption(frame, "likes", W / 2, cy + 70, t, 10.3, 11.4)
-    caption(frame, "bio", W / 2, cy + 10, t, 11.6, 13.05)
-    caption(frame, "tag1", W / 2, 1520, t, 14.0, 17.35)
-    caption(frame, "tag2", W / 2, 1625, t, 14.3, 17.35)
-    caption(frame, "handle_s", W / 2, 1720, t, 14.6, 17.35)
-    orn_tag = window(t, 14.0, 17.35, 0.9, 0.45)
-    ornament(frame, 1445, 360 * ramp(t, 14.0, 15.0) + 1, orn_tag)
-
-    # ---- end card
-    e = ramp(t, 18.7, 19.6)
-    if e > 0:
-        ornament(frame, 760, 520 * ramp(t, 18.5, 19.6) + 1, e * (1 - ramp(t, 22.0, 22.5)))
-        caption(frame, "end1", W / 2, 880, t, 18.9, 22.6)
-        caption(frame, "end2", W / 2, 1020, t, 19.25, 22.6, rise=34)
-        caption(frame, "handle_s", W / 2, 1165, t, 19.7, 22.6)
-        ornament(frame, 1250, 300 * ramp(t, 19.7, 20.6) + 1, ramp(t, 19.7, 20.6) * (1 - ramp(t, 22.0, 22.5)))
+    # ---- after the phone is gone: followers, then likes, then the username
+    caption(frame, "followers", W / 2, 900, t, 14.5, 16.45, rise=40)
+    caption(frame, "followers_l", W / 2, 1060, t, 14.75, 16.45)
+    ornament(frame, 1150, 260 * ramp(t, 14.8, 15.6) + 1, window(t, 14.8, 16.45, 0.8, 0.45))
+    caption(frame, "likes", W / 2, 900, t, 16.45, 18.2, rise=40)
+    caption(frame, "likes_l", W / 2, 1060, t, 16.7, 18.2)
+    ornament(frame, 1150, 260 * ramp(t, 16.75, 17.55) + 1, window(t, 16.75, 18.2, 0.8, 0.45))
+    e = ramp(t, 18.6, 19.5) * (1 - ramp(t, 22.0, 22.5))
+    ornament(frame, 820, 520 * ramp(t, 18.5, 19.6) + 1, e)
+    caption(frame, "handle", W / 2, 960, t, 18.8, 22.6, rise=34)
+    ornament(frame, 1110, 520 * ramp(t, 18.7, 19.8) + 1, e)
 
     # ---- grade: vignette, filmic shoulder, grain
-    frame *= VIGNETTE
+    vk = 1 - 0.7 * ramp(t, 7.0, 7.7) * (1 - ramp(t, 12.6, 13.6))
+    frame *= 1 - (1 - VIGNETTE) * vk
     frame = 1 - np.exp(-frame * 1.08)  # soft highlight roll-off
     frame /= (1 - math.exp(-1.08))
     g = GRAIN[i % len(GRAIN)]
