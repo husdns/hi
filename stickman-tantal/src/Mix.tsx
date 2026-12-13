@@ -20,6 +20,18 @@ export const Mix: React.FC<{ tl: Timeline }> = ({ tl }) => {
     return v * 0.9;
   };
   const total = Math.round(tl.duration * FPS);
+  // 0..1: how much the narrator is talking around frame f (for ducking everything else)
+  const spans = tl.scenes.flatMap((s) => s.phrases.map((p) => [p.start, p.end] as const));
+  const speech = (f: number) => {
+    const t = f / FPS;
+    let v = 0;
+    for (const [a, b] of spans) v = Math.max(v, interpolate(t, [a - 0.25, a, b, b + 0.35], [0, 1, 1, 0], clamp));
+    return v;
+  };
+  const DUCK_BED = 0.35; // beds/music level while speaking
+  const DUCK_SFX = 0.5; // one-shots level while speaking
+  const SFX_GAIN = 0.6;
+  const BED_GAIN = 0.55;
   const sceneAt = (t: number) => Math.max(0, tl.scenes.findIndex((s) => t >= s.start && t < s.end));
   const musicVol = (f: number) => {
     const t = f / FPS;
@@ -34,9 +46,9 @@ export const Mix: React.FC<{ tl: Timeline }> = ({ tl }) => {
 
   return (
     <>
-      <Audio src={staticFile('audio/voice.wav')} volume={(f) => 1 - ghostVol(f) * 0.35} />
+      <Audio src={staticFile('audio/voice.wav')} volume={(f) => 1 - ghostVol(f) * 0.25} />
       <Audio src={staticFile('audio/ghost.wav')} volume={ghostVol} />
-      <Audio src={staticFile('sfx/music.wav')} volume={musicVol} />
+      <Audio src={staticFile('sfx/music.wav')} volume={(f) => musicVol(f) * (1 - (1 - DUCK_BED) * speech(f))} />
       {tl.scenes.map((s, i) => {
         const from = Math.round(s.start * FPS);
         const len = Math.round((s.end - s.start) * FPS) + 20;
@@ -48,7 +60,7 @@ export const Mix: React.FC<{ tl: Timeline }> = ({ tl }) => {
                 src={staticFile(`sfx/${b.src}.wav`)}
                 loop
                 volume={(f) => {
-                  let v = b.vol * interpolate(f, [0, 20], [i ? 0.3 : 0, 1], clamp) * interpolate(f, [len - 25, len], [1, 0], clamp);
+                  let v = BED_GAIN * b.vol * (1 - (1 - DUCK_BED) * speech(from + f)) * interpolate(f, [0, 20], [i ? 0.3 : 0, 1], clamp) * interpolate(f, [len - 25, len], [1, 0], clamp);
                   for (const [a, z, lvl] of b.quiet ?? []) {
                     const ta = (resolve(tl, i, a) - s.start) * FPS;
                     const tz = (resolve(tl, i, z) - s.start) * FPS;
@@ -63,7 +75,7 @@ export const Mix: React.FC<{ tl: Timeline }> = ({ tl }) => {
               const at = Math.round((resolve(tl, i, c.at) - s.start) * FPS);
               return (
                 <Sequence key={k} from={Math.max(0, at)} layout="none">
-                  <Audio src={staticFile(`sfx/${c.src}.wav`)} volume={c.vol} />
+                  <Audio src={staticFile(`sfx/${c.src}.wav`)} volume={(g) => SFX_GAIN * c.vol * (1 - (1 - DUCK_SFX) * speech(from + at + g))} />
                 </Sequence>
               );
             })}

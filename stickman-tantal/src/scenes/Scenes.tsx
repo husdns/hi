@@ -59,7 +59,7 @@ export const S01: React.FC<SceneProps> = ({ p, dur }) => {
       fog={0.9}
       html={
         <AbsoluteFill style={{ alignItems: 'center', paddingTop: 250, direction: 'rtl', opacity: title }}>
-          <div style={{ fontFamily: '"Reem Kufi"', fontWeight: 700, fontSize: 150, color: '#efe6d2', textShadow: '0 0 30px rgba(120,180,255,0.6), 0 8px 20px #000' }}>حمودي والطنطل</div>
+          <div style={{ fontFamily: '"Reem Kufi"', fontWeight: 700, fontSize: 118, color: '#efe6d2', textShadow: '0 0 30px rgba(120,180,255,0.6), 0 8px 20px #000' }}>حمودي والطنطل</div>
           <div style={{ fontFamily: 'Cairo', fontWeight: 700, fontSize: 40, color: '#cfd8ee', marginTop: 10, textShadow: '0 3px 10px #000' }}>حكاية شعبية من البصرة</div>
         </AbsoluteFill>
       }
@@ -354,7 +354,7 @@ export const S12: React.FC<SceneProps> = ({ p, s, dur }) => {
       html={
         <AbsoluteFill style={{ background: `rgba(0,0,0,${blackout})`, alignItems: 'center', justifyContent: 'center', direction: 'rtl' }}>
           <div style={{ opacity: title, textAlign: 'center' }}>
-            <div style={{ fontFamily: '"Reem Kufi"', fontWeight: 700, fontSize: 140, color: '#efe6d2', textShadow: '0 0 30px rgba(120,255,190,0.45), 0 8px 20px #000' }}>حمودي والطنطل</div>
+            <div style={{ fontFamily: '"Reem Kufi"', fontWeight: 700, fontSize: 118, color: '#efe6d2', textShadow: '0 0 30px rgba(120,255,190,0.45), 0 8px 20px #000' }}>حمودي والطنطل</div>
             <div style={{ fontFamily: 'Cairo', fontWeight: 700, fontSize: 42, color: '#cfd8ee', marginTop: 16 }}>حكاية شعبية من البصرة</div>
           </div>
         </AbsoluteFill>
