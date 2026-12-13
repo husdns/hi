@@ -1,0 +1,2092 @@
+{
+ "audio": "audio/narration.mp3",
+ "audioDuration": 174.367313,
+ "duration": 177.367,
+ "scenes": [
+  {
+   "id": "01",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "يگولون",
+       "hl": false,
+       "at": 0.013
+      },
+      {
+       "text": "بالبصرة...",
+       "hl": false,
+       "at": 0.625
+      }
+     ],
+     "start": 0.013,
+     "end": 1.18506
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "إذا",
+       "hl": false,
+       "at": 1.959
+      },
+      {
+       "text": "مشيت",
+       "hl": false,
+       "at": 2.075
+      },
+      {
+       "text": "بالليل",
+       "hl": false,
+       "at": 2.475
+      },
+      {
+       "text": "بين",
+       "hl": false,
+       "at": 2.875
+      },
+      {
+       "text": "النخل،",
+       "hl": false,
+       "at": 3.075
+      },
+      {
+       "text": "وسمعت",
+       "hl": false,
+       "at": 3.8
+      },
+      {
+       "text": "أحد",
+       "hl": false,
+       "at": 4.4
+      },
+      {
+       "text": "يناديك",
+       "hl": false,
+       "at": 4.675
+      },
+      {
+       "text": "باسمك...",
+       "hl": false,
+       "at": 5.175
+      }
+     ],
+     "start": 1.95871,
+     "end": 5.71048
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "لا",
+       "hl": false,
+       "at": 6.471
+      },
+      {
+       "text": "تلتفت...",
+       "hl": false,
+       "at": 6.65
+      }
+     ],
+     "start": 6.47141,
+     "end": 7.475
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "ولا",
+       "hl": false,
+       "at": 7.877
+      },
+      {
+       "text": "تجاوب.",
+       "hl": false,
+       "at": 8.075
+      }
+     ],
+     "start": 7.8768,
+     "end": 8.41762
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "لأن",
+       "hl": false,
+       "at": 9.356
+      },
+      {
+       "text": "ممكن...",
+       "hl": false,
+       "at": 9.525
+      }
+     ],
+     "start": 9.35565,
+     "end": 9.98091
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "ما",
+       "hl": false,
+       "at": 10.543
+      },
+      {
+       "text": "يكون",
+       "hl": false,
+       "at": 10.675
+      },
+      {
+       "text": "إنسان.",
+       "hl": false,
+       "at": 10.925
+      }
+     ],
+     "start": 10.5432,
+     "end": 11.2723
+    }
+   ],
+   "speechStart": 0.013,
+   "speechEnd": 11.2723,
+   "start": 0.0,
+   "end": 11.739
+  },
+  {
+   "id": "02",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "حمودي،",
+       "hl": false,
+       "at": 12.206
+      },
+      {
+       "text": "شاب",
+       "hl": false,
+       "at": 12.975
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 13.275
+      },
+      {
+       "text": "البصرة،",
+       "hl": false,
+       "at": 13.425
+      },
+      {
+       "text": "يحب",
+       "hl": false,
+       "at": 14.275
+      },
+      {
+       "text": "يسوّي",
+       "hl": false,
+       "at": 14.625
+      },
+      {
+       "text": "نفسه",
+       "hl": false,
+       "at": 14.975
+      },
+      {
+       "text": "ما",
+       "hl": false,
+       "at": 15.275
+      },
+      {
+       "text": "يخاف",
+       "hl": false,
+       "at": 15.375
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 15.7
+      },
+      {
+       "text": "شي.",
+       "hl": false,
+       "at": 15.85
+      }
+     ],
+     "start": 12.2063,
+     "end": 15.9703
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "گعد",
+       "hl": false,
+       "at": 16.735
+      },
+      {
+       "text": "ويّا",
+       "hl": false,
+       "at": 17.075
+      },
+      {
+       "text": "ربعه",
+       "hl": false,
+       "at": 17.375
+      },
+      {
+       "text": "بالگهوة،",
+       "hl": false,
+       "at": 17.725
+      },
+      {
+       "text": "وواحد",
+       "hl": false,
+       "at": 18.675
+      },
+      {
+       "text": "منهم",
+       "hl": false,
+       "at": 19.175
+      },
+      {
+       "text": "گال:",
+       "hl": false,
+       "at": 19.475
+      }
+     ],
+     "start": 16.7347,
+     "end": 19.7524
+    },
+    {
+     "speaker": "صاحبه",
+     "words": [
+      {
+       "text": "تتراهن",
+       "hl": false,
+       "at": 20.185
+      },
+      {
+       "text": "تعبر",
+       "hl": false,
+       "at": 20.675
+      },
+      {
+       "text": "بستان",
+       "hl": false,
+       "at": 21.025
+      },
+      {
+       "text": "الحاج",
+       "hl": false,
+       "at": 21.375
+      },
+      {
+       "text": "عباس",
+       "hl": false,
+       "at": 21.75
+      },
+      {
+       "text": "بالليل...",
+       "hl": false,
+       "at": 22.175
+      }
+     ],
+     "start": 20.1854,
+     "end": 22.625
+    },
+    {
+     "speaker": "صاحبه",
+     "words": [
+      {
+       "text": "وحدك؟",
+       "hl": false,
+       "at": 22.65
+      }
+     ],
+     "start": 22.65,
+     "end": 23.127
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "ضحك",
+       "hl": false,
+       "at": 23.771
+      },
+      {
+       "text": "حمودي",
+       "hl": false,
+       "at": 24.075
+      },
+      {
+       "text": "وگالهم:",
+       "hl": false,
+       "at": 24.5
+      }
+     ],
+     "start": 23.771,
+     "end": 25.025
+    },
+    {
+     "speaker": "حمودي",
+     "words": [
+      {
+       "text": "هاي",
+       "hl": false,
+       "at": 25.125
+      },
+      {
+       "text": "هيّة؟",
+       "hl": false,
+       "at": 25.4
+      },
+      {
+       "text": "عشر",
+       "hl": false,
+       "at": 26.15
+      },
+      {
+       "text": "دقايق",
+       "hl": false,
+       "at": 26.725
+      },
+      {
+       "text": "وآني",
+       "hl": false,
+       "at": 27.35
+      },
+      {
+       "text": "بالصوب",
+       "hl": false,
+       "at": 27.8
+      },
+      {
+       "text": "الثاني!",
+       "hl": false,
+       "at": 28.25
+      }
+     ],
+     "start": 25.125,
+     "end": 28.65
+    }
+   ],
+   "speechStart": 12.2063,
+   "speechEnd": 28.65,
+   "start": 11.739,
+   "end": 28.688
+  },
+  {
+   "id": "03",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "شغّل",
+       "hl": false,
+       "at": 28.725
+      },
+      {
+       "text": "حمودي",
+       "hl": false,
+       "at": 29.05
+      },
+      {
+       "text": "ضوّة",
+       "hl": false,
+       "at": 29.5
+      },
+      {
+       "text": "الموبايل،",
+       "hl": false,
+       "at": 29.825
+      },
+      {
+       "text": "ودخل",
+       "hl": false,
+       "at": 30.375
+      },
+      {
+       "text": "بين",
+       "hl": false,
+       "at": 30.8
+      },
+      {
+       "text": "النخل.",
+       "hl": false,
+       "at": 31.025
+      }
+     ],
+     "start": 28.725,
+     "end": 31.4121
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "الدنيا",
+       "hl": false,
+       "at": 32.156
+      },
+      {
+       "text": "ظلمة...",
+       "hl": false,
+       "at": 32.675
+      }
+     ],
+     "start": 32.1563,
+     "end": 33.325
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "ما",
+       "hl": false,
+       "at": 33.66
+      },
+      {
+       "text": "تسمع",
+       "hl": false,
+       "at": 33.775
+      },
+      {
+       "text": "غير",
+       "hl": false,
+       "at": 34.175
+      },
+      {
+       "text": "صوت",
+       "hl": false,
+       "at": 34.375
+      },
+      {
+       "text": "الهوا",
+       "hl": false,
+       "at": 34.625
+      },
+      {
+       "text": "بالسعف...",
+       "hl": false,
+       "at": 34.95
+      }
+     ],
+     "start": 33.66,
+     "end": 36.05
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "والصراصير.",
+       "hl": false,
+       "at": 36.297
+      }
+     ],
+     "start": 36.2975,
+     "end": 36.9942
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وبطرف",
+       "hl": false,
+       "at": 38.091
+      },
+      {
+       "text": "عينه،",
+       "hl": false,
+       "at": 38.55
+      },
+      {
+       "text": "شاف",
+       "hl": false,
+       "at": 39.175
+      },
+      {
+       "text": "البطارية...",
+       "hl": false,
+       "at": 39.425
+      }
+     ],
+     "start": 38.0912,
+     "end": 40.575
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "عشرين",
+       "hl": true,
+       "at": 40.671
+      },
+      {
+       "text": "بالمية.",
+       "hl": true,
+       "at": 41.075
+      }
+     ],
+     "start": 40.6714,
+     "end": 41.4871
+    }
+   ],
+   "speechStart": 28.725,
+   "speechEnd": 41.4871,
+   "start": 28.688,
+   "end": 41.751
+  },
+  {
+   "id": "04",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "مشى",
+       "hl": false,
+       "at": 42.014
+      },
+      {
+       "text": "شويّة...",
+       "hl": false,
+       "at": 42.275
+      }
+     ],
+     "start": 42.0145,
+     "end": 42.6238
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وفجأة",
+       "hl": false,
+       "at": 43.349
+      },
+      {
+       "text": "سمع",
+       "hl": false,
+       "at": 44.15
+      },
+      {
+       "text": "خطوات",
+       "hl": true,
+       "at": 44.45
+      },
+      {
+       "text": "وراه.",
+       "hl": false,
+       "at": 44.9
+      }
+     ],
+     "start": 43.3489,
+     "end": 45.55
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وگف...",
+       "hl": false,
+       "at": 45.974
+      }
+     ],
+     "start": 45.9744,
+     "end": 46.775
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "والتفت...",
+       "hl": false,
+       "at": 47.151
+      }
+     ],
+     "start": 47.1513,
+     "end": 48.0
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "ماكو",
+       "hl": true,
+       "at": 48.24
+      },
+      {
+       "text": "أحد.",
+       "hl": true,
+       "at": 48.55
+      }
+     ],
+     "start": 48.2398,
+     "end": 48.7483
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "ضحك",
+       "hl": false,
+       "at": 49.722
+      },
+      {
+       "text": "ضحكة",
+       "hl": false,
+       "at": 50.0
+      },
+      {
+       "text": "خايفة،",
+       "hl": false,
+       "at": 50.275
+      },
+      {
+       "text": "وصاح:",
+       "hl": false,
+       "at": 50.675
+      }
+     ],
+     "start": 49.7219,
+     "end": 50.9282
+    },
+    {
+     "speaker": "حمودي",
+     "words": [
+      {
+       "text": "ها",
+       "hl": false,
+       "at": 51.3
+      },
+      {
+       "text": "شباب...",
+       "hl": false,
+       "at": 51.5
+      }
+     ],
+     "start": 51.3002,
+     "end": 51.7667
+    },
+    {
+     "speaker": "حمودي",
+     "words": [
+      {
+       "text": "ترة",
+       "hl": false,
+       "at": 52.253
+      },
+      {
+       "text": "مو",
+       "hl": false,
+       "at": 52.475
+      },
+      {
+       "text": "مضحكة!",
+       "hl": false,
+       "at": 52.575
+      }
+     ],
+     "start": 52.2529,
+     "end": 53.45
+    }
+   ],
+   "speechStart": 42.0145,
+   "speechEnd": 53.45,
+   "start": 41.751,
+   "end": 53.618
+  },
+  {
+   "id": "05",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "رجع",
+       "hl": false,
+       "at": 53.786
+      },
+      {
+       "text": "يمشي...",
+       "hl": false,
+       "at": 54.05
+      }
+     ],
+     "start": 53.7857,
+     "end": 54.95
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "والخطوات",
+       "hl": false,
+       "at": 55.281
+      },
+      {
+       "text": "رجعت",
+       "hl": false,
+       "at": 55.9
+      },
+      {
+       "text": "وياه.",
+       "hl": false,
+       "at": 56.275
+      }
+     ],
+     "start": 55.2811,
+     "end": 57.2
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وبعدين",
+       "hl": false,
+       "at": 57.704
+      },
+      {
+       "text": "شاف",
+       "hl": false,
+       "at": 58.125
+      },
+      {
+       "text": "بين",
+       "hl": false,
+       "at": 58.4
+      },
+      {
+       "text": "النخل...",
+       "hl": false,
+       "at": 58.638
+      }
+     ],
+     "start": 57.704,
+     "end": 60.0
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "واحد",
+       "hl": false,
+       "at": 60.432
+      },
+      {
+       "text": "واگف.",
+       "hl": true,
+       "at": 60.875
+      }
+     ],
+     "start": 60.4322,
+     "end": 61.0674
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "طويل...",
+       "hl": false,
+       "at": 62.245
+      }
+     ],
+     "start": 62.2446,
+     "end": 62.4917
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "أطول",
+       "hl": false,
+       "at": 63.248
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 63.65
+      },
+      {
+       "text": "النخلة",
+       "hl": false,
+       "at": 63.8
+      },
+      {
+       "text": "الزغيرة",
+       "hl": false,
+       "at": 64.175
+      },
+      {
+       "text": "اللي",
+       "hl": false,
+       "at": 64.675
+      },
+      {
+       "text": "يمّه.",
+       "hl": false,
+       "at": 64.9
+      }
+     ],
+     "start": 63.248,
+     "end": 65.1427
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "ساكت...",
+       "hl": false,
+       "at": 66.114
+      }
+     ],
+     "start": 66.1144,
+     "end": 66.9
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وما",
+       "hl": false,
+       "at": 67.305
+      },
+      {
+       "text": "يتحرّك.",
+       "hl": false,
+       "at": 67.425
+      }
+     ],
+     "start": 67.3047,
+     "end": 67.7919
+    }
+   ],
+   "speechStart": 53.7857,
+   "speechEnd": 67.7919,
+   "start": 53.618,
+   "end": 68.392
+  },
+  {
+   "id": "06",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "حمودي",
+       "hl": false,
+       "at": 68.992
+      },
+      {
+       "text": "سوّى",
+       "hl": false,
+       "at": 69.4
+      },
+      {
+       "text": "نفسه",
+       "hl": false,
+       "at": 69.675
+      },
+      {
+       "text": "ما",
+       "hl": false,
+       "at": 69.975
+      },
+      {
+       "text": "شاف",
+       "hl": false,
+       "at": 70.1
+      },
+      {
+       "text": "شي،",
+       "hl": false,
+       "at": 70.4
+      },
+      {
+       "text": "وكمّل",
+       "hl": false,
+       "at": 70.7
+      },
+      {
+       "text": "طريقه...",
+       "hl": false,
+       "at": 71.15
+      }
+     ],
+     "start": 68.992,
+     "end": 71.4899
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "بس",
+       "hl": false,
+       "at": 72.078
+      },
+      {
+       "text": "بعد",
+       "hl": false,
+       "at": 72.65
+      },
+      {
+       "text": "عشر",
+       "hl": false,
+       "at": 72.925
+      },
+      {
+       "text": "خطوات...",
+       "hl": false,
+       "at": 73.275
+      }
+     ],
+     "start": 72.0778,
+     "end": 73.6182
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "لگاه",
+       "hl": true,
+       "at": 74.802
+      },
+      {
+       "text": "واگف",
+       "hl": true,
+       "at": 75.25
+      },
+      {
+       "text": "گدّامه!",
+       "hl": true,
+       "at": 75.75
+      }
+     ],
+     "start": 74.8015,
+     "end": 76.4
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "نفس",
+       "hl": false,
+       "at": 76.475
+      },
+      {
+       "text": "الوگفة...",
+       "hl": false,
+       "at": 76.8
+      }
+     ],
+     "start": 76.475,
+     "end": 78.3875
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "ونفس",
+       "hl": false,
+       "at": 78.766
+      },
+      {
+       "text": "الطول...",
+       "hl": false,
+       "at": 79.2
+      }
+     ],
+     "start": 78.7655,
+     "end": 79.4819
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وما",
+       "hl": false,
+       "at": 80.526
+      },
+      {
+       "text": "تحرّك",
+       "hl": false,
+       "at": 80.675
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 81.1
+      },
+      {
+       "text": "مكانه",
+       "hl": false,
+       "at": 81.225
+      },
+      {
+       "text": "أبد.",
+       "hl": true,
+       "at": 81.675
+      }
+     ],
+     "start": 80.5265,
+     "end": 81.8539
+    }
+   ],
+   "speechStart": 68.992,
+   "speechEnd": 81.8539,
+   "start": 68.392,
+   "end": 82.228
+  },
+  {
+   "id": "07",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "هنا",
+       "hl": false,
+       "at": 82.601
+      },
+      {
+       "text": "حمودي",
+       "hl": false,
+       "at": 82.875
+      },
+      {
+       "text": "تذكّر",
+       "hl": false,
+       "at": 83.45
+      },
+      {
+       "text": "جدّته،",
+       "hl": true,
+       "at": 83.95
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 84.925
+      },
+      {
+       "text": "چان",
+       "hl": false,
+       "at": 85.175
+      },
+      {
+       "text": "زغيّر.",
+       "hl": false,
+       "at": 85.5
+      }
+     ],
+     "start": 82.6012,
+     "end": 85.8727
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "چانت",
+       "hl": false,
+       "at": 87.229
+      },
+      {
+       "text": "تگله:",
+       "hl": false,
+       "at": 87.6
+      }
+     ],
+     "start": 87.2291,
+     "end": 87.9901
+    },
+    {
+     "speaker": "الجدّة",
+     "words": [
+      {
+       "text": "يمّه",
+       "hl": false,
+       "at": 88.345
+      },
+      {
+       "text": "حمودي...",
+       "hl": false,
+       "at": 88.625
+      }
+     ],
+     "start": 88.3449,
+     "end": 89.1079
+    },
+    {
+     "speaker": "الجدّة",
+     "words": [
+      {
+       "text": "الطنطل",
+       "hl": true,
+       "at": 90.278
+      },
+      {
+       "text": "يطوّل",
+       "hl": false,
+       "at": 90.8
+      },
+      {
+       "text": "ويقصر",
+       "hl": false,
+       "at": 91.55
+      },
+      {
+       "text": "مثل",
+       "hl": false,
+       "at": 92.15
+      },
+      {
+       "text": "ما",
+       "hl": false,
+       "at": 92.438
+      },
+      {
+       "text": "يريد...",
+       "hl": false,
+       "at": 92.55
+      }
+     ],
+     "start": 90.2782,
+     "end": 92.7726
+    },
+    {
+     "speaker": "الجدّة",
+     "words": [
+      {
+       "text": "وإذا",
+       "hl": false,
+       "at": 94.123
+      },
+      {
+       "text": "ناداك",
+       "hl": false,
+       "at": 94.45
+      },
+      {
+       "text": "باسمك...",
+       "hl": false,
+       "at": 94.925
+      }
+     ],
+     "start": 94.1226,
+     "end": 95.55
+    },
+    {
+     "speaker": "الجدّة",
+     "words": [
+      {
+       "text": "لا",
+       "hl": true,
+       "at": 96.484
+      },
+      {
+       "text": "تجاوبه،",
+       "hl": true,
+       "at": 96.625
+      },
+      {
+       "text": "ولا",
+       "hl": false,
+       "at": 97.475
+      },
+      {
+       "text": "تركض.",
+       "hl": false,
+       "at": 97.775
+      },
+      {
+       "text": "اسكت...",
+       "hl": false,
+       "at": 98.7
+      }
+     ],
+     "start": 96.4839,
+     "end": 99.0971
+    },
+    {
+     "speaker": "الجدّة",
+     "words": [
+      {
+       "text": "وگول",
+       "hl": false,
+       "at": 100.217
+      },
+      {
+       "text": "بسم",
+       "hl": false,
+       "at": 100.65
+      },
+      {
+       "text": "الله.",
+       "hl": false,
+       "at": 100.925
+      }
+     ],
+     "start": 100.217,
+     "end": 101.132
+    }
+   ],
+   "speechStart": 82.6012,
+   "speechEnd": 101.132,
+   "start": 82.228,
+   "end": 101.621
+  },
+  {
+   "id": "08",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وبهاللحظة...",
+       "hl": false,
+       "at": 102.11
+      }
+     ],
+     "start": 102.11,
+     "end": 103.175
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "سمع",
+       "hl": false,
+       "at": 103.635
+      },
+      {
+       "text": "صوت",
+       "hl": true,
+       "at": 104.075
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 104.425
+      },
+      {
+       "text": "فوگ",
+       "hl": false,
+       "at": 104.5
+      },
+      {
+       "text": "النخل:",
+       "hl": false,
+       "at": 104.8
+      }
+     ],
+     "start": 103.635,
+     "end": 105.123
+    },
+    {
+     "speaker": "؟",
+     "words": [
+      {
+       "text": "حمـــودي...",
+       "hl": true,
+       "at": 106.248
+      }
+     ],
+     "start": 106.248,
+     "end": 107.4
+    },
+    {
+     "speaker": "؟",
+     "words": [
+      {
+       "text": "حمـــودي...",
+       "hl": true,
+       "at": 107.902
+      }
+     ],
+     "start": 107.902,
+     "end": 108.445
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "والصوت...",
+       "hl": false,
+       "at": 109.215
+      }
+     ],
+     "start": 109.215,
+     "end": 109.95
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "چان",
+       "hl": false,
+       "at": 110.784
+      },
+      {
+       "text": "يشبه",
+       "hl": false,
+       "at": 111.025
+      },
+      {
+       "text": "صوت",
+       "hl": false,
+       "at": 111.35
+      },
+      {
+       "text": "أمّه.",
+       "hl": true,
+       "at": 111.6
+      }
+     ],
+     "start": 110.784,
+     "end": 112.275
+    }
+   ],
+   "speechStart": 102.11,
+   "speechEnd": 112.275,
+   "start": 101.621,
+   "end": 112.495
+  },
+  {
+   "id": "09",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "حمودي",
+       "hl": false,
+       "at": 112.715
+      },
+      {
+       "text": "ارتجفت",
+       "hl": false,
+       "at": 113.075
+      },
+      {
+       "text": "إيده...",
+       "hl": false,
+       "at": 113.65
+      }
+     ],
+     "start": 112.715,
+     "end": 114.475
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وباوع",
+       "hl": false,
+       "at": 114.811
+      },
+      {
+       "text": "على",
+       "hl": false,
+       "at": 115.4
+      },
+      {
+       "text": "الموبايل...",
+       "hl": false,
+       "at": 115.6
+      }
+     ],
+     "start": 114.811,
+     "end": 116.168
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "واحد",
+       "hl": true,
+       "at": 116.921
+      },
+      {
+       "text": "بالمية.",
+       "hl": true,
+       "at": 117.325
+      }
+     ],
+     "start": 116.921,
+     "end": 118.35
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وانطفت",
+       "hl": false,
+       "at": 118.687
+      },
+      {
+       "text": "الضوّة.",
+       "hl": false,
+       "at": 119.2
+      }
+     ],
+     "start": 118.687,
+     "end": 119.486
+    }
+   ],
+   "speechStart": 112.715,
+   "speechEnd": 119.486,
+   "start": 112.495,
+   "end": 120.009
+  },
+  {
+   "id": "10",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "صارت",
+       "hl": false,
+       "at": 120.532
+      },
+      {
+       "text": "الدنيا",
+       "hl": false,
+       "at": 120.95
+      },
+      {
+       "text": "سودة.",
+       "hl": true,
+       "at": 121.362
+      }
+     ],
+     "start": 120.532,
+     "end": 122.25
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "والظل",
+       "hl": false,
+       "at": 122.47
+      },
+      {
+       "text": "گرّب...",
+       "hl": false,
+       "at": 122.95
+      }
+     ],
+     "start": 122.47,
+     "end": 123.233
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وصار",
+       "hl": false,
+       "at": 123.625
+      },
+      {
+       "text": "يدنگ",
+       "hl": false,
+       "at": 124.4
+      },
+      {
+       "text": "عليه",
+       "hl": false,
+       "at": 124.725
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 125.025
+      },
+      {
+       "text": "فوگ.",
+       "hl": false,
+       "at": 125.2
+      }
+     ],
+     "start": 123.625,
+     "end": 125.389
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "حمودي",
+       "hl": false,
+       "at": 126.651
+      },
+      {
+       "text": "غمّض",
+       "hl": false,
+       "at": 127.025
+      },
+      {
+       "text": "عيونه،",
+       "hl": false,
+       "at": 127.325
+      },
+      {
+       "text": "وما",
+       "hl": false,
+       "at": 128.05
+      },
+      {
+       "text": "ركض...",
+       "hl": false,
+       "at": 128.375
+      }
+     ],
+     "start": 126.651,
+     "end": 128.57
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وما",
+       "hl": false,
+       "at": 129.524
+      },
+      {
+       "text": "جاوب.",
+       "hl": false,
+       "at": 129.675
+      }
+     ],
+     "start": 129.524,
+     "end": 129.902
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "بس",
+       "hl": false,
+       "at": 130.672
+      },
+      {
+       "text": "گال",
+       "hl": false,
+       "at": 130.85
+      },
+      {
+       "text": "بقلبه:",
+       "hl": false,
+       "at": 131.1
+      }
+     ],
+     "start": 130.672,
+     "end": 131.525
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "بسم",
+       "hl": true,
+       "at": 132.25
+      },
+      {
+       "text": "الله...",
+       "hl": true,
+       "at": 132.525
+      }
+     ],
+     "start": 132.25,
+     "end": 132.685
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "بسم",
+       "hl": true,
+       "at": 133.859
+      },
+      {
+       "text": "الله...",
+       "hl": true,
+       "at": 134.1
+      }
+     ],
+     "start": 133.859,
+     "end": 135.0
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وفجأة...",
+       "hl": false,
+       "at": 135.45
+      }
+     ],
+     "start": 135.45,
+     "end": 136.3
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "سكت",
+       "hl": true,
+       "at": 136.652
+      },
+      {
+       "text": "كلشي.",
+       "hl": true,
+       "at": 137.075
+      }
+     ],
+     "start": 136.652,
+     "end": 137.257
+    }
+   ],
+   "speechStart": 120.532,
+   "speechEnd": 137.257,
+   "start": 120.009,
+   "end": 137.662
+  },
+  {
+   "id": "11",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "لمّا",
+       "hl": false,
+       "at": 138.067
+      },
+      {
+       "text": "فتح",
+       "hl": false,
+       "at": 138.3
+      },
+      {
+       "text": "عيونه،",
+       "hl": false,
+       "at": 138.6
+      },
+      {
+       "text": "چان",
+       "hl": false,
+       "at": 139.35
+      },
+      {
+       "text": "الفجر",
+       "hl": true,
+       "at": 139.625
+      },
+      {
+       "text": "طالع.",
+       "hl": false,
+       "at": 140.025
+      }
+     ],
+     "start": 138.067,
+     "end": 140.217
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "ربعه",
+       "hl": false,
+       "at": 140.823
+      },
+      {
+       "text": "لگوه",
+       "hl": false,
+       "at": 141.3
+      },
+      {
+       "text": "گاعد",
+       "hl": false,
+       "at": 141.75
+      },
+      {
+       "text": "بنص",
+       "hl": false,
+       "at": 142.1
+      },
+      {
+       "text": "البستان،",
+       "hl": false,
+       "at": 142.4
+      },
+      {
+       "text": "وجهه",
+       "hl": false,
+       "at": 143.275
+      },
+      {
+       "text": "أصفر،",
+       "hl": false,
+       "at": 143.775
+      },
+      {
+       "text": "وساكت.",
+       "hl": false,
+       "at": 144.488
+      }
+     ],
+     "start": 140.823,
+     "end": 144.942
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وبالگاع",
+       "hl": false,
+       "at": 145.681
+      },
+      {
+       "text": "يمّه...",
+       "hl": false,
+       "at": 146.35
+      }
+     ],
+     "start": 145.681,
+     "end": 146.641
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "آثار",
+       "hl": false,
+       "at": 147.347
+      },
+      {
+       "text": "أقدام",
+       "hl": true,
+       "at": 147.825
+      },
+      {
+       "text": "طويلة،",
+       "hl": false,
+       "at": 148.275
+      },
+      {
+       "text": "طويلة",
+       "hl": false,
+       "at": 148.925
+      },
+      {
+       "text": "كلش...",
+       "hl": false,
+       "at": 149.4
+      }
+     ],
+     "start": 147.347,
+     "end": 149.958
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "تمشي",
+       "hl": false,
+       "at": 151.362
+      },
+      {
+       "text": "بين",
+       "hl": false,
+       "at": 151.675
+      },
+      {
+       "text": "النخل...",
+       "hl": false,
+       "at": 151.85
+      }
+     ],
+     "start": 151.362,
+     "end": 152.625
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وتنتهي",
+       "hl": false,
+       "at": 153.4
+      },
+      {
+       "text": "فجأة.",
+       "hl": true,
+       "at": 153.775
+      }
+     ],
+     "start": 153.4,
+     "end": 154.077
+    }
+   ],
+   "speechStart": 138.067,
+   "speechEnd": 154.077,
+   "start": 137.662,
+   "end": 154.57
+  },
+  {
+   "id": "12",
+   "phrases": [
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "من",
+       "hl": false,
+       "at": 155.064
+      },
+      {
+       "text": "ذاك",
+       "hl": false,
+       "at": 155.175
+      },
+      {
+       "text": "اليوم،",
+       "hl": false,
+       "at": 155.425
+      },
+      {
+       "text": "حمودي",
+       "hl": false,
+       "at": 156.5
+      },
+      {
+       "text": "ما",
+       "hl": false,
+       "at": 156.975
+      },
+      {
+       "text": "تراهن",
+       "hl": false,
+       "at": 157.05
+      },
+      {
+       "text": "بعد...",
+       "hl": false,
+       "at": 157.425
+      }
+     ],
+     "start": 155.064,
+     "end": 157.573
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "وإذا",
+       "hl": false,
+       "at": 158.665
+      },
+      {
+       "text": "أحد",
+       "hl": false,
+       "at": 158.925
+      },
+      {
+       "text": "سأله",
+       "hl": false,
+       "at": 159.238
+      },
+      {
+       "text": "عن",
+       "hl": false,
+       "at": 159.525
+      },
+      {
+       "text": "ذيج",
+       "hl": false,
+       "at": 159.7
+      },
+      {
+       "text": "الليلة،",
+       "hl": false,
+       "at": 159.975
+      },
+      {
+       "text": "يگول",
+       "hl": false,
+       "at": 160.8
+      },
+      {
+       "text": "بس:",
+       "hl": false,
+       "at": 161.2
+      }
+     ],
+     "start": 158.665,
+     "end": 161.509
+    },
+    {
+     "speaker": "حمودي",
+     "words": [
+      {
+       "text": "إذا",
+       "hl": false,
+       "at": 162.333
+      },
+      {
+       "text": "ناداك",
+       "hl": false,
+       "at": 162.575
+      },
+      {
+       "text": "أحد",
+       "hl": false,
+       "at": 163.0
+      },
+      {
+       "text": "بالليل",
+       "hl": false,
+       "at": 163.275
+      },
+      {
+       "text": "باسمك...",
+       "hl": false,
+       "at": 163.625
+      }
+     ],
+     "start": 162.333,
+     "end": 164.039
+    },
+    {
+     "speaker": "حمودي",
+     "words": [
+      {
+       "text": "لا",
+       "hl": true,
+       "at": 164.351
+      },
+      {
+       "text": "تجاوب.",
+       "hl": true,
+       "at": 164.45
+      }
+     ],
+     "start": 164.351,
+     "end": 165.375
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "بس",
+       "hl": false,
+       "at": 165.784
+      },
+      {
+       "text": "الغريب...",
+       "hl": false,
+       "at": 166.0
+      }
+     ],
+     "start": 165.784,
+     "end": 166.307
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "إن",
+       "hl": false,
+       "at": 167.473
+      },
+      {
+       "text": "موبايله،",
+       "hl": false,
+       "at": 167.675
+      },
+      {
+       "text": "اللي",
+       "hl": false,
+       "at": 168.825
+      },
+      {
+       "text": "چان",
+       "hl": false,
+       "at": 169.05
+      },
+      {
+       "text": "طافي...",
+       "hl": false,
+       "at": 169.3
+      }
+     ],
+     "start": 167.473,
+     "end": 170.25
+    },
+    {
+     "speaker": "narrator",
+     "words": [
+      {
+       "text": "لگوا",
+       "hl": false,
+       "at": 170.627
+      },
+      {
+       "text": "بيه",
+       "hl": false,
+       "at": 170.95
+      },
+      {
+       "text": "رسالة",
+       "hl": true,
+       "at": 171.15
+      },
+      {
+       "text": "صوتية،",
+       "hl": true,
+       "at": 171.525
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 172.4
+      },
+      {
+       "text": "رقم",
+       "hl": false,
+       "at": 172.575
+      },
+      {
+       "text": "مجهول...",
+       "hl": false,
+       "at": 172.825
+      }
+     ],
+     "start": 170.627,
+     "end": 173.148
+    },
+    {
+     "speaker": "؟",
+     "words": [
+      {
+       "text": "حمـــودي...",
+       "hl": true,
+       "at": 173.561
+      }
+     ],
+     "start": 173.561,
+     "end": 174.3
+    }
+   ],
+   "speechStart": 155.064,
+   "speechEnd": 174.3,
+   "start": 154.57,
+   "end": 177.367
+  }
+ ]
+}

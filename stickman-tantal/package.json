@@ -1,0 +1,26 @@
+{
+  "name": "stickman-tantal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "align": "python3 tools/align.py",
+    "sfx": "python3 tools/sfx.py",
+    "voice": "bash tools/voice.sh",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Stickman out/raw.mp4 --log=warn && ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k out/hamoudi-tantal.mp4"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.3.1",
+    "@fontsource/reem-kufi": "^5.3.1",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/noise": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "typescript": "^5.9.3"
+  }
+}
