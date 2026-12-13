@@ -1,0 +1,6 @@
+node_modules
+out
+# generated media (large, reproducible from the scripts). Keep timeline.json for previewing.
+public/generated/**/*.mp3
+public/generated/**/*.png
+public/generated/**/*.mp4

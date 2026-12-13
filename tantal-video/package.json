@@ -1,0 +1,34 @@
+{
+  "name": "tantal-basra-video",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "gen:characters": "node scripts/gen-characters.mjs",
+    "gen:scenes": "node scripts/gen-scenes.mjs",
+    "gen:voice": "node scripts/gen-voice.mjs",
+    "gen:sfx": "node scripts/gen-sfx.mjs",
+    "timeline": "node scripts/build-timeline.mjs",
+    "render": "node scripts/render.mjs",
+    "check": "node scripts/check-output.mjs",
+    "script": "node scripts/export-script.mjs",
+    "assets": "npm run gen:characters && npm run gen:scenes && npm run gen:voice && npm run gen:sfx",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.3.1",
+    "@fontsource/reem-kufi": "^5.3.1",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/noise": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "typescript": "^5.9.3"
+  }
+}

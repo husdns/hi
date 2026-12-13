@@ -1,0 +1,15 @@
+{
+  "_note": "Voice IDs from ElevenLabs. Replace with the voices you choose (npm run gen:voice -- --list needs the voices_read permission). The defaults are temporary ElevenLabs premade voices.",
+  "model": "eleven_v3",
+  "languageCode": "ar",
+  "outputFormat": "mp3_44100_128",
+  "speakers": {
+    "narrator": "pNInz6obpgDQGcFmaJgB",
+    "jasim": "TX3LPaxmHKxFdv7VOQHJ",
+    "abboud": "VR6AewLTigWG4xSOukaG",
+    "oldman": "JBFqnCBsd6RMkjVDRZzb",
+    "father": "onwK4e9ZLuTAKqWW03F9",
+    "tantal": "pNInz6obpgDQGcFmaJgB"
+  },
+  "speed": 1.08
+}

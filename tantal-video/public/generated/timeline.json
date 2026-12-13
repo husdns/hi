@@ -1,0 +1,3355 @@
+{
+ "title": "الطنطل.. رعب بساتين البصرة",
+ "subtitle": "الطنطل.. لا تمشي وحدك ببساتين البصرة",
+ "disclaimer": "حكاية شعبية بصراوية متوارثة.. وليست واقعة تاريخية مثبتة",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "durationInFrames": 5633,
+ "draft": true,
+ "music": {
+  "key": "music_bed",
+  "volume": 0.22,
+  "duckTo": 0.09,
+  "src": null
+ },
+ "speakers": {
+  "narrator": "الراوي",
+  "jasim": "جاسم",
+  "abboud": "عبّود",
+  "oldman": "الشايب",
+  "father": "أبو جاسم",
+  "tantal": "؟"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "المقدمة — شط العرب بالليل",
+   "imageDescription": "Wide aerial establishing shot at night over the Shatt al-Arab river in old Basra: endless silhouettes of date palm groves on both banks, thin irrigation canals shining in moonlight, a few mud-brick houses with tiny yellow lantern lights far away, thick fog drifting low over the water, deep blue sky with a pale crescent moon. No people.",
+   "from": 0,
+   "duration": 443,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "push-in",
+    "from": 1,
+    "to": 1.18
+   },
+   "fx": {
+    "fog": 0.9,
+    "fireflies": 12,
+    "grade": "night",
+    "lanterns": [
+     [
+      22,
+      62,
+      0.25
+     ],
+     [
+      71,
+      58,
+      0.2
+     ]
+    ]
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s01_00",
+     "speaker": "narrator",
+     "tone": "calm",
+     "audio": null,
+     "start": 0.25,
+     "dur": 4.6902439024390254,
+     "from": 8,
+     "durationInFrames": 141
+    },
+    {
+     "id": "s01_01",
+     "speaker": "narrator",
+     "tone": "tense",
+     "audio": null,
+     "start": 5.620243902439025,
+     "dur": 6.153658536585367,
+     "from": 169,
+     "durationInFrames": 185
+    },
+    {
+     "id": "s01_02",
+     "speaker": "narrator",
+     "tone": "whisper",
+     "audio": null,
+     "start": 12.853902439024393,
+     "dur": 1.275609756097561,
+     "from": 386,
+     "durationInFrames": 38
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 62,
+     "words": [
+      {
+       "text": "يگولون",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "بأهل",
+       "hl": false,
+       "at": 25
+      },
+      {
+       "text": "البصرة...",
+       "hl": true,
+       "at": 38
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 62,
+     "to": 159,
+     "words": [
+      {
+       "text": "مو",
+       "hl": false,
+       "at": 62
+      },
+      {
+       "text": "كلشي",
+       "hl": false,
+       "at": 71
+      },
+      {
+       "text": "تشوفه",
+       "hl": false,
+       "at": 84
+      },
+      {
+       "text": "بالليل",
+       "hl": false,
+       "at": 100
+      },
+      {
+       "text": "يكون",
+       "hl": false,
+       "at": 117
+      },
+      {
+       "text": "إنسان.",
+       "hl": true,
+       "at": 131
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 169,
+     "to": 195,
+     "words": [
+      {
+       "text": "وأكو",
+       "hl": false,
+       "at": 169
+      },
+      {
+       "text": "شي،",
+       "hl": false,
+       "at": 183
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 195,
+     "to": 268,
+     "words": [
+      {
+       "text": "إذا",
+       "hl": false,
+       "at": 195
+      },
+      {
+       "text": "شافك",
+       "hl": false,
+       "at": 206
+      },
+      {
+       "text": "ببساتين",
+       "hl": false,
+       "at": 221
+      },
+      {
+       "text": "النخيل...",
+       "hl": true,
+       "at": 242
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 268,
+     "to": 308,
+     "words": [
+      {
+       "text": "لا",
+       "hl": false,
+       "at": 268
+      },
+      {
+       "text": "تركض",
+       "hl": false,
+       "at": 277
+      },
+      {
+       "text": "وراه،",
+       "hl": false,
+       "at": 292
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 308,
+     "to": 364,
+     "words": [
+      {
+       "text": "ولا",
+       "hl": false,
+       "at": 308
+      },
+      {
+       "text": "تنادي",
+       "hl": false,
+       "at": 320
+      },
+      {
+       "text": "عليه.",
+       "hl": false,
+       "at": 337
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 386,
+     "to": 434,
+     "words": [
+      {
+       "text": "يسمّوه...",
+       "hl": false,
+       "at": 386
+      },
+      {
+       "text": "الطنطل.",
+       "hl": true,
+       "at": 407
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_owl",
+     "src": null,
+     "from": 169,
+     "volume": 0.4
+    },
+    {
+     "key": "sfx_hit",
+     "src": null,
+     "from": 380,
+     "volume": 0.7
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_river",
+     "src": null,
+     "volume": 0.5
+    },
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "العنوان",
+   "imageDescription": "Moody vertical title-card background: a single long dark path between two rows of tall date palms disappearing into fog at night, an extremely tall thin shadow stretched across the path from somewhere off-screen, lantern light glowing faintly at the bottom of the frame. Leave large empty dark area in the upper middle for a title. No text.",
+   "from": 443,
+   "duration": 180,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "pull-out",
+    "from": 1.15,
+    "to": 1
+   },
+   "fx": {
+    "fog": 1,
+    "grade": "night",
+    "titleCard": true,
+    "lanterns": [
+     [
+      50,
+      88,
+      0.3
+     ]
+    ]
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s02_00",
+     "speaker": "narrator",
+     "tone": "calm",
+     "audio": null,
+     "start": 1.65,
+     "dur": 3.7146341463414636,
+     "from": 50,
+     "durationInFrames": 111
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 50,
+     "to": 122,
+     "words": [
+      {
+       "text": "حكاية",
+       "hl": false,
+       "at": 50
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 63
+      },
+      {
+       "text": "حكايات",
+       "hl": true,
+       "at": 70
+      },
+      {
+       "text": "البصرة",
+       "hl": false,
+       "at": 85
+      },
+      {
+       "text": "القديمة...",
+       "hl": false,
+       "at": 100
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 122,
+     "to": 171,
+     "words": [
+      {
+       "text": "يتناقلوها",
+       "hl": false,
+       "at": 122
+      },
+      {
+       "text": "الأجداد.",
+       "hl": false,
+       "at": 142
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_title",
+     "src": null,
+     "from": 3,
+     "volume": 0.9
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "جاسم عند صديقه",
+   "imageDescription": "Warm interior of an old Basra mud-brick house at night in winter: Jasim and his friend Abboud sit on a woven floor mat with cushions, laughing together, small tulip-shaped Iraqi tea glasses (istikan) on a brass tray, a glowing coal heater between them, a lantern hanging on the wall, wooden window shutters with blue night outside. Medium-wide shot, both faces clearly visible in the upper half of the frame.",
+   "from": 623,
+   "duration": 328,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "drift",
+    "from": 1.08,
+    "to": 1.14,
+    "x": [
+     -2,
+     2
+    ]
+   },
+   "fx": {
+    "fog": 0,
+    "grade": "warm-interior",
+    "lanterns": [
+     [
+      78,
+      30,
+      0.35
+     ]
+    ],
+    "dust": 18
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s03_00",
+     "speaker": "narrator",
+     "tone": "warm",
+     "audio": null,
+     "start": 0.25,
+     "dur": 5.028048780487806,
+     "from": 8,
+     "durationInFrames": 151
+    },
+    {
+     "id": "s03_01",
+     "speaker": "narrator",
+     "tone": "warm",
+     "audio": null,
+     "start": 5.7580487804878056,
+     "dur": 4.540243902439025,
+     "from": 173,
+     "durationInFrames": 136
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 76,
+     "words": [
+      {
+       "text": "چان",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "أكو",
+       "hl": false,
+       "at": 19
+      },
+      {
+       "text": "رجّال",
+       "hl": false,
+       "at": 30
+      },
+      {
+       "text": "اسمه",
+       "hl": false,
+       "at": 46
+      },
+      {
+       "text": "جاسم،",
+       "hl": true,
+       "at": 60
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 76,
+     "to": 169,
+     "words": [
+      {
+       "text": "ساكن",
+       "hl": false,
+       "at": 76
+      },
+      {
+       "text": "ببيت",
+       "hl": false,
+       "at": 90
+      },
+      {
+       "text": "طين",
+       "hl": false,
+       "at": 103
+      },
+      {
+       "text": "بالبصرة",
+       "hl": false,
+       "at": 115
+      },
+      {
+       "text": "القديمة.",
+       "hl": false,
+       "at": 135
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 173,
+     "to": 202,
+     "words": [
+      {
+       "text": "بليلة",
+       "hl": false,
+       "at": 173
+      },
+      {
+       "text": "شتوية،",
+       "hl": true,
+       "at": 187
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 202,
+     "to": 254,
+     "words": [
+      {
+       "text": "راح",
+       "hl": false,
+       "at": 202
+      },
+      {
+       "text": "يزور",
+       "hl": false,
+       "at": 212
+      },
+      {
+       "text": "صديقه",
+       "hl": false,
+       "at": 224
+      },
+      {
+       "text": "عبّود،",
+       "hl": false,
+       "at": 238
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 254,
+     "to": 319,
+     "words": [
+      {
+       "text": "وطوّلوا",
+       "hl": false,
+       "at": 254
+      },
+      {
+       "text": "بالسوالف",
+       "hl": false,
+       "at": 271
+      },
+      {
+       "text": "والچاي.",
+       "hl": false,
+       "at": 291
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "ambience": [
+    {
+     "key": "amb_interior",
+     "src": null,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "التحذير عند الباب",
+   "imageDescription": "Night, the wooden door of Abboud's mud-brick house opening onto a narrow dark alley; Abboud stands in the doorway holding a lantern with a worried warning expression, Jasim already outside wrapped in his bisht, smiling confidently and waving his hand dismissively, holding his own brass lantern. Cold blue night, breath vapor visible, palm tops visible over the wall in the distance. Faces in the upper-middle of the frame.",
+   "from": 950,
+   "duration": 387,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "pan-left",
+    "from": 1.12,
+    "to": 1.12,
+    "x": [
+     3,
+     -3
+    ]
+   },
+   "fx": {
+    "fog": 0.4,
+    "grade": "night",
+    "lanterns": [
+     [
+      30,
+      45,
+      0.35
+     ],
+     [
+      68,
+      50,
+      0.3
+     ]
+    ],
+    "breath": true
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s04_00",
+     "speaker": "narrator",
+     "tone": "calm",
+     "audio": null,
+     "start": 0.25,
+     "dur": 4.6902439024390254,
+     "from": 8,
+     "durationInFrames": 141
+    },
+    {
+     "id": "s04_01",
+     "speaker": "abboud",
+     "tone": "tense",
+     "audio": null,
+     "start": 5.420243902439025,
+     "dur": 2.7390243902439027,
+     "from": 163,
+     "durationInFrames": 82
+    },
+    {
+     "id": "s04_02",
+     "speaker": "jasim",
+     "tone": "warm",
+     "audio": null,
+     "start": 8.539268292682927,
+     "dur": 3.7146341463414636,
+     "from": 256,
+     "durationInFrames": 111
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 51,
+     "words": [
+      {
+       "text": "ولمّا",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "گام",
+       "hl": false,
+       "at": 23
+      },
+      {
+       "text": "يرجع،",
+       "hl": false,
+       "at": 35
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 51,
+     "to": 98,
+     "words": [
+      {
+       "text": "چان",
+       "hl": false,
+       "at": 51
+      },
+      {
+       "text": "الليل",
+       "hl": false,
+       "at": 62
+      },
+      {
+       "text": "نازل...",
+       "hl": false,
+       "at": 78
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 98,
+     "to": 159,
+     "words": [
+      {
+       "text": "والبرد",
+       "hl": false,
+       "at": 98
+      },
+      {
+       "text": "يگصّ",
+       "hl": true,
+       "at": 116
+      },
+      {
+       "text": "العظم.",
+       "hl": true,
+       "at": 130
+      }
+     ]
+    },
+    {
+     "speaker": "abboud",
+     "from": 163,
+     "to": 255,
+     "words": [
+      {
+       "text": "جاسم..",
+       "hl": false,
+       "at": 163
+      },
+      {
+       "text": "لا",
+       "hl": false,
+       "at": 181
+      },
+      {
+       "text": "تاخذ",
+       "hl": false,
+       "at": 191
+      },
+      {
+       "text": "طريق",
+       "hl": false,
+       "at": 205
+      },
+      {
+       "text": "البساتين.",
+       "hl": true,
+       "at": 219
+      }
+     ]
+    },
+    {
+     "speaker": "jasim",
+     "from": 256,
+     "to": 303,
+     "words": [
+      {
+       "text": "هذا",
+       "hl": false,
+       "at": 256
+      },
+      {
+       "text": "أقصر",
+       "hl": true,
+       "at": 269
+      },
+      {
+       "text": "طريق..",
+       "hl": false,
+       "at": 283
+      }
+     ]
+    },
+    {
+     "speaker": "jasim",
+     "from": 303,
+     "to": 378,
+     "words": [
+      {
+       "text": "ربع",
+       "hl": false,
+       "at": 303
+      },
+      {
+       "text": "ساعة",
+       "hl": false,
+       "at": 316
+      },
+      {
+       "text": "وآني",
+       "hl": false,
+       "at": 330
+      },
+      {
+       "text": "بالبيت!",
+       "hl": false,
+       "at": 345
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "ambience": [
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.45
+    },
+    {
+     "key": "amb_insects",
+     "src": null,
+     "volume": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "دخول البستان",
+   "imageDescription": "Jasim walking alone on a narrow dirt path deep inside a dense date palm grove at night, holding his brass lantern up, its warm yellow light falling on palm trunks; a small irrigation canal runs beside the path reflecting the light; fog low on the ground; dark palm fronds overhead framing the top. Jasim small in the lower third, seen from behind at three-quarter angle.",
+   "from": 1337,
+   "duration": 211,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "push-in",
+    "from": 1,
+    "to": 1.15
+   },
+   "fx": {
+    "fog": 0.8,
+    "fireflies": 10,
+    "grade": "night",
+    "lanterns": [
+     [
+      46,
+      66,
+      0.45
+     ]
+    ],
+    "palmSway": true
+   },
+   "captionPosition": "top",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s05_00",
+     "speaker": "narrator",
+     "tone": "calm",
+     "audio": null,
+     "start": 0.25,
+     "dur": 6.153658536585367,
+     "from": 8,
+     "durationInFrames": 185
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 40,
+     "words": [
+      {
+       "text": "شال",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "فانوسه،",
+       "hl": true,
+       "at": 19
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 40,
+     "to": 88,
+     "words": [
+      {
+       "text": "ودخل",
+       "hl": false,
+       "at": 40
+      },
+      {
+       "text": "بين",
+       "hl": false,
+       "at": 54
+      },
+      {
+       "text": "النخل...",
+       "hl": false,
+       "at": 65
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 88,
+     "to": 160,
+     "words": [
+      {
+       "text": "وعلى",
+       "hl": false,
+       "at": 88
+      },
+      {
+       "text": "جنب",
+       "hl": false,
+       "at": 102
+      },
+      {
+       "text": "الطريق",
+       "hl": false,
+       "at": 114
+      },
+      {
+       "text": "ساقية",
+       "hl": false,
+       "at": 132
+      },
+      {
+       "text": "ماي",
+       "hl": false,
+       "at": 148
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 160,
+     "to": 203,
+     "words": [
+      {
+       "text": "تمشي",
+       "hl": false,
+       "at": 160
+      },
+      {
+       "text": "بهدوء.",
+       "hl": false,
+       "at": 174
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_steps_walk",
+     "src": null,
+     "from": 8,
+     "volume": 0.5
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_water",
+     "src": null,
+     "volume": 0.45
+    },
+    {
+     "key": "amb_insects",
+     "src": null,
+     "volume": 0.4
+    },
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "الخطوات",
+   "imageDescription": "Close dramatic shot at night in the palm grove: Jasim has stopped and turned his head sharply back over his shoulder, eyes wide and suspicious, lantern raised; behind him the empty dirt path vanishes into fog and darkness between palm trunks. His face lit by the lantern in the upper half of the frame.",
+   "from": 1548,
+   "duration": 264,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "push-in",
+    "from": 1.05,
+    "to": 1.25
+   },
+   "fx": {
+    "fog": 0.9,
+    "grade": "night",
+    "lanterns": [
+     [
+      58,
+      40,
+      0.45
+     ]
+    ],
+    "flicker": 0.4,
+    "palmSway": true
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s06_00",
+     "speaker": "narrator",
+     "tone": "tense",
+     "audio": null,
+     "start": 0.25,
+     "dur": 2.7390243902439027,
+     "from": 8,
+     "durationInFrames": 82
+    },
+    {
+     "id": "s06_01",
+     "speaker": "narrator",
+     "tone": "tense",
+     "audio": null,
+     "start": 4.069024390243903,
+     "dur": 1.7634146341463415,
+     "from": 122,
+     "durationInFrames": 53
+    },
+    {
+     "id": "s06_02",
+     "speaker": "jasim",
+     "tone": "fear",
+     "audio": null,
+     "start": 6.4124390243902445,
+     "dur": 1.7634146341463415,
+     "from": 192,
+     "durationInFrames": 53
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 100,
+     "words": [
+      {
+       "text": "وفجأة...",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "سمع",
+       "hl": false,
+       "at": 32
+      },
+      {
+       "text": "صوت",
+       "hl": false,
+       "at": 44
+      },
+      {
+       "text": "خطوات",
+       "hl": true,
+       "at": 56
+      },
+      {
+       "text": "وراه.",
+       "hl": false,
+       "at": 73
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 122,
+     "to": 185,
+     "words": [
+      {
+       "text": "التفت...",
+       "hl": false,
+       "at": 122
+      },
+      {
+       "text": "ماكو",
+       "hl": true,
+       "at": 146
+      },
+      {
+       "text": "أحد.",
+       "hl": true,
+       "at": 161
+      }
+     ]
+    },
+    {
+     "speaker": "jasim",
+     "from": 192,
+     "to": 256,
+     "words": [
+      {
+       "text": "منو؟...",
+       "hl": false,
+       "at": 192
+      },
+      {
+       "text": "منو",
+       "hl": false,
+       "at": 215
+      },
+      {
+       "text": "هناك؟",
+       "hl": true,
+       "at": 228
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_steps_behind",
+     "src": null,
+     "from": 8,
+     "volume": 0.8
+    },
+    {
+     "key": "sfx_steps_stop",
+     "src": null,
+     "from": 104,
+     "volume": 0.7
+    },
+    {
+     "key": "sfx_drone",
+     "src": null,
+     "from": 122,
+     "volume": 0.45
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_insects",
+     "src": null,
+     "volume": 0.3
+    },
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "خطوة بخطوة",
+   "imageDescription": "Low angle close-up at ground level on the dirt path at night: Jasim's sandaled feet and the bottom of his dishdasha mid-step in the lantern light; behind him, further back in the fog, a second set of fresh footprints in the dirt that are far too long and narrow to be human. Moody blue and yellow light.",
+   "from": 1812,
+   "duration": 186,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "pan-up",
+    "from": 1.12,
+    "to": 1.12,
+    "y": [
+     3,
+     -3
+    ]
+   },
+   "fx": {
+    "fog": 0.9,
+    "grade": "night",
+    "lanterns": [
+     [
+      40,
+      30,
+      0.35
+     ]
+    ]
+   },
+   "captionPosition": "top",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s07_00",
+     "speaker": "narrator",
+     "tone": "whisper",
+     "audio": null,
+     "start": 0.25,
+     "dur": 5.328048780487806,
+     "from": 8,
+     "durationInFrames": 160
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 40,
+     "words": [
+      {
+       "text": "رجع",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "يمشي...",
+       "hl": false,
+       "at": 19
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 40,
+     "to": 94,
+     "words": [
+      {
+       "text": "ورجعت",
+       "hl": false,
+       "at": 40
+      },
+      {
+       "text": "الخطوات",
+       "hl": false,
+       "at": 57
+      },
+      {
+       "text": "وياه.",
+       "hl": false,
+       "at": 78
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 94,
+     "to": 137,
+     "words": [
+      {
+       "text": "وكل",
+       "hl": false,
+       "at": 94
+      },
+      {
+       "text": "ما",
+       "hl": false,
+       "at": 106
+      },
+      {
+       "text": "يوگف...",
+       "hl": false,
+       "at": 116
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 137,
+     "to": 178,
+     "words": [
+      {
+       "text": "توگف",
+       "hl": true,
+       "at": 137
+      },
+      {
+       "text": "وياه.",
+       "hl": false,
+       "at": 151
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_steps_walk",
+     "src": null,
+     "from": 8,
+     "volume": 0.5
+    },
+    {
+     "key": "sfx_steps_behind",
+     "src": null,
+     "from": 23,
+     "volume": 0.6
+    },
+    {
+     "key": "sfx_steps_stop",
+     "src": null,
+     "from": 104,
+     "volume": 0.7
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_insects",
+     "src": null,
+     "volume": 0.25
+    },
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "الرجّال الواگف",
+   "imageDescription": "Wide shot at night in the palm grove from behind Jasim's shoulder (Jasim in the lower foreground, lantern raised): far away between the palm trunks, half-hidden in fog, stands a tall dark motionless human-like silhouette, details invisible, could almost be a man. Ambiguous and unsettling, the figure small in frame.",
+   "from": 1998,
+   "duration": 364,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "push-in",
+    "from": 1,
+    "to": 1.2,
+    "focus": [
+     62,
+     38
+    ]
+   },
+   "fx": {
+    "fog": 1,
+    "grade": "night",
+    "lanterns": [
+     [
+      30,
+      78,
+      0.4
+     ]
+    ],
+    "palmSway": true
+   },
+   "captionPosition": "top",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s08_00",
+     "speaker": "narrator",
+     "tone": "tense",
+     "audio": null,
+     "start": 0.25,
+     "dur": 4.6902439024390254,
+     "from": 8,
+     "durationInFrames": 141
+    },
+    {
+     "id": "s08_01",
+     "speaker": "jasim",
+     "tone": "warm",
+     "audio": null,
+     "start": 5.5202439024390255,
+     "dur": 2.251219512195122,
+     "from": 166,
+     "durationInFrames": 68
+    },
+    {
+     "id": "s08_02",
+     "speaker": "narrator",
+     "tone": "whisper",
+     "audio": null,
+     "start": 9.251463414634149,
+     "dur": 2.251219512195122,
+     "from": 278,
+     "durationInFrames": 68
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 38,
+     "words": [
+      {
+       "text": "بعد",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "شويّة،",
+       "hl": false,
+       "at": 19
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 38,
+     "to": 115,
+     "words": [
+      {
+       "text": "شاف",
+       "hl": false,
+       "at": 38
+      },
+      {
+       "text": "بين",
+       "hl": false,
+       "at": 50
+      },
+      {
+       "text": "النخل",
+       "hl": false,
+       "at": 61
+      },
+      {
+       "text": "رجّال",
+       "hl": true,
+       "at": 78
+      },
+      {
+       "text": "واگف...",
+       "hl": false,
+       "at": 94
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 115,
+     "to": 159,
+     "words": [
+      {
+       "text": "طويل",
+       "hl": false,
+       "at": 115
+      },
+      {
+       "text": "وساكت.",
+       "hl": false,
+       "at": 129
+      }
+     ]
+    },
+    {
+     "speaker": "jasim",
+     "from": 166,
+     "to": 194,
+     "words": [
+      {
+       "text": "ها",
+       "hl": false,
+       "at": 166
+      },
+      {
+       "text": "خوية...",
+       "hl": true,
+       "at": 174
+      }
+     ]
+    },
+    {
+     "speaker": "jasim",
+     "from": 194,
+     "to": 244,
+     "words": [
+      {
+       "text": "شتسوّي",
+       "hl": false,
+       "at": 194
+      },
+      {
+       "text": "بهالوقت؟",
+       "hl": false,
+       "at": 211
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 278,
+     "to": 318,
+     "words": [
+      {
+       "text": "بس",
+       "hl": false,
+       "at": 278
+      },
+      {
+       "text": "الغريب...",
+       "hl": false,
+       "at": 288
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 318,
+     "to": 356,
+     "words": [
+      {
+       "text": "ما",
+       "hl": true,
+       "at": 318
+      },
+      {
+       "text": "ردّ.",
+       "hl": true,
+       "at": 329
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_drone",
+     "src": null,
+     "from": 8,
+     "volume": 0.35
+    },
+    {
+     "key": "sfx_hit",
+     "src": null,
+     "from": 269,
+     "volume": 0.5
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.35
+    },
+    {
+     "key": "amb_insects",
+     "src": null,
+     "volume": 0.15
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "نفس الوگفة",
+   "imageDescription": "Night in the palm grove, Jasim frozen mid-step with a shocked face, lantern trembling; directly AHEAD of him on the path, closer now, the same tall dark silhouette stands perfectly still between two palm trunks — it is clearly far taller than a man, its head reaching the lower palm fronds, body wrapped in ragged dark cloth and hanging palm fibers, face hidden in shadow. Its long shadow stretches across the path toward Jasim.",
+   "from": 2362,
+   "duration": 287,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "pan-up",
+    "from": 1.15,
+    "to": 1.15,
+    "y": [
+     4,
+     -4
+    ]
+   },
+   "fx": {
+    "fog": 0.9,
+    "grade": "night",
+    "lanterns": [
+     [
+      34,
+      70,
+      0.4
+     ]
+    ],
+    "flicker": 0.5,
+    "darkPulse": true,
+    "palmSway": true
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s09_00",
+     "speaker": "narrator",
+     "tone": "tense",
+     "audio": null,
+     "start": 0.25,
+     "dur": 3.7146341463414636,
+     "from": 8,
+     "durationInFrames": 111
+    },
+    {
+     "id": "s09_01",
+     "speaker": "narrator",
+     "tone": "fear",
+     "audio": null,
+     "start": 4.744634146341463,
+     "dur": 4.2024390243902445,
+     "from": 142,
+     "durationInFrames": 126
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 42,
+     "words": [
+      {
+       "text": "كمّل",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "طريقه...",
+       "hl": false,
+       "at": 21
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 42,
+     "to": 129,
+     "words": [
+      {
+       "text": "وإذا",
+       "hl": false,
+       "at": 42
+      },
+      {
+       "text": "نفس",
+       "hl": false,
+       "at": 56
+      },
+      {
+       "text": "الرجّال",
+       "hl": true,
+       "at": 66
+      },
+      {
+       "text": "واگف",
+       "hl": false,
+       "at": 86
+      },
+      {
+       "text": "گدّامه!",
+       "hl": false,
+       "at": 99
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 142,
+     "to": 220,
+     "words": [
+      {
+       "text": "ما",
+       "hl": false,
+       "at": 142
+      },
+      {
+       "text": "تحرّك",
+       "hl": false,
+       "at": 153
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 171
+      },
+      {
+       "text": "مكانه",
+       "hl": false,
+       "at": 181
+      },
+      {
+       "text": "أبد...",
+       "hl": true,
+       "at": 199
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 220,
+     "to": 279,
+     "words": [
+      {
+       "text": "وطوله",
+       "hl": false,
+       "at": 220
+      },
+      {
+       "text": "مو",
+       "hl": true,
+       "at": 238
+      },
+      {
+       "text": "طبيعي.",
+       "hl": true,
+       "at": 248
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_hit",
+     "src": null,
+     "from": 44,
+     "volume": 0.8
+    },
+    {
+     "key": "sfx_heartbeat",
+     "src": null,
+     "from": 142,
+     "volume": 0.6
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "كلام الأب",
+   "imageDescription": "Warm flashback memory scene: years ago, a young boy (young Jasim) sits wrapped in a blanket beside his father around a small outdoor fire in a mud-brick courtyard at night, palm trees silhouetted behind the wall; the father leans toward the boy, raising one finger in a serious warning while telling a story; the boy listens wide-eyed. Soft sepia-tinted warm light, nostalgic. Faces in the upper half of the frame.",
+   "from": 2650,
+   "duration": 365,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "drift",
+    "from": 1.06,
+    "to": 1.14,
+    "x": [
+     2,
+     -2
+    ]
+   },
+   "fx": {
+    "fog": 0.2,
+    "grade": "flashback",
+    "lanterns": [
+     [
+      50,
+      72,
+      0.5
+     ]
+    ],
+    "embers": 22
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s10_00",
+     "speaker": "narrator",
+     "tone": "tense",
+     "audio": null,
+     "start": 0.25,
+     "dur": 4.052439024390244,
+     "from": 8,
+     "durationInFrames": 122
+    },
+    {
+     "id": "s10_01",
+     "speaker": "father",
+     "tone": "calm",
+     "audio": null,
+     "start": 4.882439024390244,
+     "dur": 6.641463414634147,
+     "from": 146,
+     "durationInFrames": 199
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 35,
+     "words": [
+      {
+       "text": "دگ",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "گلبه،",
+       "hl": false,
+       "at": 18
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 35,
+     "to": 140,
+     "words": [
+      {
+       "text": "وتذكّر",
+       "hl": false,
+       "at": 35
+      },
+      {
+       "text": "كلام",
+       "hl": false,
+       "at": 56
+      },
+      {
+       "text": "أبوه",
+       "hl": true,
+       "at": 71
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 86
+      },
+      {
+       "text": "چان",
+       "hl": false,
+       "at": 96
+      },
+      {
+       "text": "زغيّر:",
+       "hl": false,
+       "at": 109
+      }
+     ]
+    },
+    {
+     "speaker": "father",
+     "from": 146,
+     "to": 211,
+     "words": [
+      {
+       "text": "إذا",
+       "hl": false,
+       "at": 146
+      },
+      {
+       "text": "شفت",
+       "hl": false,
+       "at": 159
+      },
+      {
+       "text": "شي",
+       "hl": false,
+       "at": 172
+      },
+      {
+       "text": "طويل",
+       "hl": false,
+       "at": 183
+      },
+      {
+       "text": "بين",
+       "hl": false,
+       "at": 198
+      }
+     ]
+    },
+    {
+     "speaker": "father",
+     "from": 211,
+     "to": 278,
+     "words": [
+      {
+       "text": "النخل،",
+       "hl": false,
+       "at": 211
+      },
+      {
+       "text": "لا",
+       "hl": true,
+       "at": 232
+      },
+      {
+       "text": "تركض",
+       "hl": true,
+       "at": 242
+      },
+      {
+       "text": "وراه..",
+       "hl": false,
+       "at": 258
+      }
+     ]
+    },
+    {
+     "speaker": "father",
+     "from": 278,
+     "to": 356,
+     "words": [
+      {
+       "text": "ولا",
+       "hl": false,
+       "at": 278
+      },
+      {
+       "text": "تجاوبه",
+       "hl": false,
+       "at": 291
+      },
+      {
+       "text": "إذا",
+       "hl": false,
+       "at": 312
+      },
+      {
+       "text": "ناداك.",
+       "hl": true,
+       "at": 325
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "ambience": [
+    {
+     "key": "amb_fire",
+     "src": null,
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "الصوت يناديه",
+   "imageDescription": "Extreme close-up of Jasim's terrified face at night, lit from below by his lantern, sweat on his forehead, eyes turned sideways toward the darkness; in the dark palm fronds behind him, barely visible, two faint pale glowing points like eyes. Strong blue shadows, the frame tilted slightly (dutch angle).",
+   "from": 3014,
+   "duration": 360,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "push-in",
+    "from": 1.1,
+    "to": 1.3,
+    "shake": 0.3
+   },
+   "fx": {
+    "fog": 0.6,
+    "grade": "night",
+    "lanterns": [
+     [
+      50,
+      85,
+      0.45
+     ]
+    ],
+    "flicker": 0.7,
+    "eyes": {
+     "x": 80,
+     "y": 22,
+     "size": 1,
+     "appearAt": 137
+    }
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s11_00",
+     "speaker": "narrator",
+     "tone": "whisper",
+     "audio": null,
+     "start": 0.55,
+     "dur": 2.7390243902439027,
+     "from": 17,
+     "durationInFrames": 82
+    },
+    {
+     "id": "s11_01",
+     "speaker": "tantal",
+     "tone": "whisper",
+     "audio": null,
+     "start": 4.569024390243903,
+     "dur": 1.725609756097561,
+     "from": 137,
+     "durationInFrames": 52
+    },
+    {
+     "id": "s11_02",
+     "speaker": "narrator",
+     "tone": "fear",
+     "audio": null,
+     "start": 7.174634146341464,
+     "dur": 4.2024390243902445,
+     "from": 215,
+     "durationInFrames": 126
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 17,
+     "to": 109,
+     "words": [
+      {
+       "text": "وبهاللحظة...",
+       "hl": false,
+       "at": 17
+      },
+      {
+       "text": "سمع",
+       "hl": false,
+       "at": 45
+      },
+      {
+       "text": "صوت",
+       "hl": true,
+       "at": 56
+      },
+      {
+       "text": "يناديه",
+       "hl": false,
+       "at": 66
+      },
+      {
+       "text": "باسمه.",
+       "hl": false,
+       "at": 82
+      }
+     ]
+    },
+    {
+     "speaker": "tantal",
+     "from": 137,
+     "to": 199,
+     "words": [
+      {
+       "text": "جاسم......",
+       "hl": true,
+       "at": 137
+      },
+      {
+       "text": "جاسم......",
+       "hl": true,
+       "at": 163
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 215,
+     "to": 305,
+     "words": [
+      {
+       "text": "صوت",
+       "hl": false,
+       "at": 215
+      },
+      {
+       "text": "يشبه",
+       "hl": false,
+       "at": 229
+      },
+      {
+       "text": "صوت",
+       "hl": false,
+       "at": 246
+      },
+      {
+       "text": "واحد",
+       "hl": false,
+       "at": 260
+      },
+      {
+       "text": "يعرفه...",
+       "hl": false,
+       "at": 277
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 305,
+     "to": 352,
+     "words": [
+      {
+       "text": "بس",
+       "hl": false,
+       "at": 305
+      },
+      {
+       "text": "مو",
+       "hl": true,
+       "at": 316
+      },
+      {
+       "text": "هو.",
+       "hl": true,
+       "at": 327
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_whisper",
+     "src": null,
+     "from": 125,
+     "volume": 0.6
+    },
+    {
+     "key": "sfx_drone",
+     "src": null,
+     "from": 137,
+     "volume": 0.5
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "الظل",
+   "imageDescription": "Night, palm grove, from a low angle behind Jasim (small, lower left, holding his flickering lantern): an enormous long thin shadow stretches across the ground and climbs over the palm trunks toward him; at the edge of the lantern light, a single impossibly long bony hand with very long fingers reaches out from behind a palm trunk; above, among the fronds, the pale glowing eyes of the Tantal in total darkness. The creature itself is NOT fully shown.",
+   "from": 3375,
+   "duration": 314,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "push-in",
+    "from": 1,
+    "to": 1.22,
+    "focus": [
+     60,
+     35
+    ],
+    "shake": 0.5
+   },
+   "fx": {
+    "fog": 1,
+    "grade": "night",
+    "lanterns": [
+     [
+      26,
+      80,
+      0.4
+     ]
+    ],
+    "flicker": 1,
+    "darkPulse": true,
+    "eyes": {
+     "x": 62,
+     "y": 18,
+     "size": 1.2,
+     "appearAt": 38
+    },
+    "palmSway": true
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s12_00",
+     "speaker": "narrator",
+     "tone": "fear",
+     "audio": null,
+     "start": 0.25,
+     "dur": 5.665853658536586,
+     "from": 8,
+     "durationInFrames": 170
+    },
+    {
+     "id": "s12_01",
+     "speaker": "narrator",
+     "tone": "whisper",
+     "audio": null,
+     "start": 6.595853658536586,
+     "dur": 3.226829268292683,
+     "from": 198,
+     "durationInFrames": 97
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 82,
+     "words": [
+      {
+       "text": "التفت...",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "وشاف",
+       "hl": false,
+       "at": 31
+      },
+      {
+       "text": "ظل",
+       "hl": true,
+       "at": 45
+      },
+      {
+       "text": "طويل",
+       "hl": false,
+       "at": 54
+      },
+      {
+       "text": "يمتد",
+       "hl": false,
+       "at": 68
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 82,
+     "to": 112,
+     "words": [
+      {
+       "text": "بين",
+       "hl": false,
+       "at": 82
+      },
+      {
+       "text": "النخل،",
+       "hl": false,
+       "at": 94
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 112,
+     "to": 188,
+     "words": [
+      {
+       "text": "ويقترب",
+       "hl": false,
+       "at": 112
+      },
+      {
+       "text": "منه",
+       "hl": false,
+       "at": 131
+      },
+      {
+       "text": "شويّة",
+       "hl": true,
+       "at": 143
+      },
+      {
+       "text": "شويّة.",
+       "hl": true,
+       "at": 159
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 198,
+     "to": 248,
+     "words": [
+      {
+       "text": "الفانوس",
+       "hl": false,
+       "at": 198
+      },
+      {
+       "text": "رجف",
+       "hl": false,
+       "at": 217
+      },
+      {
+       "text": "بإيده...",
+       "hl": false,
+       "at": 227
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 248,
+     "to": 305,
+     "words": [
+      {
+       "text": "وحتى",
+       "hl": false,
+       "at": 248
+      },
+      {
+       "text": "الحشرات",
+       "hl": true,
+       "at": 261
+      },
+      {
+       "text": "سكتت.",
+       "hl": true,
+       "at": 280
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_rustle",
+     "src": null,
+     "from": 32,
+     "volume": 0.8
+    },
+    {
+     "key": "sfx_drone",
+     "src": null,
+     "from": 8,
+     "volume": 0.6
+    },
+    {
+     "key": "sfx_heartbeat",
+     "src": null,
+     "from": 198,
+     "volume": 0.7
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.15
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "الهروب",
+   "imageDescription": "Dynamic action shot at night: Jasim running desperately toward the camera through the palm grove, face full of terror, dishdasha flying, palm fronds whipping past, his lantern falling from his hand behind him; far in the background a tiny warm light of a mud-brick house window. Motion and urgency, diagonal composition, his face in the upper-middle of the frame.",
+   "from": 3688,
+   "duration": 362,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "push-in",
+    "from": 1.08,
+    "to": 1.25,
+    "shake": 0.9
+   },
+   "fx": {
+    "fog": 0.7,
+    "grade": "night",
+    "lanterns": [
+     [
+      52,
+      40,
+      0.3
+     ],
+     [
+      70,
+      22,
+      0.15
+     ]
+    ],
+    "speedLines": true,
+    "palmSway": true
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s13_00",
+     "speaker": "narrator",
+     "tone": "fear",
+     "audio": null,
+     "start": 0.75,
+     "dur": 6.641463414634147,
+     "from": 23,
+     "durationInFrames": 199
+    },
+    {
+     "id": "s13_01",
+     "speaker": "narrator",
+     "tone": "tense",
+     "audio": null,
+     "start": 7.871463414634147,
+     "dur": 3.5646341463414637,
+     "from": 236,
+     "durationInFrames": 107
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 23,
+     "to": 87,
+     "words": [
+      {
+       "text": "وما",
+       "hl": false,
+       "at": 23
+      },
+      {
+       "text": "حسّ",
+       "hl": false,
+       "at": 35
+      },
+      {
+       "text": "بنفسه",
+       "hl": false,
+       "at": 47
+      },
+      {
+       "text": "إلا",
+       "hl": false,
+       "at": 63
+      },
+      {
+       "text": "وهو",
+       "hl": false,
+       "at": 75
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 87,
+     "to": 157,
+     "words": [
+      {
+       "text": "يركض!",
+       "hl": true,
+       "at": 87
+      },
+      {
+       "text": "والسعف",
+       "hl": false,
+       "at": 104
+      },
+      {
+       "text": "يضرب",
+       "hl": false,
+       "at": 123
+      },
+      {
+       "text": "بوجهه،",
+       "hl": false,
+       "at": 138
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 157,
+     "to": 232,
+     "words": [
+      {
+       "text": "والصوت",
+       "hl": false,
+       "at": 157
+      },
+      {
+       "text": "وراه",
+       "hl": false,
+       "at": 176
+      },
+      {
+       "text": "ما",
+       "hl": true,
+       "at": 191
+      },
+      {
+       "text": "يسكت...",
+       "hl": true,
+       "at": 200
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 236,
+     "to": 307,
+     "words": [
+      {
+       "text": "لحد",
+       "hl": false,
+       "at": 236
+      },
+      {
+       "text": "ما",
+       "hl": false,
+       "at": 251
+      },
+      {
+       "text": "شاف",
+       "hl": false,
+       "at": 263
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 278
+      },
+      {
+       "text": "بعيد",
+       "hl": false,
+       "at": 290
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 307,
+     "to": 354,
+     "words": [
+      {
+       "text": "ضوّة",
+       "hl": true,
+       "at": 307
+      },
+      {
+       "text": "بيت.",
+       "hl": false,
+       "at": 325
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_hit",
+     "src": null,
+     "from": 17,
+     "volume": 0.8
+    },
+    {
+     "key": "sfx_running",
+     "src": null,
+     "from": 23,
+     "volume": 0.8
+    },
+    {
+     "key": "sfx_lantern_drop",
+     "src": null,
+     "from": 68,
+     "volume": 0.6
+    },
+    {
+     "key": "sfx_running",
+     "src": null,
+     "from": 236,
+     "volume": 0.5
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "title": "باب الشايب",
+   "imageDescription": "Night, the old wooden door of a lonely mud-brick house at the edge of the palm grove has just opened: an old man with a long white beard holding a small oil lantern looks out with a shocked, curious face; Jasim stands at the doorstep exhausted and terrified, one hand still raised from knocking, breathing hard. Warm light spills from inside the house onto them. Both faces in the upper half of the frame.",
+   "from": 4050,
+   "duration": 637,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "drift",
+    "from": 1.1,
+    "to": 1.16,
+    "x": [
+     -2,
+     2
+    ]
+   },
+   "fx": {
+    "fog": 0.5,
+    "grade": "night",
+    "lanterns": [
+     [
+      66,
+      42,
+      0.5
+     ]
+    ],
+    "doorLight": true,
+    "breath": true
+   },
+   "captionPosition": "bottom",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s14_00",
+     "speaker": "narrator",
+     "tone": "tense",
+     "audio": null,
+     "start": 0.25,
+     "dur": 4.052439024390244,
+     "from": 8,
+     "durationInFrames": 122
+    },
+    {
+     "id": "s14_01",
+     "speaker": "jasim",
+     "tone": "fear",
+     "audio": null,
+     "start": 4.682439024390244,
+     "dur": 2.1012195121951223,
+     "from": 140,
+     "durationInFrames": 63
+    },
+    {
+     "id": "s14_02",
+     "speaker": "oldman",
+     "tone": "calm",
+     "audio": null,
+     "start": 7.863658536585366,
+     "dur": 3.076829268292683,
+     "from": 236,
+     "durationInFrames": 92
+    },
+    {
+     "id": "s14_03",
+     "speaker": "narrator",
+     "tone": "calm",
+     "audio": null,
+     "start": 11.52048780487805,
+     "dur": 3.7146341463414636,
+     "from": 346,
+     "durationInFrames": 111
+    },
+    {
+     "id": "s14_04",
+     "speaker": "oldman",
+     "tone": "tense",
+     "audio": null,
+     "start": 15.915121951219513,
+     "dur": 4.6902439024390254,
+     "from": 477,
+     "durationInFrames": 141
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 67,
+     "words": [
+      {
+       "text": "وصل",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "لباب",
+       "hl": false,
+       "at": 20
+      },
+      {
+       "text": "بيت",
+       "hl": false,
+       "at": 36
+      },
+      {
+       "text": "قديم،",
+       "hl": false,
+       "at": 49
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 67,
+     "to": 140,
+     "words": [
+      {
+       "text": "وصار",
+       "hl": false,
+       "at": 67
+      },
+      {
+       "text": "يدگ",
+       "hl": true,
+       "at": 83
+      },
+      {
+       "text": "بكل",
+       "hl": false,
+       "at": 95
+      },
+      {
+       "text": "قوّته.",
+       "hl": false,
+       "at": 108
+      }
+     ]
+    },
+    {
+     "speaker": "jasim",
+     "from": 140,
+     "to": 214,
+     "words": [
+      {
+       "text": "افتحوا!",
+       "hl": false,
+       "at": 140
+      },
+      {
+       "text": "الله",
+       "hl": false,
+       "at": 158
+      },
+      {
+       "text": "يخليكم",
+       "hl": false,
+       "at": 170
+      },
+      {
+       "text": "افتحوا!",
+       "hl": true,
+       "at": 186
+      }
+     ]
+    },
+    {
+     "speaker": "oldman",
+     "from": 236,
+     "to": 265,
+     "words": [
+      {
+       "text": "خير",
+       "hl": false,
+       "at": 236
+      },
+      {
+       "text": "يابه؟",
+       "hl": false,
+       "at": 248
+      }
+     ]
+    },
+    {
+     "speaker": "oldman",
+     "from": 265,
+     "to": 339,
+     "words": [
+      {
+       "text": "شبيك؟",
+       "hl": false,
+       "at": 265
+      },
+      {
+       "text": "كأنك",
+       "hl": false,
+       "at": 282
+      },
+      {
+       "text": "شايف",
+       "hl": false,
+       "at": 297
+      },
+      {
+       "text": "جنّي!",
+       "hl": true,
+       "at": 311
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 346,
+     "to": 407,
+     "words": [
+      {
+       "text": "حچاله",
+       "hl": false,
+       "at": 346
+      },
+      {
+       "text": "جاسم",
+       "hl": false,
+       "at": 362
+      },
+      {
+       "text": "اللي",
+       "hl": false,
+       "at": 375
+      },
+      {
+       "text": "صار...",
+       "hl": false,
+       "at": 389
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 407,
+     "to": 468,
+     "words": [
+      {
+       "text": "فتغيّر",
+       "hl": false,
+       "at": 407
+      },
+      {
+       "text": "وجه",
+       "hl": false,
+       "at": 425
+      },
+      {
+       "text": "الشايب.",
+       "hl": true,
+       "at": 437
+      }
+     ]
+    },
+    {
+     "speaker": "oldman",
+     "from": 477,
+     "to": 542,
+     "words": [
+      {
+       "text": "يمعود،",
+       "hl": false,
+       "at": 477
+      },
+      {
+       "text": "الحمد",
+       "hl": false,
+       "at": 495
+      },
+      {
+       "text": "لله",
+       "hl": false,
+       "at": 511
+      },
+      {
+       "text": "رجعت...",
+       "hl": true,
+       "at": 522
+      }
+     ]
+    },
+    {
+     "speaker": "oldman",
+     "from": 542,
+     "to": 629,
+     "words": [
+      {
+       "text": "هذا",
+       "hl": false,
+       "at": 542
+      },
+      {
+       "text": "الطريق",
+       "hl": false,
+       "at": 553
+      },
+      {
+       "text": "محد",
+       "hl": true,
+       "at": 571
+      },
+      {
+       "text": "يعبره",
+       "hl": false,
+       "at": 582
+      },
+      {
+       "text": "بالليل.",
+       "hl": false,
+       "at": 598
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_knock",
+     "src": null,
+     "from": 8,
+     "volume": 0.9
+    },
+    {
+     "key": "sfx_door_open",
+     "src": null,
+     "from": 212,
+     "volume": 0.7
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.3
+    },
+    {
+     "key": "amb_insects",
+     "src": null,
+     "volume": 0.15
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "title": "آثار الأقدام",
+   "imageDescription": "Morning in the same palm grove, soft golden sunlight through the fronds, mist burning off: Jasim and three village men in dishdashas and shemaghs stand around a spot on the dirt path, looking down in disbelief; on the ground a line of strange very long narrow footprints walks between the palms and then simply ends in the middle of the grove. Faces in the upper half, footprints clearly visible in the lower half.",
+   "from": 4687,
+   "duration": 372,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "pan-down",
+    "from": 1.12,
+    "to": 1.12,
+    "y": [
+     -4,
+     4
+    ]
+   },
+   "fx": {
+    "fog": 0.3,
+    "grade": "dawn",
+    "dust": 14
+   },
+   "captionPosition": "top",
+   "endCard": false,
+   "lines": [
+    {
+     "id": "s15_00",
+     "speaker": "narrator",
+     "tone": "calm",
+     "audio": null,
+     "start": 0.25,
+     "dur": 5.665853658536586,
+     "from": 8,
+     "durationInFrames": 170
+    },
+    {
+     "id": "s15_01",
+     "speaker": "narrator",
+     "tone": "tense",
+     "audio": null,
+     "start": 6.595853658536586,
+     "dur": 5.178048780487806,
+     "from": 198,
+     "durationInFrames": 155
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 56,
+     "words": [
+      {
+       "text": "وثاني",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "يوم",
+       "hl": false,
+       "at": 24
+      },
+      {
+       "text": "الصبح،",
+       "hl": true,
+       "at": 37
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 56,
+     "to": 126,
+     "words": [
+      {
+       "text": "رجع",
+       "hl": false,
+       "at": 56
+      },
+      {
+       "text": "ويّا",
+       "hl": false,
+       "at": 68
+      },
+      {
+       "text": "رجال",
+       "hl": false,
+       "at": 83
+      },
+      {
+       "text": "المنطقة...",
+       "hl": false,
+       "at": 97
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 126,
+     "to": 188,
+     "words": [
+      {
+       "text": "وما",
+       "hl": false,
+       "at": 126
+      },
+      {
+       "text": "لگوا",
+       "hl": false,
+       "at": 139
+      },
+      {
+       "text": "أي",
+       "hl": false,
+       "at": 153
+      },
+      {
+       "text": "أثر.",
+       "hl": true,
+       "at": 163
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 198,
+     "to": 265,
+     "words": [
+      {
+       "text": "بس",
+       "hl": false,
+       "at": 198
+      },
+      {
+       "text": "لگوا",
+       "hl": false,
+       "at": 207
+      },
+      {
+       "text": "آثار",
+       "hl": false,
+       "at": 220
+      },
+      {
+       "text": "أقدام",
+       "hl": true,
+       "at": 234
+      },
+      {
+       "text": "غريبة",
+       "hl": false,
+       "at": 250
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 265,
+     "to": 364,
+     "words": [
+      {
+       "text": "وطويلة...",
+       "hl": false,
+       "at": 265
+      },
+      {
+       "text": "تنتهي",
+       "hl": false,
+       "at": 290
+      },
+      {
+       "text": "فجأة",
+       "hl": true,
+       "at": 306
+      },
+      {
+       "text": "بنص",
+       "hl": false,
+       "at": 319
+      },
+      {
+       "text": "البستان.",
+       "hl": false,
+       "at": 331
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_hit",
+     "src": null,
+     "from": 258,
+     "volume": 0.45
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_morning",
+     "src": null,
+     "volume": 0.5
+    },
+    {
+     "key": "amb_water",
+     "src": null,
+     "volume": 0.25
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "title": "الخاتمة",
+   "imageDescription": "Sunset over the Shatt al-Arab with long rows of date palms in silhouette, orange and purple sky fading to deep blue at the top; Jasim, small, stands at the start of the palm-grove path looking at it, then turning away toward the village road. Far between the palms in the growing darkness, almost invisible, an unnaturally tall thin shadow stands watching.",
+   "from": 5059,
+   "duration": 574,
+   "image": null,
+   "clip": null,
+   "camera": {
+    "type": "pull-out",
+    "from": 1.2,
+    "to": 1
+   },
+   "fx": {
+    "fog": 0.6,
+    "grade": "sunset",
+    "fireflies": 8,
+    "eyes": {
+     "x": 74,
+     "y": 40,
+     "size": 0.6,
+     "appearAt": 465
+    }
+   },
+   "captionPosition": "top",
+   "endCard": true,
+   "lines": [
+    {
+     "id": "s16_00",
+     "speaker": "narrator",
+     "tone": "calm",
+     "audio": null,
+     "start": 0.25,
+     "dur": 6.641463414634147,
+     "from": 8,
+     "durationInFrames": 199
+    },
+    {
+     "id": "s16_01",
+     "speaker": "narrator",
+     "tone": "warm",
+     "audio": null,
+     "start": 7.571463414634147,
+     "dur": 6.153658536585367,
+     "from": 227,
+     "durationInFrames": 185
+    },
+    {
+     "id": "s16_02",
+     "speaker": "tantal",
+     "tone": "whisper",
+     "audio": null,
+     "start": 15.505121951219513,
+     "dur": 0.9378048780487805,
+     "from": 465,
+     "durationInFrames": 28
+    }
+   ],
+   "captions": [
+    {
+     "speaker": "narrator",
+     "from": 8,
+     "to": 60,
+     "words": [
+      {
+       "text": "ومن",
+       "hl": false,
+       "at": 8
+      },
+      {
+       "text": "ذاك",
+       "hl": false,
+       "at": 21
+      },
+      {
+       "text": "اليوم...",
+       "hl": false,
+       "at": 34
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 60,
+     "to": 123,
+     "words": [
+      {
+       "text": "جاسم",
+       "hl": false,
+       "at": 60
+      },
+      {
+       "text": "ما",
+       "hl": false,
+       "at": 76
+      },
+      {
+       "text": "عاد",
+       "hl": false,
+       "at": 86
+      },
+      {
+       "text": "مرّ",
+       "hl": false,
+       "at": 99
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 112
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 123,
+     "to": 217,
+     "words": [
+      {
+       "text": "ذاك",
+       "hl": false,
+       "at": 123
+      },
+      {
+       "text": "الطريق",
+       "hl": false,
+       "at": 136
+      },
+      {
+       "text": "بعد",
+       "hl": false,
+       "at": 157
+      },
+      {
+       "text": "غروب",
+       "hl": true,
+       "at": 170
+      },
+      {
+       "text": "الشمس.",
+       "hl": true,
+       "at": 186
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 227,
+     "to": 302,
+     "words": [
+      {
+       "text": "وبقت",
+       "hl": false,
+       "at": 227
+      },
+      {
+       "text": "حكاية",
+       "hl": false,
+       "at": 240
+      },
+      {
+       "text": "الطنطل",
+       "hl": true,
+       "at": 255
+      },
+      {
+       "text": "من",
+       "hl": false,
+       "at": 272
+      },
+      {
+       "text": "الحكايات",
+       "hl": false,
+       "at": 281
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 302,
+     "to": 373,
+     "words": [
+      {
+       "text": "اللي",
+       "hl": false,
+       "at": 302
+      },
+      {
+       "text": "يتناقلوها",
+       "hl": false,
+       "at": 315
+      },
+      {
+       "text": "أهل",
+       "hl": false,
+       "at": 339
+      },
+      {
+       "text": "البصرة...",
+       "hl": false,
+       "at": 350
+      }
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "from": 373,
+     "to": 422,
+     "words": [
+      {
+       "text": "جيلاً",
+       "hl": true,
+       "at": 373
+      },
+      {
+       "text": "بعد",
+       "hl": true,
+       "at": 388
+      },
+      {
+       "text": "جيل.",
+       "hl": true,
+       "at": 399
+      }
+     ]
+    },
+    {
+     "speaker": "tantal",
+     "from": 465,
+     "to": 504,
+     "words": [
+      {
+       "text": "جاسم......",
+       "hl": false,
+       "at": 465
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "key": "sfx_whisper",
+     "src": null,
+     "from": 456,
+     "volume": 0.5
+    }
+   ],
+   "ambience": [
+    {
+     "key": "amb_river",
+     "src": null,
+     "volume": 0.4
+    },
+    {
+     "key": "amb_wind",
+     "src": null,
+     "volume": 0.35
+    }
+   ]
+  }
+ ]
+}

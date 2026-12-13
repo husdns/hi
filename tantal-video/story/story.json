@@ -1,0 +1,1206 @@
+{
+  "title": "الطنطل.. رعب بساتين البصرة",
+  "subtitle": "الطنطل.. لا تمشي وحدك ببساتين البصرة",
+  "disclaimer": "حكاية شعبية بصراوية متوارثة.. وليست واقعة تاريخية مثبتة",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "style": "2D hand-painted cartoon illustration in the style of classic Arabic folk-tale animation: clean confident outlines, expressive readable faces, soft painterly shading, rich cinematic composition, vertical 9:16 frame. Setting: old Basra in southern Iraq — dense date palm groves, the Shatt al-Arab river, narrow irrigation canals, mud-brick houses with wooden doors. Night palette: deep blue darkness, drifting low fog, warm yellow kerosene-lantern light as the only warm color. Folk-horror mood, mysterious rather than gory. No text, no letters, no watermark, no logo.",
+  "characters": {
+    "jasim": {
+      "name": "جاسم",
+      "prompt": "Jasim, an Iraqi man from Basra, about 35 years old, slim build, warm brown skin, short neat black beard and mustache, thick eyebrows, expressive brown eyes. Wears an off-white long dishdasha, a dark brown wool bisht cloak over his shoulders, and a red-and-white checkered shemagh wrapped around his head with a black agal. Carries an old brass kerosene lantern. Full-body character turnaround sheet: front view, three-quarter view, side view, plus a row of facial expressions (calm, smiling, suspicious, frightened, terrified). Plain light grey background."
+    },
+    "abboud": {
+      "name": "عبّود",
+      "prompt": "Abboud, Jasim's friend, an Iraqi man about 40, heavier build, round friendly face, short grey-black beard, wears a grey dishdasha and a black-and-white checkered shemagh with black agal. Full-body character turnaround sheet: front, three-quarter, side, plus expressions (laughing, worried, warning). Plain light grey background."
+    },
+    "oldman": {
+      "name": "الشايب",
+      "prompt": "An old Iraqi village man from Basra, about 75, long white beard, deep kind wrinkles, slightly bent back, wears a dark brown dishdasha, a black abaya cloak, and a white shemagh with black agal. Holds a small oil lantern. Full-body character turnaround sheet: front, three-quarter, side, plus expressions (curious, shocked, grave, relieved). Plain light grey background."
+    },
+    "father": {
+      "name": "أبو جاسم",
+      "prompt": "Jasim's father, an Iraqi man about 55, clearly resembles Jasim (same eyes and eyebrows), grey-streaked beard, weathered face, brown dishdasha, red-and-white shemagh with black agal. Full-body character turnaround sheet: front, three-quarter, side, plus expressions (storytelling, serious warning, gentle). Plain light grey background."
+    },
+    "young_jasim": {
+      "name": "جاسم الصغير",
+      "prompt": "Jasim as a boy of 8, same eyes and eyebrows as adult Jasim, short black hair, small white dishdasha. Full-body character sheet: front, three-quarter, side, plus expressions (curious, scared, wide-eyed). Plain light grey background."
+    },
+    "tantal": {
+      "name": "الطنطل",
+      "prompt": "The Tantal, a creature of southern Iraqi folklore: an impossibly tall gaunt humanoid figure about four meters tall, unnaturally long thin limbs, very long bony fingers, body draped in ragged dark cloth and hanging dried palm fibers that sway like hair, face always hidden in deep shadow except two faint pale glowing eyes. Silhouette-first design, mysterious, never gory. Character sheet: full-body front, side, and a close-up of the shadowed head with glowing eyes. Plain dark grey background."
+    }
+  },
+  "voices": {
+    "narrator": {
+      "label": "الراوي"
+    },
+    "jasim": {
+      "label": "جاسم"
+    },
+    "abboud": {
+      "label": "عبّود"
+    },
+    "oldman": {
+      "label": "الشايب"
+    },
+    "father": {
+      "label": "أبو جاسم"
+    },
+    "tantal": {
+      "label": "؟"
+    }
+  },
+  "sfxLibrary": {
+    "amb_river": {
+      "prompt": "wide river at night, soft water lapping on a muddy bank, distant cold wind, calm loopable ambience",
+      "duration": 20,
+      "loop": true
+    },
+    "amb_wind": {
+      "prompt": "cold night wind blowing through date palm fronds, soft rustling leaves, loopable ambience",
+      "duration": 20,
+      "loop": true
+    },
+    "amb_insects": {
+      "prompt": "night crickets and insects chirping in a quiet rural palm grove, loopable ambience",
+      "duration": 20,
+      "loop": true
+    },
+    "amb_water": {
+      "prompt": "small irrigation stream flowing gently and trickling between palm trees at night, loopable",
+      "duration": 20,
+      "loop": true
+    },
+    "amb_interior": {
+      "prompt": "cozy mud-brick house interior at night, small coal heater crackling, tea glasses clinking softly, muffled wind outside",
+      "duration": 15,
+      "loop": true
+    },
+    "amb_fire": {
+      "prompt": "crackling outdoor campfire at night, gentle",
+      "duration": 15,
+      "loop": true
+    },
+    "amb_morning": {
+      "prompt": "early morning in a palm grove, birds singing, a rooster crowing in the distance, light breeze",
+      "duration": 15,
+      "loop": true
+    },
+    "sfx_title": {
+      "prompt": "dark cinematic horror title hit, deep boom with eerie metallic shimmer tail",
+      "duration": 4
+    },
+    "sfx_hit": {
+      "prompt": "deep cinematic horror impact hit, low boom with short reverse whoosh before it",
+      "duration": 3
+    },
+    "sfx_drone": {
+      "prompt": "low ominous horror drone, dark sub bass rumble slowly building tension",
+      "duration": 10
+    },
+    "sfx_steps_walk": {
+      "prompt": "slow footsteps of one man walking on a dry dirt path, close",
+      "duration": 6
+    },
+    "sfx_steps_behind": {
+      "prompt": "heavy slow footsteps on dirt somewhere behind the listener, eerie, slightly echoing",
+      "duration": 5
+    },
+    "sfx_steps_stop": {
+      "prompt": "footsteps on dirt that stop abruptly, followed by silence",
+      "duration": 3
+    },
+    "sfx_rustle": {
+      "prompt": "sudden rustle of palm fronds in darkness, something large moving",
+      "duration": 2
+    },
+    "sfx_owl": {
+      "prompt": "distant owl hooting at night, lonely",
+      "duration": 3
+    },
+    "sfx_whisper": {
+      "prompt": "distant eerie breathy whisper echoing between trees, unintelligible",
+      "duration": 4
+    },
+    "sfx_heartbeat": {
+      "prompt": "tense human heartbeat, starting slow then speeding up",
+      "duration": 6
+    },
+    "sfx_running": {
+      "prompt": "man running fast on a dirt path, heavy panting, palm fronds brushing past",
+      "duration": 6
+    },
+    "sfx_lantern_drop": {
+      "prompt": "old metal kerosene lantern dropped on dirt, glass rattle",
+      "duration": 2
+    },
+    "sfx_knock": {
+      "prompt": "frantic loud knocking with a fist on an old wooden door",
+      "duration": 3
+    },
+    "sfx_door_open": {
+      "prompt": "old heavy wooden door creaking open slowly",
+      "duration": 3
+    },
+    "music_bed": {
+      "kind": "music",
+      "prompt": "slow mysterious dark ambient score for an Iraqi folk-horror tale: sparse Arabic oud phrases, breathy ney flute, low sustained strings, soft frame drum heartbeat in tense parts, minimal and haunting, no vocals",
+      "duration": 180
+    }
+  },
+  "music": {
+    "key": "music_bed",
+    "volume": 0.22,
+    "duckTo": 0.09
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "المقدمة — شط العرب بالليل",
+      "image": "Wide aerial establishing shot at night over the Shatt al-Arab river in old Basra: endless silhouettes of date palm groves on both banks, thin irrigation canals shining in moonlight, a few mud-brick houses with tiny yellow lantern lights far away, thick fog drifting low over the water, deep blue sky with a pale crescent moon. No people.",
+      "characters": [],
+      "camera": {
+        "type": "push-in",
+        "from": 1.0,
+        "to": 1.18
+      },
+      "fx": {
+        "fog": 0.9,
+        "fireflies": 12,
+        "grade": "night",
+        "lanterns": [
+          [
+            22,
+            62,
+            0.25
+          ],
+          [
+            71,
+            58,
+            0.2
+          ]
+        ]
+      },
+      "ambience": [
+        [
+          "amb_river",
+          0.5
+        ],
+        [
+          "amb_wind",
+          0.35
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_owl",
+          "at": "line:1",
+          "volume": 0.4
+        },
+        {
+          "key": "sfx_hit",
+          "at": "line:2-0.2",
+          "volume": 0.7
+        }
+      ],
+      "captionPosition": "bottom",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "calm",
+          "text": "يگولون بأهل **البصرة**... مو كلشي تشوفه بالليل يكون **إنسان**."
+        },
+        {
+          "speaker": "narrator",
+          "tone": "tense",
+          "text": "وأكو شي، إذا شافك ببساتين **النخيل**... لا تركض وراه، ولا تنادي عليه.",
+          "pauseBefore": 0.5
+        },
+        {
+          "speaker": "narrator",
+          "tone": "whisper",
+          "text": "يسمّوه... **الطنطل**.",
+          "pauseBefore": 0.9,
+          "tts": "[whispers] يسمّوه... الطنطل."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "العنوان",
+      "image": "Moody vertical title-card background: a single long dark path between two rows of tall date palms disappearing into fog at night, an extremely tall thin shadow stretched across the path from somewhere off-screen, lantern light glowing faintly at the bottom of the frame. Leave large empty dark area in the upper middle for a title. No text.",
+      "characters": [],
+      "camera": {
+        "type": "pull-out",
+        "from": 1.15,
+        "to": 1.0
+      },
+      "fx": {
+        "fog": 1.0,
+        "grade": "night",
+        "titleCard": true,
+        "lanterns": [
+          [
+            50,
+            88,
+            0.3
+          ]
+        ]
+      },
+      "ambience": [
+        [
+          "amb_wind",
+          0.4
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_title",
+          "at": 0.1,
+          "volume": 0.9
+        }
+      ],
+      "captionPosition": "bottom",
+      "minDuration": 4.5,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "calm",
+          "text": "حكاية من **حكايات** البصرة القديمة... يتناقلوها الأجداد.",
+          "pauseBefore": 1.4
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "جاسم عند صديقه",
+      "image": "Warm interior of an old Basra mud-brick house at night in winter: Jasim and his friend Abboud sit on a woven floor mat with cushions, laughing together, small tulip-shaped Iraqi tea glasses (istikan) on a brass tray, a glowing coal heater between them, a lantern hanging on the wall, wooden window shutters with blue night outside. Medium-wide shot, both faces clearly visible in the upper half of the frame.",
+      "characters": [
+        "jasim",
+        "abboud"
+      ],
+      "camera": {
+        "type": "drift",
+        "from": 1.08,
+        "to": 1.14,
+        "x": [
+          -2,
+          2
+        ]
+      },
+      "fx": {
+        "fog": 0,
+        "grade": "warm-interior",
+        "lanterns": [
+          [
+            78,
+            30,
+            0.35
+          ]
+        ],
+        "dust": 18
+      },
+      "ambience": [
+        [
+          "amb_interior",
+          0.5
+        ]
+      ],
+      "sfx": [],
+      "captionPosition": "bottom",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "warm",
+          "text": "چان أكو رجّال اسمه **جاسم**، ساكن ببيت طين بالبصرة القديمة."
+        },
+        {
+          "speaker": "narrator",
+          "tone": "warm",
+          "text": "بليلة **شتوية**، راح يزور صديقه عبّود، وطوّلوا بالسوالف والچاي.",
+          "pauseBefore": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "التحذير عند الباب",
+      "image": "Night, the wooden door of Abboud's mud-brick house opening onto a narrow dark alley; Abboud stands in the doorway holding a lantern with a worried warning expression, Jasim already outside wrapped in his bisht, smiling confidently and waving his hand dismissively, holding his own brass lantern. Cold blue night, breath vapor visible, palm tops visible over the wall in the distance. Faces in the upper-middle of the frame.",
+      "characters": [
+        "jasim",
+        "abboud"
+      ],
+      "camera": {
+        "type": "pan-left",
+        "from": 1.12,
+        "to": 1.12,
+        "x": [
+          3,
+          -3
+        ]
+      },
+      "fx": {
+        "fog": 0.4,
+        "grade": "night",
+        "lanterns": [
+          [
+            30,
+            45,
+            0.35
+          ],
+          [
+            68,
+            50,
+            0.3
+          ]
+        ],
+        "breath": true
+      },
+      "ambience": [
+        [
+          "amb_wind",
+          0.45
+        ],
+        [
+          "amb_insects",
+          0.2
+        ]
+      ],
+      "sfx": [],
+      "captionPosition": "bottom",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "calm",
+          "text": "ولمّا گام يرجع، چان الليل نازل... والبرد **يگصّ العظم**."
+        },
+        {
+          "speaker": "abboud",
+          "tone": "tense",
+          "text": "جاسم.. لا تاخذ طريق **البساتين**.",
+          "pauseBefore": 0.3
+        },
+        {
+          "speaker": "jasim",
+          "tone": "warm",
+          "text": "هذا **أقصر** طريق.. ربع ساعة وآني بالبيت!",
+          "pauseBefore": 0.2,
+          "tts": "[laughs] هذا أقصر طريق.. ربع ساعة وآني بالبيت!"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "دخول البستان",
+      "image": "Jasim walking alone on a narrow dirt path deep inside a dense date palm grove at night, holding his brass lantern up, its warm yellow light falling on palm trunks; a small irrigation canal runs beside the path reflecting the light; fog low on the ground; dark palm fronds overhead framing the top. Jasim small in the lower third, seen from behind at three-quarter angle.",
+      "characters": [
+        "jasim"
+      ],
+      "camera": {
+        "type": "push-in",
+        "from": 1.0,
+        "to": 1.15
+      },
+      "fx": {
+        "fog": 0.8,
+        "fireflies": 10,
+        "grade": "night",
+        "lanterns": [
+          [
+            46,
+            66,
+            0.45
+          ]
+        ],
+        "palmSway": true
+      },
+      "ambience": [
+        [
+          "amb_water",
+          0.45
+        ],
+        [
+          "amb_insects",
+          0.4
+        ],
+        [
+          "amb_wind",
+          0.3
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_steps_walk",
+          "at": "line:0",
+          "volume": 0.5
+        }
+      ],
+      "captionPosition": "top",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "calm",
+          "text": "شال **فانوسه**، ودخل بين النخل... وعلى جنب الطريق ساقية ماي تمشي بهدوء."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "الخطوات",
+      "image": "Close dramatic shot at night in the palm grove: Jasim has stopped and turned his head sharply back over his shoulder, eyes wide and suspicious, lantern raised; behind him the empty dirt path vanishes into fog and darkness between palm trunks. His face lit by the lantern in the upper half of the frame.",
+      "characters": [
+        "jasim"
+      ],
+      "camera": {
+        "type": "push-in",
+        "from": 1.05,
+        "to": 1.25
+      },
+      "fx": {
+        "fog": 0.9,
+        "grade": "night",
+        "lanterns": [
+          [
+            58,
+            40,
+            0.45
+          ]
+        ],
+        "flicker": 0.4,
+        "palmSway": true
+      },
+      "ambience": [
+        [
+          "amb_insects",
+          0.3
+        ],
+        [
+          "amb_wind",
+          0.3
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_steps_behind",
+          "at": "line:0",
+          "volume": 0.8
+        },
+        {
+          "key": "sfx_steps_stop",
+          "at": "line:1-0.6",
+          "volume": 0.7
+        },
+        {
+          "key": "sfx_drone",
+          "at": "line:1",
+          "volume": 0.45
+        }
+      ],
+      "captionPosition": "bottom",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "tense",
+          "text": "وفجأة... سمع صوت **خطوات** وراه."
+        },
+        {
+          "speaker": "narrator",
+          "tone": "tense",
+          "text": "التفت... **ماكو أحد**.",
+          "pauseBefore": 0.9
+        },
+        {
+          "speaker": "jasim",
+          "tone": "fear",
+          "text": "منو؟... منو **هناك**؟",
+          "pauseBefore": 0.4,
+          "tts": "[nervous] منو؟... منو هناك؟"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "خطوة بخطوة",
+      "image": "Low angle close-up at ground level on the dirt path at night: Jasim's sandaled feet and the bottom of his dishdasha mid-step in the lantern light; behind him, further back in the fog, a second set of fresh footprints in the dirt that are far too long and narrow to be human. Moody blue and yellow light.",
+      "characters": [
+        "jasim"
+      ],
+      "camera": {
+        "type": "pan-up",
+        "from": 1.12,
+        "to": 1.12,
+        "y": [
+          3,
+          -3
+        ]
+      },
+      "fx": {
+        "fog": 0.9,
+        "grade": "night",
+        "lanterns": [
+          [
+            40,
+            30,
+            0.35
+          ]
+        ]
+      },
+      "ambience": [
+        [
+          "amb_insects",
+          0.25
+        ],
+        [
+          "amb_wind",
+          0.3
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_steps_walk",
+          "at": "line:0",
+          "volume": 0.5
+        },
+        {
+          "key": "sfx_steps_behind",
+          "at": "line:0+0.5",
+          "volume": 0.6
+        },
+        {
+          "key": "sfx_steps_stop",
+          "at": "line:0+3.2",
+          "volume": 0.7
+        }
+      ],
+      "captionPosition": "top",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "whisper",
+          "text": "رجع يمشي... ورجعت الخطوات وياه. وكل ما يوگف... **توگف** وياه.",
+          "tts": "[whispers] رجع يمشي... ورجعت الخطوات وياه. وكل ما يوگف... توگف وياه."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "الرجّال الواگف",
+      "image": "Wide shot at night in the palm grove from behind Jasim's shoulder (Jasim in the lower foreground, lantern raised): far away between the palm trunks, half-hidden in fog, stands a tall dark motionless human-like silhouette, details invisible, could almost be a man. Ambiguous and unsettling, the figure small in frame.",
+      "characters": [
+        "jasim",
+        "tantal"
+      ],
+      "camera": {
+        "type": "push-in",
+        "from": 1.0,
+        "to": 1.2,
+        "focus": [
+          62,
+          38
+        ]
+      },
+      "fx": {
+        "fog": 1.0,
+        "grade": "night",
+        "lanterns": [
+          [
+            30,
+            78,
+            0.4
+          ]
+        ],
+        "palmSway": true
+      },
+      "ambience": [
+        [
+          "amb_wind",
+          0.35
+        ],
+        [
+          "amb_insects",
+          0.15
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_drone",
+          "at": "line:0",
+          "volume": 0.35
+        },
+        {
+          "key": "sfx_hit",
+          "at": "line:2-0.3",
+          "volume": 0.5
+        }
+      ],
+      "captionPosition": "top",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "tense",
+          "text": "بعد شويّة، شاف بين النخل **رجّال** واگف... طويل وساكت."
+        },
+        {
+          "speaker": "jasim",
+          "tone": "warm",
+          "text": "ها **خوية**... شتسوّي بهالوقت؟",
+          "pauseBefore": 0.4
+        },
+        {
+          "speaker": "narrator",
+          "tone": "whisper",
+          "text": "بس الغريب... **ما ردّ**.",
+          "pauseBefore": 1.3
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "نفس الوگفة",
+      "image": "Night in the palm grove, Jasim frozen mid-step with a shocked face, lantern trembling; directly AHEAD of him on the path, closer now, the same tall dark silhouette stands perfectly still between two palm trunks — it is clearly far taller than a man, its head reaching the lower palm fronds, body wrapped in ragged dark cloth and hanging palm fibers, face hidden in shadow. Its long shadow stretches across the path toward Jasim.",
+      "characters": [
+        "jasim",
+        "tantal"
+      ],
+      "camera": {
+        "type": "pan-up",
+        "from": 1.15,
+        "to": 1.15,
+        "y": [
+          4,
+          -4
+        ]
+      },
+      "fx": {
+        "fog": 0.9,
+        "grade": "night",
+        "lanterns": [
+          [
+            34,
+            70,
+            0.4
+          ]
+        ],
+        "flicker": 0.5,
+        "darkPulse": true,
+        "palmSway": true
+      },
+      "ambience": [
+        [
+          "amb_wind",
+          0.3
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_hit",
+          "at": "line:0+1.2",
+          "volume": 0.8
+        },
+        {
+          "key": "sfx_heartbeat",
+          "at": "line:1",
+          "volume": 0.6
+        }
+      ],
+      "captionPosition": "bottom",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "tense",
+          "text": "كمّل طريقه... وإذا نفس **الرجّال** واگف گدّامه!"
+        },
+        {
+          "speaker": "narrator",
+          "tone": "fear",
+          "text": "ما تحرّك من مكانه **أبد**... وطوله **مو طبيعي**.",
+          "pauseBefore": 0.6
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "كلام الأب",
+      "image": "Warm flashback memory scene: years ago, a young boy (young Jasim) sits wrapped in a blanket beside his father around a small outdoor fire in a mud-brick courtyard at night, palm trees silhouetted behind the wall; the father leans toward the boy, raising one finger in a serious warning while telling a story; the boy listens wide-eyed. Soft sepia-tinted warm light, nostalgic. Faces in the upper half of the frame.",
+      "characters": [
+        "father",
+        "young_jasim"
+      ],
+      "camera": {
+        "type": "drift",
+        "from": 1.06,
+        "to": 1.14,
+        "x": [
+          2,
+          -2
+        ]
+      },
+      "fx": {
+        "fog": 0.2,
+        "grade": "flashback",
+        "lanterns": [
+          [
+            50,
+            72,
+            0.5
+          ]
+        ],
+        "embers": 22
+      },
+      "ambience": [
+        [
+          "amb_fire",
+          0.45
+        ]
+      ],
+      "sfx": [],
+      "captionPosition": "bottom",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "tense",
+          "text": "دگ گلبه، وتذكّر كلام **أبوه** من چان زغيّر:"
+        },
+        {
+          "speaker": "father",
+          "tone": "calm",
+          "text": "إذا شفت شي طويل بين النخل، **لا تركض** وراه.. ولا تجاوبه إذا **ناداك**.",
+          "pauseBefore": 0.4
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "الصوت يناديه",
+      "image": "Extreme close-up of Jasim's terrified face at night, lit from below by his lantern, sweat on his forehead, eyes turned sideways toward the darkness; in the dark palm fronds behind him, barely visible, two faint pale glowing points like eyes. Strong blue shadows, the frame tilted slightly (dutch angle).",
+      "characters": [
+        "jasim",
+        "tantal"
+      ],
+      "camera": {
+        "type": "push-in",
+        "from": 1.1,
+        "to": 1.3,
+        "shake": 0.3
+      },
+      "fx": {
+        "fog": 0.6,
+        "grade": "night",
+        "lanterns": [
+          [
+            50,
+            85,
+            0.45
+          ]
+        ],
+        "flicker": 0.7,
+        "eyes": {
+          "x": 80,
+          "y": 22,
+          "size": 1.0,
+          "appearAt": "line:1"
+        }
+      },
+      "ambience": [
+        [
+          "amb_wind",
+          0.2
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_whisper",
+          "at": "line:1-0.4",
+          "volume": 0.6
+        },
+        {
+          "key": "sfx_drone",
+          "at": "line:1",
+          "volume": 0.5
+        }
+      ],
+      "captionPosition": "bottom",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "whisper",
+          "text": "وبهاللحظة... سمع **صوت** يناديه باسمه.",
+          "pauseBefore": 0.3,
+          "tts": "[whispers] وبهاللحظة... سمع صوت يناديه باسمه."
+        },
+        {
+          "speaker": "tantal",
+          "tone": "whisper",
+          "text": "**جاسم**...... **جاسم**......",
+          "pauseBefore": 1.1,
+          "tts": "[whispers] جاسم...... جاسم......"
+        },
+        {
+          "speaker": "narrator",
+          "tone": "fear",
+          "text": "صوت يشبه صوت واحد يعرفه... بس **مو هو**.",
+          "pauseBefore": 0.7
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "title": "الظل",
+      "image": "Night, palm grove, from a low angle behind Jasim (small, lower left, holding his flickering lantern): an enormous long thin shadow stretches across the ground and climbs over the palm trunks toward him; at the edge of the lantern light, a single impossibly long bony hand with very long fingers reaches out from behind a palm trunk; above, among the fronds, the pale glowing eyes of the Tantal in total darkness. The creature itself is NOT fully shown.",
+      "characters": [
+        "jasim",
+        "tantal"
+      ],
+      "camera": {
+        "type": "push-in",
+        "from": 1.0,
+        "to": 1.22,
+        "focus": [
+          60,
+          35
+        ],
+        "shake": 0.5
+      },
+      "fx": {
+        "fog": 1.0,
+        "grade": "night",
+        "lanterns": [
+          [
+            26,
+            80,
+            0.4
+          ]
+        ],
+        "flicker": 1.0,
+        "darkPulse": true,
+        "eyes": {
+          "x": 62,
+          "y": 18,
+          "size": 1.2,
+          "appearAt": "line:0+1.0"
+        },
+        "palmSway": true
+      },
+      "ambience": [
+        [
+          "amb_wind",
+          0.15
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_rustle",
+          "at": "line:0+0.8",
+          "volume": 0.8
+        },
+        {
+          "key": "sfx_drone",
+          "at": "line:0",
+          "volume": 0.6
+        },
+        {
+          "key": "sfx_heartbeat",
+          "at": "line:1",
+          "volume": 0.7
+        }
+      ],
+      "captionPosition": "bottom",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "fear",
+          "text": "التفت... وشاف **ظل** طويل يمتد بين النخل، ويقترب منه **شويّة شويّة**."
+        },
+        {
+          "speaker": "narrator",
+          "tone": "whisper",
+          "text": "الفانوس رجف بإيده... وحتى **الحشرات سكتت**.",
+          "pauseBefore": 0.5,
+          "tts": "[whispers] الفانوس رجف بإيده... وحتى الحشرات سكتت."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "title": "الهروب",
+      "image": "Dynamic action shot at night: Jasim running desperately toward the camera through the palm grove, face full of terror, dishdasha flying, palm fronds whipping past, his lantern falling from his hand behind him; far in the background a tiny warm light of a mud-brick house window. Motion and urgency, diagonal composition, his face in the upper-middle of the frame.",
+      "characters": [
+        "jasim"
+      ],
+      "camera": {
+        "type": "push-in",
+        "from": 1.08,
+        "to": 1.25,
+        "shake": 0.9
+      },
+      "fx": {
+        "fog": 0.7,
+        "grade": "night",
+        "lanterns": [
+          [
+            52,
+            40,
+            0.3
+          ],
+          [
+            70,
+            22,
+            0.15
+          ]
+        ],
+        "speedLines": true,
+        "palmSway": true
+      },
+      "ambience": [
+        [
+          "amb_wind",
+          0.4
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_hit",
+          "at": "line:0-0.2",
+          "volume": 0.8
+        },
+        {
+          "key": "sfx_running",
+          "at": "line:0",
+          "volume": 0.8
+        },
+        {
+          "key": "sfx_lantern_drop",
+          "at": "line:0+1.5",
+          "volume": 0.6
+        },
+        {
+          "key": "sfx_running",
+          "at": "line:1",
+          "volume": 0.5
+        }
+      ],
+      "captionPosition": "bottom",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "fear",
+          "text": "وما حسّ بنفسه إلا وهو **يركض**! والسعف يضرب بوجهه، والصوت وراه **ما يسكت**...",
+          "pauseBefore": 0.5
+        },
+        {
+          "speaker": "narrator",
+          "tone": "tense",
+          "text": "لحد ما شاف من بعيد **ضوّة** بيت.",
+          "pauseBefore": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "title": "باب الشايب",
+      "image": "Night, the old wooden door of a lonely mud-brick house at the edge of the palm grove has just opened: an old man with a long white beard holding a small oil lantern looks out with a shocked, curious face; Jasim stands at the doorstep exhausted and terrified, one hand still raised from knocking, breathing hard. Warm light spills from inside the house onto them. Both faces in the upper half of the frame.",
+      "characters": [
+        "jasim",
+        "oldman"
+      ],
+      "camera": {
+        "type": "drift",
+        "from": 1.1,
+        "to": 1.16,
+        "x": [
+          -2,
+          2
+        ]
+      },
+      "fx": {
+        "fog": 0.5,
+        "grade": "night",
+        "lanterns": [
+          [
+            66,
+            42,
+            0.5
+          ]
+        ],
+        "doorLight": true,
+        "breath": true
+      },
+      "ambience": [
+        [
+          "amb_wind",
+          0.3
+        ],
+        [
+          "amb_insects",
+          0.15
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_knock",
+          "at": "line:0",
+          "volume": 0.9
+        },
+        {
+          "key": "sfx_door_open",
+          "at": "line:2-0.8",
+          "volume": 0.7
+        }
+      ],
+      "captionPosition": "bottom",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "tense",
+          "text": "وصل لباب بيت قديم، وصار **يدگ** بكل قوّته."
+        },
+        {
+          "speaker": "jasim",
+          "tone": "fear",
+          "text": "افتحوا! الله يخليكم **افتحوا**!",
+          "pauseBefore": 0.2,
+          "tts": "[shouting] افتحوا! الله يخليكم افتحوا!"
+        },
+        {
+          "speaker": "oldman",
+          "tone": "calm",
+          "text": "خير يابه؟ شبيك؟ كأنك شايف **جنّي**!",
+          "pauseBefore": 0.9
+        },
+        {
+          "speaker": "narrator",
+          "tone": "calm",
+          "text": "حچاله جاسم اللي صار... فتغيّر وجه **الشايب**.",
+          "pauseBefore": 0.4
+        },
+        {
+          "speaker": "oldman",
+          "tone": "tense",
+          "text": "يمعود، الحمد لله **رجعت**... هذا الطريق **محد** يعبره بالليل.",
+          "pauseBefore": 0.5
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "title": "آثار الأقدام",
+      "image": "Morning in the same palm grove, soft golden sunlight through the fronds, mist burning off: Jasim and three village men in dishdashas and shemaghs stand around a spot on the dirt path, looking down in disbelief; on the ground a line of strange very long narrow footprints walks between the palms and then simply ends in the middle of the grove. Faces in the upper half, footprints clearly visible in the lower half.",
+      "characters": [
+        "jasim",
+        "oldman"
+      ],
+      "camera": {
+        "type": "pan-down",
+        "from": 1.12,
+        "to": 1.12,
+        "y": [
+          -4,
+          4
+        ]
+      },
+      "fx": {
+        "fog": 0.3,
+        "grade": "dawn",
+        "dust": 14
+      },
+      "ambience": [
+        [
+          "amb_morning",
+          0.5
+        ],
+        [
+          "amb_water",
+          0.25
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_hit",
+          "at": "line:1+2.0",
+          "volume": 0.45
+        }
+      ],
+      "captionPosition": "top",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "calm",
+          "text": "وثاني يوم **الصبح**، رجع ويّا رجال المنطقة... وما لگوا أي **أثر**."
+        },
+        {
+          "speaker": "narrator",
+          "tone": "tense",
+          "text": "بس لگوا آثار **أقدام** غريبة وطويلة... تنتهي **فجأة** بنص البستان.",
+          "pauseBefore": 0.5
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "title": "الخاتمة",
+      "image": "Sunset over the Shatt al-Arab with long rows of date palms in silhouette, orange and purple sky fading to deep blue at the top; Jasim, small, stands at the start of the palm-grove path looking at it, then turning away toward the village road. Far between the palms in the growing darkness, almost invisible, an unnaturally tall thin shadow stands watching.",
+      "characters": [
+        "jasim",
+        "tantal"
+      ],
+      "camera": {
+        "type": "pull-out",
+        "from": 1.2,
+        "to": 1.0
+      },
+      "fx": {
+        "fog": 0.6,
+        "grade": "sunset",
+        "fireflies": 8,
+        "eyes": {
+          "x": 74,
+          "y": 40,
+          "size": 0.6,
+          "appearAt": "line:2"
+        }
+      },
+      "ambience": [
+        [
+          "amb_river",
+          0.4
+        ],
+        [
+          "amb_wind",
+          0.35
+        ]
+      ],
+      "sfx": [
+        {
+          "key": "sfx_whisper",
+          "at": "line:2-0.3",
+          "volume": 0.5
+        }
+      ],
+      "captionPosition": "top",
+      "endCard": true,
+      "tailPad": 2.5,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "tone": "calm",
+          "text": "ومن ذاك اليوم... جاسم ما عاد مرّ من ذاك الطريق بعد **غروب الشمس**."
+        },
+        {
+          "speaker": "narrator",
+          "tone": "warm",
+          "text": "وبقت حكاية **الطنطل** من الحكايات اللي يتناقلوها أهل البصرة... **جيلاً بعد جيل**.",
+          "pauseBefore": 0.5
+        },
+        {
+          "speaker": "tantal",
+          "tone": "whisper",
+          "text": "جاسم......",
+          "pauseBefore": 1.6,
+          "tts": "[whispers] جاسم......"
+        }
+      ]
+    }
+  ]
+}

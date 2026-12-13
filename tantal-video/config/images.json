@@ -1,0 +1,6 @@
+{
+  "_note": "Image generation settings (OpenAI Images API). Characters are generated first, then every scene is generated with the character sheets as references so designs stay consistent.",
+  "model": "gpt-image-1",
+  "size": "1024x1536",
+  "quality": "high"
+}
