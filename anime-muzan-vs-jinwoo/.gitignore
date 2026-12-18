@@ -1,0 +1,4 @@
+renders/_*
+assets/stems/
+assets/final_mix.wav
+__pycache__/

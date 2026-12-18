@@ -1,0 +1,78 @@
+[
+ {
+  "name": "bg_castle_hall",
+  "prompt": "anime background, endless dark japanese wooden fortress interior, paper lanterns, shoji doors, impossible stacked corridors and upside-down stairs, red mist, no people"
+ },
+ {
+  "name": "muzan_closeup",
+  "prompt": "anime, close-up face portrait of pale handsome demon man, short wavy curly black hair to the chin, glowing red eyes with slit pupils, cold smirk, black suit, white shirt, black necktie, cold arrogant look, mouth closed, dark japanese wooden fortress interior, paper lanterns, shoji doors, orange lantern light"
+ },
+ {
+  "name": "jinwoo_portal",
+  "prompt": "anime, young man, messy spiky black hair, glowing light blue eyes, long open black coat over grey t-shirt, black pants, black daggers, dark blue shadow smoke aura, walking out of a swirling black purple portal, dark japanese wooden fortress interior, paper lanterns, shoji doors, low angle"
+ },
+ {
+  "name": "bg_castle_vertigo",
+  "prompt": "anime background, looking down a vertical shaft of dark japanese wooden fortress interior, paper lanterns, shoji doors, stacked balconies into darkness, red mist, no people"
+ },
+ {
+  "name": "bg_castle_ruined",
+  "prompt": "anime background, destroyed dark japanese wooden fortress interior, paper lanterns, shoji doors, broken pillars, burning debris, smoke, embers, purple light, no people"
+ },
+ {
+  "name": "muzan_full",
+  "prompt": "anime, pale handsome demon man, short wavy curly black hair to the chin, glowing red eyes with slit pupils, cold smirk, black suit, white shirt, black necktie, standing, menacing, full body, simple white background"
+ },
+ {
+  "name": "muzan_attack",
+  "prompt": "anime, pale handsome demon man, short wavy curly black hair to the chin, glowing red eyes with slit pupils, cold smirk, black suit, white shirt, black necktie, attacking, arms turned into long red flesh whips, dynamic pose, full body, simple white background"
+ },
+ {
+  "name": "muzan_demon",
+  "prompt": "anime, demon form, pale man with wavy curly black hair, black suit, red slit eyes, red veins, many red flesh tentacles from his back, roaring, full body, simple white background"
+ },
+ {
+  "name": "jinwoo_full",
+  "prompt": "anime, young man, messy spiky black hair, glowing light blue eyes, long open black coat over grey t-shirt, black pants, black daggers, dark blue shadow smoke aura, standing calm, full body, simple white background"
+ },
+ {
+  "name": "jinwoo_slash",
+  "prompt": "anime, young man, messy spiky black hair, glowing light blue eyes, long open black coat over grey t-shirt, black pants, black daggers, dark blue shadow smoke aura, jumping slash with dagger, purple light trail, dynamic action pose, full body, simple white background"
+ },
+ {
+  "name": "jinwoo_dash",
+  "prompt": "anime, young man, messy spiky black hair, glowing light blue eyes, long open black coat over grey t-shirt, black pants, black daggers, dark blue shadow smoke aura, dashing forward at high speed, leaning, coat flowing, full body, simple white background"
+ },
+ {
+  "name": "jinwoo_summon",
+  "prompt": "anime, young man, messy spiky black hair, glowing light blue eyes, long open black coat over grey t-shirt, black pants, black daggers, dark blue shadow smoke aura, raising one arm, commanding, black smoke swirling, full body, simple white background"
+ },
+ {
+  "name": "muzan_eyes",
+  "prompt": "anime, extreme close-up of glowing red eyes with vertical slit pupils, pale face, black hair, intense glare"
+ },
+ {
+  "name": "jinwoo_eyes",
+  "prompt": "anime, extreme close-up of glowing light blue eyes, messy black hair, cold stare, blue light"
+ },
+ {
+  "name": "jinwoo_closeup",
+  "prompt": "anime, close-up face portrait of young man, messy spiky black hair, glowing light blue eyes, long open black coat over grey t-shirt, black pants, black daggers, dark blue shadow smoke aura, cold calm look, mouth closed, blue rim light, dark background"
+ },
+ {
+  "name": "shadow_army",
+  "prompt": "anime, army of shadow soldiers made of black smoke with glowing blue eyes, armored knights, rising from black shadow pool, dark japanese wooden fortress interior, paper lanterns, shoji doors"
+ },
+ {
+  "name": "clash",
+  "prompt": "anime, two warriors clashing in mid-air, red and purple energy explosion, dark japanese wooden fortress interior, paper lanterns, shoji doors shattering"
+ },
+ {
+  "name": "ending_jinwoo",
+  "prompt": "anime, young man, messy spiky black hair, glowing light blue eyes, long open black coat over grey t-shirt, black pants, black daggers, dark blue shadow smoke aura, standing in smoke and rubble, kneeling shadow soldiers behind, embers"
+ },
+ {
+  "name": "ending_muzan",
+  "prompt": "anime, half face of pale handsome demon man, short wavy curly black hair to the chin, glowing red eyes with slit pupils, cold smirk, black suit, white shirt, black necktie in darkness, one glowing red slit eye, red light"
+ }
+]

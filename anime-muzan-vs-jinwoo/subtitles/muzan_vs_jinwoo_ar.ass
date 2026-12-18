@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: AR,Noto Sans Arabic,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,4,2,2,70,70,330,1
+Style: JP,Noto Sans CJK JP,40,&H00D8D8D8,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,3,1,2,70,70,425,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:11.55,0:00:14.41,JP,,0,0,0,,…この気配。何かが来る。
+Dialogue: 1,0:00:11.55,0:00:14.41,AR,,0,0,0,,{\c&H006A6AFF&}موزان: …هذا الحضور. شيءٌ ما يقترب.‏
+Dialogue: 0,0:00:20.55,0:00:22.23,JP,,0,0,0,,お前は何者だ？
+Dialogue: 1,0:00:20.55,0:00:22.23,AR,,0,0,0,,{\c&H006A6AFF&}موزان: من أنت؟‏
+Dialogue: 0,0:00:22.85,0:00:24.51,JP,,0,0,0,,お前の死神だ。
+Dialogue: 1,0:00:22.85,0:00:24.51,AR,,0,0,0,,{\c&H00FFC870&}جين وو: أنا حاصد أرواحك.‏
+Dialogue: 0,0:00:25.35,0:00:28.37,JP,,0,0,0,,面白い。ここで消してやる。
+Dialogue: 1,0:00:25.35,0:00:28.37,AR,,0,0,0,,{\c&H006A6AFF&}موزان: مثير للاهتمام… سأمحوك هنا.‏
+Dialogue: 0,0:00:34.15,0:00:35.05,JP,,0,0,0,,遅い。
+Dialogue: 1,0:00:34.15,0:00:35.05,AR,,0,0,0,,{\c&H00FFC870&}جين وو: بطيء.‏
+Dialogue: 0,0:00:39.35,0:00:41.00,JP,,0,0,0,,人間ごときが…！
+Dialogue: 1,0:00:39.35,0:00:41.00,AR,,0,0,0,,{\c&H006A6AFF&}موزان: مجرد بشري… يجرؤ!‏
+Dialogue: 0,0:00:46.15,0:00:48.78,JP,,0,0,0,,影の軍団よ、出てこい。
+Dialogue: 1,0:00:46.15,0:00:48.78,AR,,0,0,0,,{\c&H00FFC870&}جين وو: يا جيش الظلال… اخرجوا!‏
+Dialogue: 0,0:00:50.15,0:00:51.11,JP,,0,0,0,,起きろ。
+Dialogue: 1,0:00:50.15,0:00:51.11,AR,,0,0,0,,{\c&H00FFC870&}جين وو: انهضوا.‏
+Dialogue: 0,0:00:56.95,0:01:00.31,JP,,0,0,0,,私は永遠だ！誰にも殺せん！
+Dialogue: 1,0:00:56.95,0:01:00.31,AR,,0,0,0,,{\c&H006A6AFF&}موزان: أنا خالد! لا أحد يستطيع قتلي!‏
+Dialogue: 0,0:01:00.35,0:01:03.50,JP,,0,0,0,,なら、永遠に影の中で眠れ。
+Dialogue: 1,0:01:00.35,0:01:03.50,AR,,0,0,0,,{\c&H00FFC870&}جين وو: إذن… نَمْ في الظلال إلى الأبد.‏
+Dialogue: 0,0:01:13.55,0:01:16.07,JP,,0,0,0,,…次は、こうはいかんぞ。
+Dialogue: 1,0:01:13.55,0:01:16.07,AR,,0,0,0,,{\c&H006A6AFF&}موزان: …في المرة القادمة، لن ينتهي الأمر هكذا.‏
+Dialogue: 0,0:01:16.95,0:01:18.07,JP,,0,0,0,,待っている。
+Dialogue: 1,0:01:16.95,0:01:18.07,AR,,0,0,0,,{\c&H00FFC870&}جين وو: سأكون بانتظارك.‏
